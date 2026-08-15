@@ -288,8 +288,8 @@
   .mkt { flex: 1 1 auto; min-height: 0; padding: 0 1.2cqw; overflow: hidden; }
   .mkt-head, .mkt-row {
     display: grid;
-    grid-template-columns: 7.2cqw 2.8cqw 2.8cqw 3.9cqw 10.2cqw;
-    gap: 0.85cqw; align-items: center;
+    grid-template-columns: 8cqw 1.5cqw 2.7cqw 2.7cqw 3.7cqw 9.4cqw;
+    gap: 0.7cqw; align-items: center;
   }
   .mkt-head {
     font-size: 0.78cqw; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
@@ -309,6 +309,10 @@
   .mkt-row .p-buy { color: var(--steel); }
   .mkt-row .p-sell { color: var(--star); }
   .mkt-row .p-off { color: var(--ink-3); }
+  .mkt-row .hint { font-size: 0.95cqw; text-align: center; line-height: 1; }
+  .mkt-row .hint.buy { color: var(--steel); }
+  .mkt-row .hint.sell { color: var(--star); }
+  .mkt-row .hint.off { color: #38445A; }
   .depth { display: flex; align-items: center; gap: 0.3cqw; justify-content: flex-end; }
   .depth .d-bar { width: 2.1cqw; height: 0.34cqw; background: rgba(255,255,255,0.09); border-radius: 1px; overflow: hidden; }
   .depth .d-bar i { display: block; height: 100%; background: var(--ink-3); }
@@ -463,7 +467,16 @@
     border: 1px solid var(--line); border-left: 3px solid var(--steel); border-radius: 0 3px 3px 0;
     background: var(--hull); padding: 16px 20px; display: flex; flex-direction: column; gap: 6px;
   }
+  .q.done { border-left-color: var(--good); }
+  .q.against { border-left-color: var(--star); }
   .q .qn { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+  .q .tag {
+    font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    color: var(--good); border: 1px solid rgba(79,192,141,0.45); background: rgba(79,192,141,0.09);
+    border-radius: 2px; padding: 2px 7px; margin-left: 8px;
+  }
+  .q .tag.against { color: var(--star); border-color: rgba(232,163,74,0.45); background: rgba(232,163,74,0.09); }
+  .q .ans { font-size: 15px; color: var(--ink); line-height: 1.55; }
   .q .qq { font-size: 17px; color: var(--ink); font-weight: 600; }
   .q .qw { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
 
@@ -815,6 +828,7 @@
             <div class="mkt">
               <div class="mkt-head">
                 <span>товар</span>
+                <span></span>
                 <span style="text-align:right">взять</span>
                 <span style="text-align:right">сдать</span>
                 <span style="text-align:right">склад</span>
@@ -823,6 +837,7 @@
 
               <div class="mkt-row">
                 <span class="g-name">руда<span class="g-role">сырьё</span></span>
+                <span class="hint buy">↓</span>
                 <span class="p p-buy">17</span>
                 <span class="p p-sell">16</span>
                 <span class="depth"><span class="d-bar"><i style="width:100%"></i></span><span class="d-num">2600</span></span>
@@ -831,6 +846,7 @@
 
               <div class="mkt-row sel">
                 <span class="g-name">промтовары<span class="g-role">переработка</span></span>
+                <span class="hint sell">↑</span>
                 <span class="p p-buy">73</span>
                 <span class="p p-sell">68</span>
                 <span class="depth"><span class="d-bar"><i style="width:32%"></i></span><span class="d-num">280</span></span>
@@ -839,6 +855,7 @@
 
               <div class="mkt-row">
                 <span class="g-name">чипы<span class="g-role">вершина цепи</span></span>
+                <span class="hint off">·</span>
                 <span class="p p-off">—</span>
                 <span class="p p-sell">150</span>
                 <span class="depth"><span class="d-num">нет</span></span>
@@ -847,6 +864,7 @@
 
               <div class="mkt-row">
                 <span class="g-name">еда<span class="g-role">портится</span></span>
+                <span class="hint sell">↑</span>
                 <span class="p p-buy">42</span>
                 <span class="p p-sell">38</span>
                 <span class="depth"><span class="d-bar"><i style="width:32%"></i></span><span class="d-num">280</span></span>
@@ -855,6 +873,7 @@
 
               <div class="mkt-row">
                 <span class="g-name">медикаменты<span class="g-role">событийный</span></span>
+                <span class="hint sell">↑</span>
                 <span class="p p-buy">169</span>
                 <span class="p p-sell">156</span>
                 <span class="depth"><span class="d-bar"><i style="width:32%"></i></span><span class="d-num">280</span></span>
@@ -863,6 +882,7 @@
 
               <div class="mkt-row">
                 <span class="g-name">оружие<span class="g-role">к фронту</span></span>
+                <span class="hint off">·</span>
                 <span class="p p-off">—</span>
                 <span class="p p-sell">104</span>
                 <span class="depth"><span class="d-num">нет</span></span>
@@ -871,6 +891,7 @@
 
               <div class="mkt-row">
                 <span class="g-name">пряности<span class="g-role">роскошь</span></span>
+                <span class="hint off">·</span>
                 <span class="p p-off">—</span>
                 <span class="p p-sell">242</span>
                 <span class="depth"><span class="d-num">нет</span></span>
@@ -879,6 +900,7 @@
 
               <div class="mkt-row">
                 <span class="g-name">топливо<span class="g-role">трюм или бак</span></span>
+                <span class="hint buy">↓</span>
                 <span class="p p-buy">19</span>
                 <span class="p p-sell">18</span>
                 <span class="depth"><span class="d-bar"><i style="width:100%"></i></span><span class="d-num">2600</span></span>
@@ -1063,13 +1085,13 @@
 <section id="rynok">
   <div class="wrap sec-head">
     <p class="eyebrow">04 · Строка рынка</p>
-    <h2>Заменить подсказку на память — и показать, как цена ползёт при покупке</h2>
+    <h2>Подсказка сжимается в значок, а колонка уходит под память</h2>
   </div>
 
   <div class="wrap-wide">
     <figure style="margin-top:0">
       <div class="scroller">
-        <svg class="fig" viewBox="0 0 1200 316" role="img" aria-label="Сравнение: в текущей строке рынка колонка подсказки повторяет то, что видно на карте; в предлагаемой она заменена на цену из памяти игрока с давностью">
+        <svg class="fig" viewBox="0 0 1200 340" role="img" aria-label="Сравнение: в текущей строке рынка подсказка занимает целую колонку текстом; в предлагаемой она сжата в значок, а освободившееся место отдано цене из памяти игрока с давностью">
           <text x="10" y="20" font-size="12" fill="currentColor" letter-spacing="1.4">СЕЙЧАС</text>
           <rect x="10" y="32" width="1180" height="52" fill="#0D1420" stroke="#22314C"/>
           <text x="26" y="63" font-size="14" fill="#DFE7F3">руда</text>
@@ -1083,7 +1105,7 @@
           <text x="1092" y="63" font-size="13" fill="#5D6E8C" text-anchor="middle">Сдать</text>
 
           <path d="M700 90 L700 110" stroke="#E4574C" stroke-opacity="0.8"/>
-          <text x="708" y="114" font-size="11.5" fill="#E4574C">выводится из типа станции — то есть из карты, которую игрок и так видит</text>
+          <text x="708" y="114" font-size="11.5" fill="#E4574C">тратит целую колонку текстом там, где хватает значка</text>
           <path d="M1090 90 L1090 136" stroke="#E4574C" stroke-opacity="0.8"/>
           <text x="1082" y="140" font-size="11.5" fill="#E4574C" text-anchor="end">нарисована, но не нажимается</text>
 
@@ -1092,6 +1114,7 @@
           <rect x="10" y="188" width="3" height="52" fill="#5EA9E8"/>
           <text x="26" y="212" font-size="14" fill="#DFE7F3">руда</text>
           <text x="26" y="230" font-size="11" fill="#5D6E8C">сырьё</text>
+          <text x="252" y="219" font-size="15" fill="#5EA9E8" text-anchor="middle">↓</text>
           <text x="330" y="219" font-size="14" fill="#5EA9E8" text-anchor="end" font-family="monospace">17</text>
           <text x="450" y="219" font-size="14" fill="#E8A34A" text-anchor="end" font-family="monospace">16</text>
           <rect x="500" y="212" width="60" height="7" fill="#5D6E8C" fill-opacity="0.35"/>
@@ -1101,25 +1124,33 @@
           <rect x="1080" y="200" width="72" height="28" fill="none" stroke="#22314C" stroke-dasharray="3 3"/>
           <text x="1116" y="219" font-size="12" fill="#5D6E8C" text-anchor="middle">по наведению</text>
 
-          <path d="M700 246 L700 266" stroke="#4FC08D" stroke-opacity="0.8"/>
-          <text x="708" y="270" font-size="11.5" fill="#4FC08D">то, что игрок узнал сам — и когда именно</text>
-          <path d="M530 246 L530 292" stroke="currentColor" stroke-opacity="0.5"/>
-          <text x="538" y="296" font-size="11.5" fill="currentColor">глубина склада полоской: сколько трюмов рынок проглотит, не дрогнув</text>
+          <path d="M252 246 L252 266" stroke="#5EA9E8" stroke-opacity="0.8"/>
+          <text x="260" y="270" font-size="11.5" fill="#5EA9E8">подсказка осталась — значком, в цвете покупки</text>
+          <path d="M700 246 L700 292" stroke="#4FC08D" stroke-opacity="0.8"/>
+          <text x="708" y="296" font-size="11.5" fill="#4FC08D">то, что игрок узнал сам — и когда именно</text>
+          <path d="M530 246 L530 318" stroke="currentColor" stroke-opacity="0.5"/>
+          <text x="538" y="322" font-size="11.5" fill="currentColor">глубина склада полоской: сколько трюмов рынок проглотит, не дрогнув</text>
         </svg>
       </div>
       <figcaption>
-        Одна колонка меняет смысл экрана. «↓ брать» — это подсказка от мира. «Ксан 24 · 6 дн» —
-        это память самого игрока, добытая полётом, и с ней приходит вопрос «а сколько там сейчас».
+        Подсказка остаётся, но перестаёт быть самой заметной вещью на экране: слово превращается
+        в значок в цвете покупки. Освободившаяся колонка уходит под «Ксан 24 · 6 дн» — память самого
+        игрока, добытую полётом, с которой приходит вопрос «а сколько там сейчас».
       </figcaption>
     </figure>
   </div>
 
   <div class="wrap stack-24" style="margin-top:38px">
     <div class="callout">
-      <b>Это не добавляет игроку информации</b> — память цен уже открыта в панели «Торговля»
-      в двух кликах. Убирается бухгалтерия, а не незнание. Убрать при этом надо именно
-      «брать/сдавать»: <b>вот она информацию добавляет</b>, и ровно ту, которую ваш разбор
-      называет болезнью — цену, подсказанную картой.
+      <b>Решено 15 августа: подсказку оставляем.</b> Я предлагал её убрать — она выводится
+      из типа станции, то есть повторяет карту, а по вашему же разбору именно карта делает
+      планировщик «слишком часто правым». Возражение снято: подсказка держит новичка первые
+      пять минут, а на критерий выхода из фазы («посторонний играет 15 минут без объяснений»)
+      это влияет прямее, чем доля ошибок в отчёте. Значит меняется только форма: слово
+      становится значком, колонка освобождается под память. Информационную асимметрию
+      чинить придётся там, где она и живёт — <b>шагом 3 вашего же плана</b>, живой экономикой
+      NPC, а не колонкой в таблице. Интерфейс её и не чинил бы: он показывает цены,
+      а расходиться им нечем, пока в галактике никто, кроме игрока, не торгует.
     </div>
 
     <div class="two">
@@ -1746,7 +1777,7 @@
           <tr><td class="num">1</td><td>Верхняя полоса с налогом, кварталом и напарником</td><td>главное давление игры сейчас невидимо</td><td>нет</td></tr>
           <tr><td class="num">2</td><td>Приборы корабля тремя полосками в левом низу</td><td>убирает дублирование и строку текста</td><td>нет</td></tr>
           <tr><td class="num">3</td><td>Рельс разделов + разведение верфи и ангара</td><td>под шесть разделов, а не под три</td><td>иконки, 8 штук</td></tr>
-          <tr><td class="num">4</td><td>Строка рынка: память вместо подсказки, глубина полоской</td><td>бьёт в главный открытый вопрос проекта</td><td>нет</td></tr>
+          <tr><td class="num">4</td><td>Строка рынка: значок подсказки, память, глубина полоской</td><td>всё решение читается в одной строке</td><td>нет</td></tr>
           <tr><td class="num">5</td><td>Блок сделки со средней и последней ценой</td><td>делает видимой поштучную сделку</td><td>нет</td></tr>
           <tr><td class="num">6</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
           <tr><td class="num">7</td><td>Журнал кнопкой со счётчиком</td><td>обещано в разделе 6</td><td>нет</td></tr>
@@ -1756,11 +1787,12 @@
       </table>
     </div>
     <p class="note" style="margin-top:16px; max-width:72ch">
-      Пункты 1–7 — это раскладка и текст, они не трогают <code>Sim/</code> и по вашему
-      четвёртому инварианту <b>не требуют прогона</b> <code>--sim</code>. Единственное место,
-      где интерфейс касается правил, — пункт 4: убрав подсказку «брать/сдавать», вы
-      меняете то, что игрок знает в момент решения. Это стоит проверить руками
-      на пятнадцатиминутном плейтесте, а не прогоном: прибор эту разницу не видит.
+      Все девять пунктов — раскладка и текст: они не трогают <code>Sim/</code> и по вашему
+      четвёртому инварианту <b>не требуют прогона</b> <code>--sim</code>. После решения
+      оставить подсказку это верно буквально: игрок знает в момент решения ровно то же,
+      что и раньше, меняется только то, сколько места на экране занимает каждое из знаний.
+      Единственная проверка, которая тут нужна, — пятнадцать минут руками с посторонним,
+      то есть сам критерий выхода из фазы.
     </p>
   </div>
 </section>
@@ -1768,44 +1800,47 @@
 <!-- ============================ ВОПРОСЫ ============================ -->
 <section id="voprosy">
   <div class="wrap sec-head">
-    <p class="eyebrow">11 · Вопросы</p>
-    <h2>Шесть развилок, где решать вам, а не мне</h2>
+    <p class="eyebrow">11 · Решения</p>
+    <h2>Четыре развилки закрыты, две ещё открыты</h2>
+    <p class="note" style="max-width:70ch">Записано после разговора 15 августа. Три решения
+    совпали с предложением, одно — нет, и это нормально: подсказка «брать/сдавать» остаётся,
+    раздел 04 переписан под неё.</p>
   </div>
 
   <div class="wrap qa">
-    <div class="q">
-      <span class="qn">Развилка 1 · раскладка</span>
-      <span class="qq">Станция — полный экран или всё-таки окно поверх сцены?</span>
-      <span class="qw">Я исхожу из полного экрана. Но если вам важно, чтобы игрок видел
-      свой корабль у причала и систему за спиной, панель можно оставить наложением
-      на треть экрана — тогда картина и человек отпадают, и весь раздел 8 теряет смысл.
-      Промежуточного тут нет.</span>
+    <div class="q done">
+      <span class="qn">Развилка 1 · раскладка<span class="tag">решено</span></span>
+      <span class="qq">Станция — полный экран или окно поверх сцены?</span>
+      <span class="ans"><b>Полный экран.</b> Значит всё, что в этом документе нарисовано слева
+      от панели, — сцена, человек, лента причала, — идёт в работу, и стыковка получает
+      затемнение с открытием станции.</span>
     </div>
-    <div class="q">
-      <span class="qn">Развилка 2 · арт</span>
+    <div class="q done">
+      <span class="qn">Развилка 2 · арт<span class="tag">решено</span></span>
       <span class="qq">Человек — нарисованный слой или трёхмерная моделька?</span>
-      <span class="qw">Я советую нарисованный: он дешевле, не выбивается из живописного
-      фона и оживляется петлёй. Моделька имеет смысл, только если вы планируете
-      разговоры с мимикой или смену снаряжения на фигуре. Если у вас уже присмотрен
-      ассет — покажите, раскладка подстроится.</span>
+      <span class="ans"><b>Нарисованный.</b> Заказывать: одна фигура на архетип, четыре штуки,
+      с петлёй дыхания и морганием, свет справа со стороны панели. Ни риггинга, ни сцены
+      со светом под неё не нужно — фигура едет тем же слоем, что и полотно.</span>
     </div>
-    <div class="q">
-      <span class="qn">Развилка 3 · экономика знания</span>
+    <div class="q against">
+      <span class="qn">Развилка 3 · экономика знания<span class="tag against">решено против совета</span></span>
       <span class="qq">Убираем подсказку «↓ брать / ↑ сдавать»?</span>
-      <span class="qw">По вашему же разбору она подсказывает ровно ту цену, которая
-      и делает планировщик «слишком часто правым». Но это единственная вещь,
-      которая держит новичка первые пять минут. Компромисс, если жалко:
-      показывать её только первый игровой квартал, как обучение, и гасить дальше.</span>
+      <span class="ans"><b>Не убираем.</b> Я предлагал убрать, довод записан в разделе 04 и снят.
+      Форма всё же меняется: слово становится значком в цвете покупки или продажи, колонка
+      освобождается под память цен. Зелёный при этом остаётся свободным под прибыль —
+      иначе на экране было бы два разных зелёных смысла.
+      <b>Что из этого следует:</b> доля ошибок в решении остаётся 20 % при нужных 35–55 %,
+      и лечится это шагом 3 вашего плана — живыми ботами в общем мире, — а не экраном.</span>
     </div>
-    <div class="q">
-      <span class="qn">Развилка 4 · разделы</span>
+    <div class="q done">
+      <span class="qn">Развилка 4 · разделы<span class="tag">решено</span></span>
       <span class="qq">Разводим верфь и ангар сейчас или ждём фазы 2?</span>
-      <span class="qw">Сейчас это тридцать строк и одна вкладка. В фазе 2, когда
-      в верфи появятся боезапас, напыление и переборка, разведение станет
-      переписыванием панели. Я бы разводил сразу.</span>
+      <span class="ans"><b>Сейчас.</b> «Верфь» — только каталог и покупка. «Ангар» — свой корабль:
+      износ, переборка, заправка, перекачка топлива, груз, позже боезапас и напыление.
+      Ангар при этом работает и на станции без верфи, где покупать нечего.</span>
     </div>
     <div class="q">
-      <span class="qn">Развилка 5 · кооп</span>
+      <span class="qn">Развилка 5 · кооп · открыта</span>
       <span class="qq">Напарник в верхней полосе — где он или что он делает?</span>
       <span class="qw">«Хеми: Ксан, у причала» — это место. Можно вместо этого показывать
       занятие («торгует», «в бою», «прыгает»), а место оставить карте. Второе
@@ -1813,7 +1848,7 @@
       Вопрос вкуса — но решать до сети, а не после.</span>
     </div>
     <div class="q">
-      <span class="qn">Развилка 6 · масштаб</span>
+      <span class="qn">Развилка 6 · масштаб · открыта</span>
       <span class="qq">Какое разрешение считаем базовым и нужна ли настройка масштаба UI?</span>
       <span class="qw">Я считал от 1920 × 1080. Если целитесь в 2560 и ультраширокие,
       панель остаётся 704 px, а сцена растёт — но подписи на сцене надо будет
