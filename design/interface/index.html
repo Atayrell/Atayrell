@@ -425,11 +425,52 @@
   }
   .hud-tc {
     position: absolute; left: 50%; top: 5.6cqw; transform: translateX(-50%);
-    display: flex; align-items: center; gap: 0.5cqw;
-    font-size: 0.85cqw; color: var(--warn);
-    border: 1px solid rgba(217,162,43,0.45); background: rgba(217,162,43,0.10);
-    border-radius: 2px; padding: 0.25cqw 0.7cqw;
+    display: flex; flex-direction: column; align-items: center; gap: 0.4cqw;
   }
+  .alert {
+    display: flex; align-items: center; gap: 0.5cqw; white-space: nowrap;
+    font-size: 0.85cqw; border-radius: 2px; padding: 0.28cqw 0.75cqw;
+    border: 1px solid; background: rgba(9,14,24,0.72);
+  }
+  .alert.hostile { color: #FF9C93; border-color: rgba(228,87,76,0.65); background: rgba(228,87,76,0.16); }
+  .alert.comms { color: #9CCBF0; border-color: rgba(94,169,232,0.6); background: rgba(94,169,232,0.14); }
+  .alert.world { color: var(--warn); border-color: rgba(217,162,43,0.5); background: rgba(217,162,43,0.12); }
+  .alert .key {
+    font-family: var(--mono); font-size: 0.72cqw; border: 1px solid currentColor;
+    border-radius: 2px; padding: 0 0.3cqw; opacity: 0.75;
+  }
+
+  /* кромка тревоги и метки на краю экрана */
+  .vignette { position: absolute; inset: 0; pointer-events: none; }
+  .vignette.near {
+    box-shadow:
+      inset 0 0 9cqw 1.6cqw rgba(228,87,76,0.38),
+      inset 0 0 2.4cqw 0.25cqw rgba(228,87,76,0.55);
+    border: 1px solid rgba(228,87,76,0.65);
+  }
+  .vignette.fight {
+    box-shadow:
+      inset 0 0 12cqw 3cqw rgba(228,87,76,0.55),
+      inset 0 0 3cqw 0.5cqw rgba(228,87,76,0.75);
+    border: 1px solid rgba(228,87,76,0.85);
+  }
+  .vignette.from-left::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(228,87,76,0.34), rgba(228,87,76,0.10) 26%, transparent 48%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vignette.near { animation: alarm 1.4s ease-in-out infinite; }
+    .vignette.fight { animation: alarm 0.7s ease-in-out infinite; }
+  }
+  @keyframes alarm { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+  .edge-mark { position: absolute; display: flex; align-items: center; gap: 0.35cqw; }
+  .edge-mark .tri { width: 0; height: 0; border-style: solid; }
+  .edge-mark.left .tri { border-width: 0.5cqw 0.72cqw 0.5cqw 0; border-color: transparent #E4574C transparent transparent; }
+  .edge-mark.up .tri { border-width: 0 0.5cqw 0.72cqw 0.5cqw; border-color: transparent transparent #5EA9E8 transparent; }
+  .edge-mark .em-lab { font-family: var(--mono); font-size: 0.7cqw; }
+  .edge-mark.left .em-lab { color: #FF9C93; }
+  .edge-mark.up .em-lab { color: #9CCBF0; }
   .tgt-name { font-size: 1cqw; color: var(--ink); font-weight: 600; }
   .tgt-num { font-family: var(--mono); font-size: 0.9cqw; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .tgt-sep { width: 1px; height: 1.6cqw; background: var(--line); }
@@ -461,6 +502,116 @@
     .ui-btn { transition: none; }
     .ui-btn:active { transform: none; }
   }
+
+  /* ---------- журнал ---------- */
+  .jbtn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 2px;
+    background: rgba(255,255,255,0.035); color: var(--ink-2); font-size: 15px;
+  }
+  .jbtn.hot { border-color: rgba(232,163,74,0.55); background: rgba(232,163,74,0.10); color: var(--ink); }
+  .jbtn .k {
+    font-family: var(--mono); font-size: 12px; border: 1px solid currentColor;
+    border-radius: 2px; padding: 0 5px; opacity: 0.7;
+  }
+  .jbtn .c {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    background: var(--star); color: #0B1018; border-radius: 2px; padding: 1px 6px;
+  }
+  .toast {
+    display: flex; align-items: center; gap: 10px; max-width: 420px;
+    border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 0 2px 2px 0;
+    background: rgba(13,20,32,0.95); padding: 10px 14px; font-size: 14.5px; color: var(--ink-2);
+  }
+  .jlist { border: 1px solid var(--line); border-radius: 3px; background: var(--hull); overflow: hidden; }
+  .jzone {
+    padding: 9px 16px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-3); background: rgba(255,255,255,0.025); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .jrow {
+    display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; align-items: baseline;
+    padding: 10px 16px; border-bottom: 1px solid rgba(34,49,76,0.5); font-size: 15px;
+  }
+  .jrow:last-child { border-bottom: 0; }
+  .jrow.unread { background: rgba(94,169,232,0.05); }
+  .jrow .ic { font-size: 13px; line-height: 1.5; text-align: center; }
+  .jrow .tx { color: var(--ink-2); line-height: 1.45; }
+  .jrow .tx b { color: var(--ink); font-weight: 600; }
+  .jrow .fx { font-family: var(--mono); font-size: 13.5px; }
+  .jrow .tm { font-family: var(--mono); font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+  .c-good { color: var(--good); }
+  .c-bad { color: var(--bad); }
+  .c-world { color: var(--steel); }
+  .c-timer { color: var(--warn); }
+  .c-other { color: var(--ink-3); }
+
+  /* ---------- кинескоп ---------- */
+  .crt-stage {
+    position: relative; height: 260px; border: 1px solid var(--line); border-radius: 3px;
+    background: radial-gradient(110% 90% at 50% 45%, #0A1220, #070B14 75%);
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .crt-panel {
+    position: relative; width: min(78%, 460px); height: 168px;
+    background: var(--hull-2); border: 1px solid var(--line); border-radius: 2px;
+    transform-origin: center; overflow: hidden;
+  }
+  .crt-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 9px; }
+  .crt-body .t1 { font-size: 17px; font-weight: 700; color: var(--ink); }
+  .crt-body .ln { height: 8px; border-radius: 1px; background: rgba(148,168,200,0.14); }
+  .crt-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .crt-bloom {
+    position: absolute; left: 50%; top: 50%; width: 155%; height: 4px; opacity: 0;
+    transform: translate(-50%, -50%); pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.95) 32%, #fff 50%, rgba(255,255,255,0.95) 68%, transparent);
+    box-shadow: 0 0 44px 12px rgba(255,255,255,0.6);
+  }
+  .crt-bloom::before {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 4px; height: 150px; transform: translate(-50%, -50%);
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.9) 45%, #fff 50%, rgba(255,255,255,0.9) 55%, transparent);
+    filter: blur(1px);
+  }
+  .crt-panel.hidden { transform: scale(0.01, 0.006); opacity: 0; }
+  .crt-panel.crt-in { animation: crt-in 280ms cubic-bezier(0.2,0.8,0.2,1) forwards; }
+  .crt-panel.crt-in .crt-flash { animation: crt-flash-in 280ms linear forwards; }
+  .crt-panel.crt-in .crt-body { animation: crt-body-in 280ms linear forwards; }
+  .crt-panel.crt-in ~ .crt-bloom { animation: crt-bloom 280ms linear forwards; }
+  .crt-panel.crt-out { animation: crt-out 200ms cubic-bezier(0.6,0,0.9,0.3) forwards; }
+  .crt-panel.crt-out .crt-flash { animation: crt-flash-out 200ms linear forwards; }
+  .crt-panel.crt-out .crt-body { animation: crt-body-out 200ms linear forwards; }
+  .crt-panel.crt-out ~ .crt-bloom { animation: crt-bloom-out 200ms linear forwards; }
+
+  @keyframes crt-in {
+    0%   { transform: scale(0.010, 0.006); opacity: 0; }
+    12%  { transform: scale(0.022, 0.009); opacity: 1; }
+    45%  { transform: scale(1, 0.009); opacity: 1; }
+    100% { transform: scale(1, 1); opacity: 1; }
+  }
+  @keyframes crt-out {
+    0%   { transform: scale(1, 1); opacity: 1; }
+    45%  { transform: scale(1, 0.009); opacity: 1; }
+    88%  { transform: scale(0.022, 0.009); opacity: 1; }
+    100% { transform: scale(0.010, 0.006); opacity: 0; }
+  }
+  @keyframes crt-flash-in { 0% { opacity: 1; } 45% { opacity: 0.8; } 100% { opacity: 0; } }
+  @keyframes crt-flash-out { 0% { opacity: 0; } 45% { opacity: 0.8; } 100% { opacity: 1; } }
+  @keyframes crt-body-in { 0%, 48% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes crt-body-out { 0% { opacity: 1; } 40%, 100% { opacity: 0; } }
+  @keyframes crt-bloom { 0% { opacity: 0; } 18% { opacity: 1; } 55% { opacity: 0.55; } 100% { opacity: 0; } }
+  @keyframes crt-bloom-out { 0% { opacity: 0; } 50% { opacity: 0.9; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .crt-panel.crt-in, .crt-panel.crt-out,
+    .crt-panel.crt-in .crt-flash, .crt-panel.crt-out .crt-flash,
+    .crt-panel.crt-in .crt-body, .crt-panel.crt-out .crt-body,
+    .crt-panel.crt-in ~ .crt-bloom, .crt-panel.crt-out ~ .crt-bloom { animation-duration: 1ms; }
+  }
+  .phases { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .phase { border: 1px solid var(--line); border-radius: 3px; background: var(--hull); padding: 12px 14px; }
+  .phase .ph-t { font-family: var(--mono); font-size: 12px; color: var(--star); }
+  .phase .ph-n { font-size: 15px; color: var(--ink); margin: 3px 0 2px; font-weight: 600; }
+  .phase .ph-d { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
 
   .qa { display: flex; flex-direction: column; gap: 16px; }
   .q {
@@ -1471,7 +1622,7 @@
 
             <div class="hud">
               <div class="hud-tc">
-                <span>◆</span><span>сближение · «Сарн» идёт на вас</span>
+                <span class="alert hostile">◆ сближение · «Сарн» идёт на вас</span>
               </div>
 
               <div class="hud-bl shipblock">
@@ -1574,10 +1725,451 @@
   </div>
 </section>
 
+<!-- ============================ ЖУРНАЛ ============================ -->
+<section id="zhurnal">
+  <div class="wrap sec-head">
+    <p class="eyebrow">08 · Журнал</p>
+    <h2>Кнопка, которая сама приходит к игроку</h2>
+    <p class="note" style="max-width:70ch">
+      Журнал отличается от карты и цен тем, что к нему не ходят — он окликает.
+      Значит у него две части: <b>тост</b>, который всплывает сам и живёт шесть секунд,
+      и <b>лента</b>, куда всё складывается насовсем. Раздел 6 обещает кнопку со счётчиком;
+      вот она и то, что за ней.
+    </p>
+  </div>
+
+  <div class="wrap stack-24">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center">
+        <span class="jbtn hot"><span class="k">J</span>Журнал<span class="c">3</span></span>
+        <span class="jbtn"><span class="k">J</span>Журнал</span>
+        <span class="toast"><span class="c-good">✓</span>Сдан подряд: 30 узлов в Овен <span class="fx c-good">+1 240</span></span>
+      </div>
+      <p class="note" style="margin-top:4px">
+        Горит — есть непрочитанное. Погасла — всё просмотрено. Тост всплывает от кнопки,
+        показывает последнюю запись, кликается и <b>не перехватывает мышь</b>: игрок в этот
+        момент может вести корабль.
+      </p>
+    </div>
+
+    <div class="callout cold">
+      <b>Про букву в углу.</b> На вашем примере подсвечена «Ж», и это ловушка: у вас уже
+      есть <span class="mono">M — карта</span> и <span class="mono">T — цены</span> латиницей,
+      а «Ж» на английской раскладке не нажмётся. Либо весь набор горячих клавиш идёт от
+      физической клавиши и подписывается латиницей — тогда журнал это <span class="mono">J</span>, —
+      либо подсветку первой буквы не делать вовсе. Обещать клавишу, которой нет, хуже,
+      чем не обещать никакой.
+    </div>
+  </div>
+
+  <div class="wrap-wide">
+    <figure>
+      <div class="jlist">
+        <div class="jzone"><span>идёт сейчас</span><span class="dim" style="text-transform:none; letter-spacing:0">то, у чего есть срок</span></div>
+
+        <div class="jrow">
+          <span class="ic c-timer">⏱</span>
+          <span class="tx"><b>Подряд Совета</b> — 40 медикаментов в Кассий <span class="fx c-timer">(1 240 кр по сдаче)</span></span>
+          <span class="tm">6 дн</span>
+        </div>
+        <div class="jrow">
+          <span class="ic c-world">⚑</span>
+          <span class="tx"><b>Набег пиратов в Мериде</b> — патрули заняты, досмотр реже, оружие дорожает</span>
+          <span class="tm">27 дн</span>
+        </div>
+        <div class="jrow">
+          <span class="ic c-world">⚑</span>
+          <span class="tx"><b>Эпидемия в Аврелии</b> — медикаменты дорожают <span class="fx c-good">+34 %</span></span>
+          <span class="tm">14 дн</span>
+        </div>
+        <div class="jrow">
+          <span class="ic c-timer">⌂</span>
+          <span class="tx"><b>Попутчик до Ксана</b> — ждёт отхода</span>
+          <span class="tm">1 дн</span>
+        </div>
+
+        <div class="jzone"><span>случилось · день 31</span></div>
+
+        <div class="jrow unread">
+          <span class="ic c-good">✓</span>
+          <span class="tx">Приёмка в Овене закрыла заявку без разговоров. <span class="fx c-good">(в ведомость +1 240)</span></span>
+          <span class="tm">31,4</span>
+        </div>
+        <div class="jrow unread">
+          <span class="ic c-bad">✕</span>
+          <span class="tx">Досмотр в Тревире: оружие нашли под настилом. <span class="fx c-bad">(груз −18 ед. · штраф −1 620 · задержание 16 дн)</span></span>
+          <span class="tm">31,2</span>
+        </div>
+        <div class="jrow unread">
+          <span class="ic c-good">✓</span>
+          <span class="tx">«Сарн» разлетелся у самых врат. <span class="fx c-good">(в ведомость +214 · звание +2 · снят кинетик Т2)</span></span>
+          <span class="tm">31,0</span>
+        </div>
+        <div class="jrow">
+          <span class="ic c-world">⚑</span>
+          <span class="tx">В Хемане сняли блокаду — топливо снова по-человечески. <span class="fx c-good">(топливо −14 %)</span></span>
+          <span class="tm">30,8</span>
+        </div>
+        <div class="jrow">
+          <span class="ic c-other">·</span>
+          <span class="tx c-other">Хеми сдал подряд в Ксане.</span>
+          <span class="tm">30,6</span>
+        </div>
+
+        <div class="jzone"><span>случилось · день 30</span></div>
+
+        <div class="jrow">
+          <span class="ic c-bad">✕</span>
+          <span class="tx">Подряд на еду в Ирис просрочен, груз забрали на складе. <span class="fx c-bad">(оплаты нет · груз изъят)</span></span>
+          <span class="tm">30,1</span>
+        </div>
+      </div>
+      <figcaption>
+        Две зоны, а не один список. Сверху то, у чего идёт срок, — оно не новость, а состояние.
+        Снизу хронология по дням. Кончился срок — запись переезжает вниз сама.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:38px">
+    <h3>Пять классов записи, и у каждого своя работа</h3>
+    <div class="tablebox scroller">
+      <table>
+        <thead>
+          <tr><th style="width:30px"></th><th>Класс</th><th>Что сюда идёт</th><th>Счётчик</th><th>Звук</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="c-timer" style="text-align:center">⏱</td><td>Идёт срок</td><td>подряд принят, попутчик ждёт, зонд работает, заказ на слежку</td><td>нет — это состояние</td><td>нет</td></tr>
+          <tr><td class="c-good" style="text-align:center">✓</td><td>Хорошее</td><td>подряд сдан, награда Совета, трофей, зонд закончил, раскопка открыта</td><td>да</td><td>короткий тёплый</td></tr>
+          <tr><td class="c-bad" style="text-align:center">✕</td><td>Плохое</td><td>подряд просрочен, конфискация, задержание, просрочка налога, гибель корабля</td><td>да</td><td>глухой низкий</td></tr>
+          <tr><td class="c-world" style="text-align:center">⚑</td><td>Мир изменился</td><td>состояния систем начались и кончились, ставка налога на квартал, пополнение флота</td><td>да</td><td>нейтральный</td></tr>
+          <tr><td class="c-other" style="text-align:center">·</td><td>Про других</td><td>жители галактики: сделки, аресты, гибели; напарник в коопе</td><td><b>нет</b></td><td>нет</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two">
+      <div class="stack-16">
+        <h3>Почему «про других» не поднимает счётчик</h3>
+        <p class="note">
+          Ваш же довод из раздела 7: двенадцать жителей, за которых отчитываются, зальют
+          журнал новостями, до которых игроку нет дела. Но выбросить их совсем нельзя —
+          на них стоит вся конкуренция за рейсы, и увидеть, что кого-то арестовали,
+          интересно. Поэтому они <b>пишутся, но молчат</b>: ни счётчика, ни тоста, ни звука.
+          Кто хочет — открывает и читает.
+        </p>
+        <p class="note">
+          Исключение одно и оно очевидное: <b>напарник в коопе</b>. Его дела — это ваши дела,
+          и счётчик они поднимают.
+        </p>
+      </div>
+      <div class="stack-16">
+        <h3>Механический итог в скобках — здесь тоже</h3>
+        <p class="note">
+          Раздел 6 требует его от событий: «Половина цен свежее того, что вы помните» —
+          литература, «(память цен обновлена: Ксан, Аврелия)» — то, ради чего игрок читал.
+          В журнале правило то же и по той же причине: строка без итога заставляет
+          сверять кошелёк.
+        </p>
+        <p class="note">
+          Знак и цвет ставит представление, симуляция метит нейтрально
+          (<code>Fx.Bad</code>, <code>Fx.Good</code>) — как уже сделано у событий.
+          Журналу отдельной раскраски заводить не надо, он берёт ту же.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Побочно журнал закрывает то, ради чего написан раздел 2</h4>
+      <p class="note">
+        «Набег пиратов в Мериде · 27 дн» — это ровно та информация, которую передают
+        голосом: она правдива, у неё есть срок, и она устареет. До сих пор состояния систем
+        жили только в формуле цены и на карточке системы. В журнале с обратным отсчётом они
+        впервые становятся <b>тем, что можно рассказать напарнику</b>, — и слух наконец
+        получает и источник, и срок годности.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ТРЕВОГА ============================ -->
+<section id="trevoga">
+  <div class="wrap sec-head">
+    <p class="eyebrow">09 · Тревога</p>
+    <h2>Красная кромка, метка на краю и три цвета баннера</h2>
+    <p class="note" style="max-width:70ch">
+      Раздел 7 запрещает панель на сближении: решение принимается штурвалом, и модальное
+      окно заморозило бы игрока ровно в тот момент, когда ему надо рулить. Значит всё, что
+      можно себе позволить, — периферия: кромка, метка на краю экрана и одна строка сверху.
+      Этого хватает.
+    </p>
+  </div>
+
+  <div class="wrap-wide">
+    <figure style="margin-top:0">
+      <div class="screen">
+        <div class="topbar">
+          <span class="sys">Мерид</span><span class="dim">рудная</span>
+          <span class="sep">·</span>
+          <span class="tick"></span><span>день <span class="val">31,9</span></span>
+          <span class="reg contact">◆ контакт</span>
+          <span class="sep">·</span>
+          <span>кв. <span class="val">1</span></span>
+          <div class="qbar"><i></i></div>
+          <span class="sep">·</span>
+          <span>налог <span class="val" style="color:var(--warn)">1 200</span> через <span class="val">59 дн</span></span>
+          <span class="push"></span>
+          <span>кредиты <span class="val">2 266</span></span>
+        </div>
+
+        <div class="row-main">
+          <div class="space">
+            <div class="orbit" style="width:16cqw;aspect-ratio:1"></div>
+            <div class="orbit" style="width:27cqw;aspect-ratio:1"></div>
+            <div class="orbit" style="width:38cqw;aspect-ratio:1"></div>
+            <div class="sun"></div>
+
+            <div class="obj" style="left:62%;top:36%">
+              <span class="mark m-station"></span>
+              <span class="lab">Станция Мерид</span>
+              <span class="sub">рудная · цены свежие</span>
+            </div>
+            <div class="obj" style="left:38%;top:66%">
+              <span class="mark m-ship"></span>
+            </div>
+
+            <div class="hud">
+              <div class="vignette near from-left"></div>
+
+              <div class="edge-mark left" style="left:1cqw;top:26%">
+                <span class="tri"></span>
+                <span class="em-lab">Сарн · Корсар · 41 св.с</span>
+              </div>
+              <div class="edge-mark left" style="left:1cqw;top:34%">
+                <span class="tri"></span>
+                <span class="em-lab">+2</span>
+              </div>
+              <div class="edge-mark up" style="left:74%;top:1cqw">
+                <span class="tri"></span>
+                <span class="em-lab">Врата Мерида</span>
+              </div>
+
+              <div class="hud-tc">
+                <span class="alert hostile">◆ сближение · «Сарн» идёт на вас</span>
+                <span class="alert comms">◆ связь · капитан Хеми вызывает вас <span class="key">Enter</span></span>
+                <span class="alert world">⚑ в Мериде начался набег пиратов · 30 дней</span>
+              </div>
+
+              <div class="hud-bl shipblock">
+                <div class="gauge">
+                  <span class="g-lab">корпус</span>
+                  <span class="g-bar"><i style="width:48%"></i></span>
+                  <span class="g-val">29 / 60</span>
+                </div>
+                <div class="gauge">
+                  <span class="g-lab">топливо</span>
+                  <span class="g-bar"><i class="warn" style="width:30%"></i></span>
+                  <span class="g-val">4,2 / 14</span>
+                </div>
+                <div class="gauge">
+                  <span class="g-lab">трюм</span>
+                  <span class="g-bar"><i style="width:20%"></i></span>
+                  <span class="g-val">10 / 50</span>
+                </div>
+                <div class="gauge">
+                  <span class="g-lab">ход</span>
+                  <span class="g-bar"><i style="width:88%"></i></span>
+                  <span class="g-val">0,58 св.с/ч</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rail">
+            <span class="rail-btn"><span class="ico"></span>карта</span>
+            <span class="rail-btn"><span class="ico"></span>цены</span>
+            <span class="rail-btn"><span class="rail-badge">5</span><span class="ico"></span>журнал</span>
+            <span class="rail-btn"><span class="ico round"></span>флот</span>
+            <span class="rail-sep"></span>
+            <span class="rail-btn"><span class="ico"></span>пауза</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        Все три баннера показаны разом, чтобы был виден порядок: красный всегда сверху.
+        В игре так совпадает редко. Кромка ярче слева — оттуда идёт «Сарн», и это видно
+        раньше, чем игрок найдёт метку глазами.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:44px">
+    <div class="card-grid">
+      <div class="card">
+        <h4>Кромка — два уровня, а не один</h4>
+        <p class="note"><b>Сближение:</b> тонкая, пульс 1,4 с. <b>Бой:</b> толще, пульс 0,7 с,
+        плюс вспышка на каждое попадание по вам. Два состояния читаются, не мешая
+        смотреть на систему, и не требуют ни одной новой панели.</p>
+      </div>
+      <div class="card">
+        <h4>Кромка ярче со стороны угрозы</h4>
+        <p class="note">Это не украшение: свечение смещено к тому краю, откуда пеленг.
+        Направление считывается периферийным зрением за долю секунды — раньше, чем
+        игрок успеет прочитать имя. Считается от угла на цель, стоит нисколько.</p>
+      </div>
+      <div class="card">
+        <h4>Метка на краю — только для тех, кто важен</h4>
+        <p class="note">Враждебные, которые вас <b>заметили</b>, плюс текущая цель. Не все
+        корабли подряд, иначе край экрана превращается в забор. Больше трёх — сворачиваются
+        в «+2». Ближе цель — метка крупнее и ярче.</p>
+      </div>
+      <div class="card">
+        <h4>Цвет метки равен цвету её причины</h4>
+        <p class="note">Красная — враждебный, стальная — ваша цель или тот, кто хочет
+        говорить, янтарная — событие мира. Тот же набор, что у баннеров, поэтому
+        учить нечего: цвет один раз объяснён и дальше работает везде.</p>
+      </div>
+      <div class="card">
+        <h4>Связь: приглашение, а не захват</h4>
+        <p class="note">«капитан Хеми вызывает вас · Enter». Не ответили — через восемь секунд
+        гаснет и уходит в журнал строкой «вызывал, вы не ответили». По Enter открывается
+        панель связи — вот она уже большая, и открывается кинескопом.</p>
+      </div>
+      <div class="card">
+        <h4>Регистр времени красным не красим</h4>
+        <p class="note">В верхней полосе «◆ контакт» остаётся янтарным. Регистр — про время,
+        и падает он и на событии, и на чужом вызове. Красное в игре означает <b>угрозу</b>,
+        и если покрасить им часы, слово потеряет смысл в тот день, когда понадобится.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Чего здесь сознательно нет.</b> Ни затемнения экрана, ни замедления сверх того,
+      что уже делает регистр, ни всплывающей карточки противника, ни кнопки «принять бой».
+      Каждая из этих вещей отнимает секунду там, где секунда стоит корпуса. Раздел 7 говорит
+      прямо: выбор здесь делается штурвалом. Интерфейс обязан только сообщить и не мешать.
+    </div>
+  </div>
+</section>
+
+<!-- ============================ КИНЕСКОП ============================ -->
+<section id="kineskop">
+  <div class="wrap sec-head">
+    <p class="eyebrow">10 · Кинескоп</p>
+    <h2>Панель раскрывается из точки и схлопывается обратно</h2>
+    <p class="note" style="max-width:70ch">
+      Нажмите — это работающая анимация, а не картинка. Открытие 280 мс, закрытие 200 мс:
+      закрывать всегда быстрее, иначе интерфейс ощущается вязким.
+    </p>
+  </div>
+
+  <div class="wrap stack-24">
+    <div class="crt-stage">
+      <div class="crt-panel" id="crtPanel">
+        <div class="crt-body">
+          <span class="t1">Станция Мерид</span>
+          <span class="ln" style="width:76%"></span>
+          <span class="ln" style="width:54%"></span>
+          <span class="ln" style="width:66%"></span>
+          <span class="ln" style="width:38%"></span>
+        </div>
+        <div class="crt-flash"></div>
+      </div>
+      <div class="crt-bloom"></div>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
+      <button class="ui-btn primary" type="button" id="crtToggle">Закрыть панель</button>
+      <span class="note">Кнопка проигрывает обе фазы. Содержимое проявляется только во второй половине раскрытия.</span>
+    </div>
+
+    <div class="phases">
+      <div class="phase">
+        <span class="ph-t">0 → 34 мс</span>
+        <span class="ph-n">Точка</span>
+        <span class="ph-d">Разгорается яркая точка в центре будущей панели. Содержимого нет, есть только свет.</span>
+      </div>
+      <div class="phase">
+        <span class="ph-t">34 → 126 мс</span>
+        <span class="ph-n">Полоса</span>
+        <span class="ph-d">Раскрытие по горизонтали до полной ширины при высоте в один пиксель. Здесь же блик шире панели.</span>
+      </div>
+      <div class="phase">
+        <span class="ph-t">126 → 280 мс</span>
+        <span class="ph-n">Развёртка</span>
+        <span class="ph-d">Раскрытие по вертикали, белая заливка гаснет, содержимое проявляется с 48 %.</span>
+      </div>
+      <div class="phase">
+        <span class="ph-t">200 мс назад</span>
+        <span class="ph-n">Схлопывание</span>
+        <span class="ph-d">Тот же порядок в обратную сторону и на треть быстрее: вертикаль, горизонталь, точка.</span>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="stack-16">
+        <h3>Где это работает, а где нет</h3>
+        <p class="note">
+          <b>Да:</b> станция, панель связи, событие, карта галактики — всё, что забирает
+          экран целиком.
+        </p>
+        <p class="note">
+          <b>Нет:</b> переключение вкладок внутри станции, журнал, меню правого клика,
+          подсказки. Двести восемьдесят миллисекунд на каждый клик по рельсу превратятся
+          в налог, который игрок платит четыре часа подряд.
+        </p>
+        <p class="note">
+          Разница простая: анимируется <b>появление поверхности</b>, а не смена содержимого
+          на ней. Внутри уже открытой панели содержимое меняется мгновенно.
+        </p>
+      </div>
+      <div class="stack-16">
+        <h3>Три правила, без которых красиво станет неудобно</h3>
+        <p class="note">
+          <b>Часы не останавливаются.</b> 280 мс у причала — это 0,0015 игрового дня,
+          мелочь; но правило важнее числа: анимация никогда не гейтит симуляцию.
+          На этом уже горели, когда вид решал, доезжает ли ввод.
+        </p>
+        <p class="note">
+          <b>Ввод принимается с первого кадра.</b> Кнопка внутри панели нажимаема,
+          пока панель ещё раскрывается. Иначе быстрый игрок промахивается и решает,
+          что интерфейс тормозит.
+        </p>
+        <p class="note">
+          <b>Отключается настройкой.</b> «Быстрый интерфейс» ставит длительность в ноль.
+          На четвёртом забеге эта анимация будет раздражать того же человека, которого
+          на первом она порадовала.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Как это делается в UI Toolkit</h4>
+      <p class="note">
+        Масштаб анимируется через <code>scale</code> с <code>transition-property: scale</code>
+        в USS — либо тремя связанными шагами через <code>experimental.animation.Start()</code>,
+        если нужен точный контроль фаз. Белая заливка — обычный <code>VisualElement</code>
+        поверх содержимого с анимацией прозрачности.
+      </p>
+      <p class="note">
+        <b>Единственное, что потребует ассета, — блик.</b> В UI Toolkit нет размытия,
+        поэтому свечение полосы не получится сделать стилями: нужна одна текстура вроде
+        512 × 64 с горизонтальной засветкой, растянутая шире панели. Это единственная
+        картинка во всей анимации, и её можно нарисовать за десять минут в любом редакторе,
+        не дожидаясь фазы 4.
+      </p>
+      <p class="note">
+        Полноэкранный bloom через URP тут не нужен: он стоит кадров и заденет всю сцену,
+        а эффект требуется ровно в одном месте и ровно на 280 мс.
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ АРТ ============================ -->
 <section id="art">
   <div class="wrap sec-head">
-    <p class="eyebrow">08 · Арт-бюджет</p>
+    <p class="eyebrow">11 · Арт-бюджет</p>
     <h2>Одна картина — две локации: док и бар в одном полотне</h2>
     <p class="note" style="max-width:70ch">
       Вы описали станцию как док, где разгружают корабли, и бар сбоку, где гуляют.
@@ -1680,7 +2272,7 @@
 <!-- ============================ ТОКЕНЫ ============================ -->
 <section id="tokeny">
   <div class="wrap sec-head">
-    <p class="eyebrow">09 · Палитра и сетка</p>
+    <p class="eyebrow">12 · Палитра и сетка</p>
     <h2>Числа, которые кладутся в Theme.uss</h2>
     <p class="note" style="max-width:70ch">
       Раздел 8 просит классическую фантастику в балансе: глубокий космос, тёплые звёзды,
@@ -1763,7 +2355,7 @@
 <!-- ============================ ПОРЯДОК ============================ -->
 <section id="poryadok">
   <div class="wrap sec-head">
-    <p class="eyebrow">10 · Порядок</p>
+    <p class="eyebrow">13 · Порядок</p>
     <h2>Что делается сейчас без единой картинки</h2>
   </div>
 
@@ -1780,15 +2372,17 @@
           <tr><td class="num">4</td><td>Строка рынка: значок подсказки, память, глубина полоской</td><td>всё решение читается в одной строке</td><td>нет</td></tr>
           <tr><td class="num">5</td><td>Блок сделки со средней и последней ценой</td><td>делает видимой поштучную сделку</td><td>нет</td></tr>
           <tr><td class="num">6</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
-          <tr><td class="num">7</td><td>Журнал кнопкой со счётчиком</td><td>обещано в разделе 6</td><td>нет</td></tr>
-          <tr><td class="num">8</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
-          <tr><td class="num">9</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
+          <tr><td class="num">7</td><td>Журнал: кнопка со счётчиком, тост, две зоны, пять классов</td><td>обещано в разделе 6; заодно даёт слухам срок годности</td><td>нет</td></tr>
+          <tr><td class="num">8</td><td>Тревога: кромка, метки на краю экрана, три цвета баннера</td><td>сообщить об угрозе, не отнимая штурвал</td><td>нет</td></tr>
+          <tr><td class="num">9</td><td>Кинескоп на больших панелях + настройка «быстрый интерфейс»</td><td>прибытие получает кульминацию</td><td>одна текстура блика</td></tr>
+          <tr><td class="num">10</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
+          <tr><td class="num">11</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note" style="margin-top:16px; max-width:72ch">
-      Все девять пунктов — раскладка и текст: они не трогают <code>Sim/</code> и по вашему
-      четвёртому инварианту <b>не требуют прогона</b> <code>--sim</code>. После решения
+      Все одиннадцать пунктов — раскладка, текст и движение: они не трогают <code>Sim/</code>
+      и по вашему четвёртому инварианту <b>не требуют прогона</b> <code>--sim</code>. После решения
       оставить подсказку это верно буквально: игрок знает в момент решения ровно то же,
       что и раньше, меняется только то, сколько места на экране занимает каждое из знаний.
       Единственная проверка, которая тут нужна, — пятнадцать минут руками с посторонним,
@@ -1800,7 +2394,7 @@
 <!-- ============================ ВОПРОСЫ ============================ -->
 <section id="voprosy">
   <div class="wrap sec-head">
-    <p class="eyebrow">11 · Решения</p>
+    <p class="eyebrow">14 · Решения</p>
     <h2>Четыре развилки закрыты, две ещё открыты</h2>
     <p class="note" style="max-width:70ch">Записано после разговора 15 августа. Три решения
     совпали с предложением, одно — нет, и это нормально: подсказка «брать/сдавать» остаётся,
@@ -1866,3 +2460,24 @@
     макеты — рабочий HTML в пропорции 16 : 9, числа даны для 1920 × 1080
   </div>
 </footer>
+
+<script>
+  (function () {
+    var panel = document.getElementById('crtPanel');
+    var button = document.getElementById('crtToggle');
+    if (!panel || !button) return;
+    var open = true;
+    button.addEventListener('click', function () {
+      panel.classList.remove('crt-in', 'crt-out');
+      void panel.offsetWidth;
+      if (open) {
+        panel.classList.add('crt-out');
+        button.textContent = 'Открыть панель';
+      } else {
+        panel.classList.add('crt-in');
+        button.textContent = 'Закрыть панель';
+      }
+      open = !open;
+    });
+  })();
+</script>
