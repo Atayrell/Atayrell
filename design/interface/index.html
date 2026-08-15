@@ -1,0 +1,1833 @@
+<title>Причал и приборы</title>
+<style>
+  :root {
+    color-scheme: dark;
+
+    --void:      #070A12;
+    --hull:      #0D1420;
+    --hull-2:    #121B2B;
+    --raise:     #18233A;
+    --line:      #22314C;
+    --line-soft: rgba(94,169,232,0.14);
+
+    --ink:   #DFE7F3;
+    --ink-2: #93A5C2;
+    --ink-3: #5D6E8C;
+
+    --steel:     #5EA9E8;
+    --steel-dim: #2E6FA8;
+    --star:      #E8A34A;
+
+    --good: #4FC08D;
+    --bad:  #E4574C;
+    --warn: #D9A22B;
+
+    --ui: "Segoe UI", system-ui, -apple-system, "Liberation Sans", Arial, sans-serif;
+    --mono: "Cascadia Mono", "JetBrains Mono", "SF Mono", Consolas, "DejaVu Sans Mono", monospace;
+
+    --col: 1080px;
+    --wide: 1400px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--ink);
+    font-family: var(--ui);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- общая типографика ---------- */
+
+  .wrap { width: min(100% - 48px, var(--col)); margin-inline: auto; }
+  .wrap-wide { width: min(100% - 48px, var(--wide)); margin-inline: auto; }
+
+  h1, h2, h3 { text-wrap: balance; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.04; }
+  h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; }
+  h3 { font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; }
+  h4 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: -0.005em; }
+
+  p { margin: 0; }
+  strong { color: #fff; font-weight: 600; }
+  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+  a { color: var(--steel); }
+
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--star); font-weight: 700; margin: 0;
+  }
+  .lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 62ch; }
+  .muted { color: var(--ink-2); }
+  .dim { color: var(--ink-3); }
+  .note { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+  /* ---------- каркас страницы ---------- */
+
+  .masthead {
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(120% 90% at 82% -10%, rgba(94,169,232,0.16), transparent 60%),
+      radial-gradient(70% 60% at 12% 110%, rgba(232,163,74,0.09), transparent 70%);
+    padding: 72px 0 52px;
+  }
+  .masthead .stack { display: flex; flex-direction: column; gap: 20px; }
+
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 0;
+    border: 1px solid var(--line); border-radius: 3px;
+    margin-top: 14px; background: var(--hull);
+  }
+  .fact { padding: 14px 20px; flex: 1 1 190px; border-right: 1px solid var(--line); }
+  .fact:last-child { border-right: 0; }
+  .fact dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 4px; }
+  .fact dd { margin: 0; font-size: 15px; color: var(--ink); }
+
+  section { padding: 64px 0 8px; }
+  section + section { border-top: 1px solid rgba(34,49,76,0.6); }
+  .sec-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 34px; }
+  .body-stack { display: flex; flex-direction: column; gap: 22px; max-width: 68ch; }
+
+  /* ---------- блоки ---------- */
+
+  .card {
+    background: var(--hull); border: 1px solid var(--line); border-radius: 3px;
+    padding: 22px 24px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+  .flaw { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+  .flaw-n {
+    font-family: var(--mono); font-size: 13px; color: var(--star);
+    border: 1px solid rgba(232,163,74,0.4); border-radius: 2px;
+    text-align: center; padding: 3px 0; line-height: 1.2;
+  }
+  .flaw-list { display: flex; flex-direction: column; gap: 18px; max-width: 74ch; }
+  .flaw h4 { margin-bottom: 3px; }
+  .flaw p { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+
+  .callout {
+    border-left: 3px solid var(--star); background: rgba(232,163,74,0.06);
+    padding: 16px 20px; border-radius: 0 3px 3px 0;
+    font-size: 16px; line-height: 1.6; color: var(--ink);
+    max-width: 72ch;
+  }
+  .callout.cold { border-left-color: var(--steel); background: rgba(94,169,232,0.07); }
+
+  figure { margin: 34px 0 0; }
+  figcaption { font-size: 14px; color: var(--ink-3); margin-top: 12px; line-height: 1.5; max-width: 76ch; }
+  .scroller { overflow-x: auto; }
+  svg.fig { display: block; width: 100%; height: auto; color: var(--ink-2); }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid rgba(34,49,76,0.75); vertical-align: top; }
+  th { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .tablebox { border: 1px solid var(--line); border-radius: 3px; background: var(--hull); overflow: hidden; }
+
+  .swatches { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .sw { border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--hull); }
+  .sw-chip { height: 46px; }
+  .sw-meta { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .sw-name { font-size: 13px; }
+  .sw-hex { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+
+  /* ---------- макет экрана ---------- */
+
+  .screen {
+    container-type: inline-size;
+    aspect-ratio: 16 / 9;
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-family: var(--ui);
+  }
+  .screen * { box-sizing: border-box; }
+
+  .topbar {
+    height: 4.1%;
+    display: flex; align-items: center; gap: 1.1cqw;
+    padding: 0 1.2cqw;
+    background: rgba(9,14,24,0.9);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95cqw; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden;
+  }
+  .topbar .sys { color: var(--ink); font-weight: 600; }
+  .topbar .sep { color: var(--ink-3); }
+  .topbar .push { margin-left: auto; }
+  .topbar .val { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .qbar { width: 7cqw; height: 0.42cqw; background: rgba(94,169,232,0.16); border-radius: 1px; overflow: hidden; }
+  .qbar i { display: block; height: 100%; width: 34%; background: var(--steel); }
+  .tick { width: 0.5cqw; height: 0.5cqw; border-radius: 50%; background: var(--good); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tick { animation: pulse 2.4s ease-in-out infinite; }
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .row-main { flex: 1; display: flex; min-height: 0; }
+
+  /* сцена станции */
+  .stage {
+    flex: 0 0 60%; position: relative; overflow: hidden;
+    background:
+      linear-gradient(180deg, #0A1220 0%, #0C1626 45%, #070C16 100%);
+  }
+  .dock-far {
+    position: absolute; inset: 12% 0 34% 0;
+    background:
+      radial-gradient(60% 80% at 20% 60%, rgba(94,169,232,0.10), transparent 70%),
+      radial-gradient(50% 70% at 78% 40%, rgba(232,163,74,0.10), transparent 70%);
+  }
+  .beam {
+    position: absolute; background: rgba(94,169,232,0.045);
+    border-left: 1px solid rgba(94,169,232,0.10);
+    transform: skewX(-9deg);
+  }
+  .crate { position: absolute; background: #101B2C; border: 1px solid rgba(94,169,232,0.22); }
+  .barlight { position: absolute; border-radius: 50%; background: rgba(232,163,74,0.5); filter: blur(1px); }
+  .barglow {
+    position: absolute; right: 0; top: 18%; width: 26%; bottom: 26%;
+    background: radial-gradient(70% 60% at 70% 50%, rgba(232,163,74,0.16), transparent 72%);
+  }
+  .fig-wrap { position: absolute; left: 12%; bottom: 15%; width: 18%; height: 54%; }
+  .fig-head {
+    position: absolute; left: 33%; top: 0; width: 34%; aspect-ratio: 1;
+    border-radius: 46% 46% 42% 42%;
+    background: linear-gradient(105deg, #080D16 52%, #17293F 100%);
+    box-shadow: inset -0.13cqw 0 0 rgba(94,169,232,0.4);
+  }
+  .fig-body {
+    position: absolute; left: 0; top: 12%; width: 100%; height: 88%;
+    background: linear-gradient(105deg, #070C14 52%, #15253B 100%);
+    clip-path: polygon(34% 0, 66% 0, 100% 13%, 91% 58%, 97% 100%, 3% 100%, 9% 58%, 0 13%);
+    box-shadow: inset -0.15cqw 0 0 rgba(94,169,232,0.35);
+  }
+  .nameplate {
+    position: absolute; left: 2.2cqw; top: 2cqw; display: flex; flex-direction: column; gap: 0.5cqw;
+  }
+  .nameplate .n1 { font-size: 1.9cqw; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+  .nameplate .n2 { font-size: 0.98cqw; color: var(--ink-2); }
+  .badges { display: flex; gap: 0.5cqw; margin-top: 0.3cqw; }
+  .badge {
+    font-size: 0.82cqw; padding: 0.22cqw 0.6cqw; border-radius: 2px;
+    border: 1px solid rgba(217,162,43,0.5); color: var(--warn); background: rgba(217,162,43,0.09);
+  }
+  .badge.raid { border-color: rgba(228,87,76,0.5); color: var(--bad); background: rgba(228,87,76,0.09); }
+
+  .speech {
+    position: absolute; left: 31%; bottom: 40%; width: 34%;
+    font-size: 0.98cqw; line-height: 1.45; color: var(--ink-2);
+    border-left: 2px solid rgba(232,163,74,0.55); padding-left: 0.8cqw;
+  }
+  .speech b { color: var(--star); font-weight: 600; display: block; font-size: 0.86cqw; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.25cqw; }
+
+  .feed {
+    position: absolute; left: 2.2cqw; bottom: 7cqw; width: 26cqw;
+    display: flex; flex-direction: column; gap: 0.35cqw; font-size: 0.92cqw;
+  }
+  .feed div { color: var(--ink-2); }
+  .feed .f2 { opacity: 0.62; }
+  .feed .f3 { opacity: 0.34; }
+  .feed em { font-style: normal; color: var(--good); font-family: var(--mono); }
+  .feed em.down { color: var(--bad); }
+
+  .gauges { position: absolute; left: 2.2cqw; bottom: 1.8cqw; }
+  .shipblock { display: flex; flex-direction: column; gap: 0.45cqw; width: 16cqw; }
+  .gauge { display: flex; flex-direction: row; align-items: center; gap: 0.6cqw; }
+  .gauge .g-lab {
+    font-size: 0.72cqw; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-3); width: 3.8cqw;
+  }
+  .gauge .g-bar { height: 0.4cqw; background: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; flex: 1; }
+  .gauge .g-bar i { display: block; height: 100%; background: var(--steel); }
+  .gauge .g-bar i.warn { background: var(--warn); }
+  .gauge .g-val {
+    font-family: var(--mono); font-size: 0.8cqw; color: var(--ink);
+    font-variant-numeric: tabular-nums; width: 5cqw; text-align: right; white-space: nowrap;
+  }
+  .reg {
+    font-family: var(--mono); font-size: 0.85cqw; color: var(--ink-2);
+    padding: 0.1cqw 0.45cqw; border: 1px solid var(--line); border-radius: 2px;
+  }
+  .reg.contact { color: var(--warn); border-color: rgba(217,162,43,0.5); background: rgba(217,162,43,0.1); }
+
+  /* панель */
+  .panel {
+    flex: 1; min-width: 0; background: var(--hull);
+    border-left: 1px solid var(--line);
+    display: flex; flex-direction: column;
+  }
+  .panel-head {
+    padding: 1.1cqw 1.2cqw 0.9cqw; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 0.7cqw;
+  }
+  .panel-head .ph1 { font-size: 1.25cqw; font-weight: 700; color: var(--ink); }
+  .panel-head .ph2 { font-size: 0.9cqw; color: var(--ink-3); margin-left: auto; }
+
+  .lot {
+    display: flex; align-items: center; gap: 0.5cqw;
+    padding: 0.7cqw 1.2cqw 0.5cqw; font-size: 0.88cqw; color: var(--ink-3);
+  }
+  .lot b { font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
+  .chip {
+    font-family: var(--mono); font-size: 0.85cqw; padding: 0.18cqw 0.62cqw;
+    border: 1px solid var(--line); border-radius: 2px; color: var(--ink-2); background: transparent;
+  }
+  .chip.on { border-color: var(--steel-dim); background: rgba(94,169,232,0.14); color: var(--ink); }
+
+  .mkt { flex: 1 1 auto; min-height: 0; padding: 0 1.2cqw; overflow: hidden; }
+  .mkt-head, .mkt-row {
+    display: grid;
+    grid-template-columns: 7.2cqw 2.8cqw 2.8cqw 3.9cqw 10.2cqw;
+    gap: 0.85cqw; align-items: center;
+  }
+  .mkt-head {
+    font-size: 0.78cqw; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+    padding: 0.32cqw 0.5cqw; border-bottom: 1px solid var(--line);
+  }
+  .mkt-row {
+    padding: 0.4cqw 0.5cqw; border-bottom: 1px solid rgba(34,49,76,0.5);
+    font-size: 0.95cqw; position: relative;
+  }
+  .mkt-row .g-name { color: var(--ink); }
+  .mkt-row .g-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mkt-row .g-role {
+    display: block; font-size: 0.76cqw; color: var(--ink-3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mkt-row .p { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .mkt-row .p-buy { color: var(--steel); }
+  .mkt-row .p-sell { color: var(--star); }
+  .mkt-row .p-off { color: var(--ink-3); }
+  .depth { display: flex; align-items: center; gap: 0.3cqw; justify-content: flex-end; }
+  .depth .d-bar { width: 2.1cqw; height: 0.34cqw; background: rgba(255,255,255,0.09); border-radius: 1px; overflow: hidden; }
+  .depth .d-bar i { display: block; height: 100%; background: var(--ink-3); }
+  .depth .d-num { font-family: var(--mono); font-size: 0.78cqw; color: var(--ink-3); }
+  .mem { font-size: 0.84cqw; color: var(--ink-2); font-family: var(--mono); }
+  .mem .age { color: var(--ink-3); }
+  .mem .stale { color: #4A5872; }
+  .mem .win { color: var(--good); }
+  .mem .none { color: #3E4A61; }
+  .mkt-row.sel { background: rgba(94,169,232,0.09); }
+  .mkt-row.sel::before {
+    content: ""; position: absolute; left: -1.2cqw; top: 0; bottom: 0; width: 0.22cqw; background: var(--steel);
+  }
+
+  .deal {
+    margin: 0 1.2cqw; padding: 0.85cqw 0.95cqw;
+    border: 1px solid var(--steel-dim); border-radius: 2px; background: rgba(94,169,232,0.06);
+    display: flex; flex-direction: column; gap: 0.6cqw;
+  }
+  .deal-top { display: flex; align-items: center; gap: 0.6cqw; font-size: 1cqw; }
+  .deal-top .dir { color: var(--steel); font-weight: 600; }
+  .deal-top .who { color: var(--ink); font-weight: 600; }
+  .deal-top .qty { margin-left: auto; font-family: var(--mono); font-size: 1.15cqw; color: var(--ink); }
+  .stepper { display: flex; align-items: center; gap: 0.4cqw; }
+  .step-btn {
+    width: 1.5cqw; height: 1.5cqw; border: 1px solid var(--line); border-radius: 2px;
+    color: var(--ink-2); font-size: 0.95cqw; display: grid; place-items: center; background: rgba(255,255,255,0.03);
+  }
+  .slider { height: 0.42cqw; background: rgba(255,255,255,0.09); border-radius: 1px; position: relative; flex: 1; }
+  .slider i { position: absolute; left: 0; top: 0; bottom: 0; width: 20%; background: var(--steel-dim); border-radius: 1px; }
+  .slider b { position: absolute; left: 20%; top: 50%; width: 0.62cqw; height: 0.62cqw; margin: -0.31cqw 0 0 -0.31cqw; background: var(--steel); border-radius: 50%; }
+  .deal-nums { display: flex; gap: 1.2cqw; font-size: 0.86cqw; color: var(--ink-3); font-family: var(--mono); }
+  .deal-nums b { color: var(--ink-2); font-weight: 400; }
+  .deal-after { display: flex; gap: 1.2cqw; font-size: 0.86cqw; font-family: var(--mono); color: var(--ink-3); }
+  .deal-after .to { color: var(--ink); }
+  .deal-after .to.bad { color: var(--bad); }
+
+  .btn-row { padding: 0.9cqw 1.2cqw 1.1cqw; display: flex; gap: 0.6cqw; }
+  .btn {
+    font-family: var(--ui); font-size: 0.98cqw; border-radius: 2px;
+    padding: 0.62cqw 1cqw; border: 1px solid var(--line);
+    background: rgba(255,255,255,0.035); color: var(--ink-2);
+    display: inline-flex; align-items: center; gap: 0.4cqw; white-space: nowrap;
+  }
+  .btn.primary {
+    border-color: var(--steel-dim); background: rgba(94,169,232,0.16); color: var(--ink); font-weight: 600;
+    box-shadow: inset 0.16cqw 0 0 var(--steel);
+  }
+  .btn.wide { flex: 1; justify-content: center; }
+  .btn.caret { padding-inline: 0.7cqw; }
+
+  /* рельс */
+  .rail {
+    flex: 0 0 3.34%; background: #0A111C; border-left: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: stretch; padding: 0.4cqw 0;
+  }
+  .rail-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 0.18cqw;
+    padding: 0.55cqw 0; color: var(--ink-3); font-size: 0.62cqw; text-align: center; line-height: 1.1;
+    position: relative;
+  }
+  .rail-btn .ico {
+    width: 1.35cqw; height: 1.35cqw; border: 1px solid currentColor; border-radius: 2px; opacity: 0.85;
+  }
+  .rail-btn .ico.round { border-radius: 50%; }
+  .rail-btn .ico.split { border-radius: 2px; box-shadow: inset 0 -0.4cqw 0 -0.28cqw currentColor; }
+  .rail-btn.on { color: var(--ink); background: rgba(94,169,232,0.12); }
+  .rail-btn.on::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 0.18cqw; background: var(--steel); }
+  .rail-sep { height: 1px; background: var(--line); margin: 0.5cqw 0.5cqw; }
+  .rail-badge {
+    position: absolute; top: 0.35cqw; right: 0.5cqw; min-width: 0.85cqw; height: 0.85cqw;
+    border-radius: 1px; background: var(--star); color: #0B1018;
+    font-size: 0.58cqw; font-weight: 700; display: grid; place-items: center; font-family: var(--mono);
+  }
+
+  /* вид системы */
+  .space {
+    flex: 1; position: relative; overflow: hidden;
+    background: radial-gradient(120% 100% at 50% 50%, #0B1424 0%, #070C16 70%);
+  }
+  .orbit { position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%); border: 1px solid rgba(94,169,232,0.28); border-radius: 50%; }
+  .sun { position: absolute; left: 50%; top: 52%; width: 5.2cqw; aspect-ratio: 1; margin: -2.6cqw 0 0 -2.6cqw; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #F7C46B, #E8A34A 60%, #C87A22); box-shadow: 0 0 3cqw rgba(232,163,74,0.28); }
+  .obj {
+    position: absolute; width: 16cqw; margin-left: -8cqw;
+    display: flex; flex-direction: column; align-items: center; gap: 0.22cqw;
+  }
+  .obj .mark { width: 1.5cqw; height: 1.5cqw; }
+  .obj .lab { font-size: 0.85cqw; color: var(--ink); white-space: nowrap; }
+  .obj .sub { font-size: 0.7cqw; color: var(--ink-3); }
+  .m-station { background: #4FC08D; border-radius: 2px; }
+  .m-gate { background: #5EA9E8; transform: rotate(45deg); }
+  .m-planet { background: #6E9B4A; border-radius: 50%; }
+  .m-ship { width: 0.9cqw; height: 0.9cqw; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 50% 74%, 0 100%); }
+  .ring {
+    position: absolute; left: 50%; top: 0.75cqw; transform: translate(-50%, -50%);
+    width: 3.2cqw; aspect-ratio: 1;
+    border: 1px solid var(--star); border-radius: 50%; opacity: 0.85;
+  }
+  .ring::after {
+    content: ""; position: absolute; inset: -0.45cqw; border: 1px dashed rgba(232,163,74,0.35); border-radius: 50%;
+  }
+
+  .hud { position: absolute; inset: 0; pointer-events: none; }
+  .hud-tl { position: absolute; left: 1.4cqw; top: 1.2cqw; }
+  .hud-bl { position: absolute; left: 1.4cqw; bottom: 1.4cqw; }
+  .hud-bc {
+    position: absolute; left: 50%; bottom: 1.4cqw; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 0.9cqw;
+    background: rgba(10,16,26,0.82); border: 1px solid var(--line); border-radius: 2px; padding: 0.6cqw 0.9cqw;
+  }
+  .hud-tc {
+    position: absolute; left: 50%; top: 5.6cqw; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 0.5cqw;
+    font-size: 0.85cqw; color: var(--warn);
+    border: 1px solid rgba(217,162,43,0.45); background: rgba(217,162,43,0.10);
+    border-radius: 2px; padding: 0.25cqw 0.7cqw;
+  }
+  .tgt-name { font-size: 1cqw; color: var(--ink); font-weight: 600; }
+  .tgt-num { font-family: var(--mono); font-size: 0.9cqw; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .tgt-sep { width: 1px; height: 1.6cqw; background: var(--line); }
+
+  /* спека кнопок */
+  .btn-demo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .ui-btn {
+    font: inherit; font-size: 15px; line-height: 1;
+    padding: 13px 18px; min-height: 44px;
+    border-radius: 2px; border: 1px solid var(--line);
+    background: rgba(255,255,255,0.035); color: var(--ink-2);
+    cursor: pointer; transition: background 90ms linear, border-color 90ms linear, color 90ms linear;
+  }
+  .ui-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(94,169,232,0.5); color: var(--ink); }
+  .ui-btn:active { transform: translateY(1px); }
+  .ui-btn:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
+  .ui-btn.primary {
+    border-color: var(--steel-dim); background: rgba(94,169,232,0.16); color: var(--ink); font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--steel);
+  }
+  .ui-btn.primary:hover { background: rgba(94,169,232,0.26); }
+  .ui-btn.danger { border-color: rgba(228,87,76,0.45); color: #F3A29C; background: rgba(228,87,76,0.10); }
+  .ui-btn.danger:hover { background: rgba(228,87,76,0.2); border-color: var(--bad); color: #fff; }
+  .ui-btn.ghost { border-color: transparent; background: transparent; }
+  .ui-btn.ghost:hover { border-color: var(--line); background: rgba(255,255,255,0.05); }
+  .ui-btn[disabled] { opacity: 0.35; border-color: transparent; cursor: not-allowed; }
+  .ui-btn[disabled]:hover { background: rgba(255,255,255,0.035); color: var(--ink-2); border-color: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-btn { transition: none; }
+    .ui-btn:active { transform: none; }
+  }
+
+  .qa { display: flex; flex-direction: column; gap: 16px; }
+  .q {
+    border: 1px solid var(--line); border-left: 3px solid var(--steel); border-radius: 0 3px 3px 0;
+    background: var(--hull); padding: 16px 20px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .q .qn { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+  .q .qq { font-size: 17px; color: var(--ink); font-weight: 600; }
+  .q .qw { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+
+  .foot { padding: 40px 0 70px; color: var(--ink-3); font-size: 14px; border-top: 1px solid var(--line); margin-top: 60px; }
+
+  .two { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+  .stack-16 { display: flex; flex-direction: column; gap: 16px; }
+  .stack-24 { display: flex; flex-direction: column; gap: 24px; }
+  .stack-34 { display: flex; flex-direction: column; gap: 34px; }
+</style>
+
+<header class="masthead">
+  <div class="wrap stack">
+    <p class="eyebrow">space-trader · интерфейсный заход · фаза 1</p>
+    <h1>Причал и приборы</h1>
+    <p class="lede">
+      Разбор того, что на экране сейчас, и предложение по двум экранам, на которых
+      игрок проводит весь забег: станция и вид системы. Со схемами, размерами
+      и спекой кнопок — чтобы дальше спорить о конкретных числах, а не о словах.
+    </p>
+    <dl class="facts">
+      <div class="fact"><dt>Что решаем</dt><dd>раскладку, а не палитру</dd></div>
+      <div class="fact"><dt>Опора</dt><dd>CLAUDE.md, разд. 4, 8, 13</dd></div>
+      <div class="fact"><dt>Стек</dt><dd>UI Toolkit, uxml + uss</dd></div>
+      <div class="fact"><dt>Арт</dt><dd>заказывается в фазе 4, сетка нужна сейчас</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ ДИАГНОЗ ============================ -->
+<section id="diagnoz">
+  <div class="wrap sec-head">
+    <p class="eyebrow">01 · Диагноз</p>
+    <h2>Экран станции сейчас — это диалоговое окно поверх игры</h2>
+    <p class="note" style="max-width:70ch">
+      Не «некрасиво» — а читается как отладочная форма. Вид системы, наоборот,
+      хорош: чистый, читаемый, объекты подписаны. Ломает его не картинка, а то,
+      что HUD — это текст по углам, а не приборы. Восемь конкретных вещей,
+      от которых я отталкиваюсь.
+    </p>
+  </div>
+  <div class="wrap flaw-list">
+
+    <div class="flaw">
+      <div class="flaw-n">1</div>
+      <div>
+        <h4>Станция не выглядит местом</h4>
+        <p>Модальное окно висит над той же сценой, из которой игрок только что прилетел.
+        Прибытие — единственный момент, ради которого в этом жанре живёт интерес
+        (раздел 5: «арт-бюджет тратится на точки прибытия»), а сейчас оно ничем
+        не отмечено. Прилетел — открылась форма.</p>
+      </div>
+    </div>
+
+    <div class="flaw">
+      <div class="flaw-n">2</div>
+      <div>
+        <h4>Раздел 8 требует, чтобы экран не выглядел таблицей — а он таблица</h4>
+        <p>Восемь колонок одного веса, все числа одного цвета и кегля.
+        Глазу не за что зацепиться: цена покупки, цена продажи, склад и подсказка
+        выглядят одинаково важными, хотя решение принимается по двум из них.</p>
+      </div>
+    </div>
+
+    <div class="flaw">
+      <div class="flaw-n">3</div>
+      <div>
+        <h4>Шестнадцать кнопок там, где нужна одна</h4>
+        <p>«Взять» и «Сдать» в каждой строке, половина неактивна, но нарисована
+        и занимает место. Размер партии при этом задаётся в другом конце панели —
+        глаз ходит через весь экран, чтобы собрать одно действие.</p>
+      </div>
+    </div>
+
+    <div class="flaw">
+      <div class="flaw-n">4</div>
+      <div>
+        <h4>Главного числа игры на экране нет</h4>
+        <p>Кредиты и трюм показаны дважды — в верхней строке и в подвале панели, —
+        а налога, квартала и срока до платежа нет нигде. Весь забег устроен вокруг
+        двенадцати платежей, и именно они невидимы. «день 0,03 · кв. 1» не говорит,
+        сколько осталось и сколько нужно.</p>
+      </div>
+    </div>
+
+    <div class="flaw">
+      <div class="flaw-n">5</div>
+      <div>
+        <h4>Не видно, что время идёт</h4>
+        <p>Раздел 4: автопаузы нет, стоянка у причала мир не замораживает, цена
+        раздумий берётся миром. Но на экране рынка ничто об этом не говорит —
+        и игрок честно считает, что он в меню. Механика есть, а обещания она
+        не выполняет, потому что её не видно.</p>
+      </div>
+    </div>
+
+    <div class="flaw">
+      <div class="flaw-n">6</div>
+      <div>
+        <h4>Единственная цветная подсказка на экране подсказывает не то</h4>
+        <p>«↓ брать / ↑ сдавать» выводится из типа станции — то есть ровно из того,
+        что и так написано на карте. По вашему же разбору информационной асимметрии
+        узкое место сформулировано так: «планировщик по памяти слишком часто прав,
+        <b>потому что цену подсказывает карта</b>». Эта колонка подсказывает её ещё раз,
+        крупно и цветом.</p>
+      </div>
+    </div>
+
+    <div class="flaw">
+      <div class="flaw-n">7</div>
+      <div>
+        <h4>Наложение текста внизу панели</h4>
+        <p>«выход из системы» лежит поверх «Топливо 14/14 · 19 кр/ед». Мелочь,
+        но она же признак: у панели нет сетки, элементы расставлены по месту,
+        а не по колонкам и шагу.</p>
+      </div>
+    </div>
+
+    <div class="flaw">
+      <div class="flaw-n">8</div>
+      <div>
+        <h4>В полёте нет ответа на два вопроса, которые задаются постоянно</h4>
+        <p>Сколько лететь до цели и почему время только что замедлилось.
+        ETA нет вообще, а регистр времени (пилотирование / крейсер / контакт)
+        меняется сам и виден только по скорости картинки. Раздел 4 обещает
+        звуковой сигнал на контакте — визуального нет. Подсказки по управлению
+        при этом прибиты внизу навсегда и будут там на сотом часу.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ ЧЕТЫРЕ МЕСТА ============================ -->
+<section id="mesta">
+  <div class="wrap sec-head">
+    <p class="eyebrow">02 · Общий каркас</p>
+    <h2>Четыре постоянных места, одинаковых на обоих экранах</h2>
+    <p class="note" style="max-width:70ch">
+      Прежде чем рисовать станцию, надо решить, что не двигается никогда.
+      Тогда переход «полёт → станция» перестаёт быть сменой интерфейса
+      и становится сменой содержимого. Игрок учит расположение один раз.
+    </p>
+  </div>
+
+  <div class="wrap-wide">
+    <figure>
+      <div class="scroller">
+        <svg class="fig" viewBox="0 0 1200 380" role="img" aria-label="Схема: на экране полёта и на экране станции верхняя полоса, левый нижний угол и правый рельс стоят на одних и тех же местах, меняется только центральное содержимое">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <!-- левый экран -->
+          <text x="10" y="18" font-size="12" fill="currentColor" letter-spacing="1.4">ПОЛЁТ</text>
+          <rect x="10" y="30" width="520" height="300" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+          <rect x="10" y="30" width="520" height="34" fill="#5EA9E8" fill-opacity="0.18" stroke="#5EA9E8" stroke-opacity="0.7"/>
+          <text x="270" y="52" font-size="12" fill="#DFE7F3" text-anchor="middle">мир, время, налог, напарник</text>
+
+          <rect x="466" y="64" width="64" height="266" fill="#5EA9E8" fill-opacity="0.18" stroke="#5EA9E8" stroke-opacity="0.7"/>
+          <text x="498" y="190" font-size="11" fill="#DFE7F3" text-anchor="middle" transform="rotate(-90 498 190)">рельс: куда пойти</text>
+
+          <rect x="22" y="252" width="180" height="66" fill="#5EA9E8" fill-opacity="0.18" stroke="#5EA9E8" stroke-opacity="0.7"/>
+          <text x="112" y="290" font-size="12" fill="#DFE7F3" text-anchor="middle">мой корабль</text>
+
+          <rect x="22" y="76" width="432" height="164" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="4 4"/>
+          <text x="238" y="162" font-size="13" fill="currentColor" text-anchor="middle">система: объекты, корабли, бой</text>
+
+          <rect x="214" y="278" width="240" height="40" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+          <text x="334" y="303" font-size="11.5" fill="currentColor" text-anchor="middle">цель: имя · дистанция · ETA</text>
+
+          <!-- правый экран -->
+          <text x="670" y="18" font-size="12" fill="currentColor" letter-spacing="1.4">СТАНЦИЯ</text>
+          <rect x="670" y="30" width="520" height="300" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+          <rect x="670" y="30" width="520" height="34" fill="#5EA9E8" fill-opacity="0.18" stroke="#5EA9E8" stroke-opacity="0.7"/>
+          <text x="930" y="52" font-size="12" fill="#DFE7F3" text-anchor="middle">мир, время, налог, напарник</text>
+
+          <rect x="1126" y="64" width="64" height="266" fill="#5EA9E8" fill-opacity="0.18" stroke="#5EA9E8" stroke-opacity="0.7"/>
+          <text x="1158" y="190" font-size="11" fill="#DFE7F3" text-anchor="middle" transform="rotate(-90 1158 190)">рельс: куда пойти</text>
+
+          <rect x="682" y="252" width="180" height="66" fill="#5EA9E8" fill-opacity="0.18" stroke="#5EA9E8" stroke-opacity="0.7"/>
+          <text x="772" y="290" font-size="12" fill="#DFE7F3" text-anchor="middle">мой корабль</text>
+
+          <rect x="682" y="76" width="240" height="164" fill="#E8A34A" fill-opacity="0.12" stroke="#E8A34A" stroke-opacity="0.55"/>
+          <text x="802" y="152" font-size="12.5" fill="#E8A34A" text-anchor="middle">сцена станции</text>
+          <text x="802" y="172" font-size="11" fill="currentColor" text-anchor="middle">арт, человек, лента причала</text>
+
+          <rect x="934" y="76" width="180" height="242" fill="#E8A34A" fill-opacity="0.12" stroke="#E8A34A" stroke-opacity="0.55"/>
+          <text x="1024" y="192" font-size="12.5" fill="#E8A34A" text-anchor="middle">панель</text>
+          <text x="1024" y="212" font-size="11" fill="currentColor" text-anchor="middle">рынок · верфь · бар</text>
+
+          <!-- связи -->
+          <line x1="530" y1="47" x2="664" y2="47" stroke="currentColor" stroke-opacity="0.55" marker-end="url(#ar)"/>
+          <line x1="530" y1="285" x2="664" y2="285" stroke="currentColor" stroke-opacity="0.55" marker-end="url(#ar)"/>
+          <path d="M498 336 C 498 360, 1158 360, 1158 336" fill="none" stroke="currentColor" stroke-opacity="0.55" marker-end="url(#ar)"/>
+          <text x="828" y="374" font-size="11" fill="currentColor" text-anchor="middle">те же три места не двигаются · меняется только центр</text>
+        </svg>
+      </div>
+      <figcaption>
+        Синим — то, что живёт на обоих экранах и никогда не переезжает. Жёлтым — единственное,
+        что подменяется при стыковке. Отсюда правило: верх — про забег, левый низ — про корабль,
+        правый край — про переходы, центр — про то, что происходит сейчас.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap" style="margin-top:34px">
+    <div class="card-grid">
+      <div class="card">
+        <h4>Верх — про забег</h4>
+        <p class="note">Система и её тип, день, полоса квартала, <b>ставка налога и срок до платежа</b>,
+        кошелёк, напарник: где он и что делает. Это то, что игрок проверяет, не прекращая
+        того, чем занят.</p>
+      </div>
+      <div class="card">
+        <h4>Левый низ — про корабль</h4>
+        <p class="note">Корпус, топливо, трюм — тремя полосками, а не строкой текста.
+        Полоска отвечает на «сколько осталось» без чтения. Там же предупреждения об износе
+        и боезапас, когда он появится.</p>
+      </div>
+      <div class="card">
+        <h4>Правый край — переходы</h4>
+        <p class="note">Вертикальный рельс у самого края экрана: мышь долетает до края
+        не целясь. В полёте — карта, цены, журнал, флот. На станции сверху добавляются
+        рынок, верфь, ангар, работа, бар.</p>
+      </div>
+      <div class="card">
+        <h4>Центр — сейчас</h4>
+        <p class="note">В полёте это сама система: она и есть интерфейс, HUD её только
+        окантовывает. На станции — сцена и панель. Никаких модальных окон поверх,
+        кроме события и переговоров.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ СТАНЦИЯ ============================ -->
+<section id="stanciya">
+  <div class="wrap sec-head">
+    <p class="eyebrow">03 · Станция</p>
+    <h2>Не окно, а место: слева живое, справа терминал</h2>
+    <p class="note" style="max-width:70ch">
+      Ровно то, что вы описали: фон-картинка с доком и баром, человек на переднем плане,
+      панель с магазином и кнопками разделов. Ниже — как это раскладывается по сетке
+      и что в этой раскладке делает каждый кусок. Макет рабочий: это HTML, а не картинка,
+      пропорции честные.
+    </p>
+  </div>
+
+  <div class="wrap-wide stack-34">
+
+    <figure style="margin-top:0">
+      <div class="screen">
+        <div class="topbar">
+          <span class="sys">Мерид</span><span class="dim">рудная</span>
+          <span class="sep">·</span>
+          <span class="tick"></span><span>день <span class="val">31,4</span></span>
+          <span class="reg">▶ у причала</span>
+          <span class="sep">·</span>
+          <span>кв. <span class="val">1</span></span>
+          <div class="qbar"><i></i></div>
+          <span class="sep">·</span>
+          <span>налог <span class="val" style="color:var(--warn)">1 200</span> через <span class="val">59 дн</span></span>
+          <span class="push"></span>
+          <span>кредиты <span class="val">3 000</span></span>
+          <span class="sep">·</span>
+          <span>Хеми: Ксан, у причала</span>
+        </div>
+
+        <div class="row-main">
+          <!-- сцена -->
+          <div class="stage">
+            <div class="dock-far"></div>
+            <div class="beam" style="left:6%;top:14%;width:2%;height:52%"></div>
+            <div class="beam" style="left:26%;top:10%;width:1.4%;height:60%"></div>
+            <div class="beam" style="left:52%;top:16%;width:2.4%;height:46%"></div>
+            <div class="barglow"></div>
+            <div class="crate" style="left:44%;bottom:20%;width:7%;height:9%"></div>
+            <div class="crate" style="left:52%;bottom:20%;width:5%;height:6%"></div>
+            <div class="crate" style="left:46%;bottom:29%;width:4%;height:5%"></div>
+            <div class="crate" style="left:63%;bottom:22%;width:9%;height:12%"></div>
+            <div class="barlight" style="right:8%;top:34%;width:0.5%;aspect-ratio:1"></div>
+            <div class="barlight" style="right:14%;top:40%;width:0.4%;aspect-ratio:1"></div>
+            <div class="barlight" style="right:5%;top:46%;width:0.45%;aspect-ratio:1"></div>
+
+            <div class="fig-wrap">
+              <div class="fig-head"></div>
+              <div class="fig-body"></div>
+            </div>
+
+            <div class="nameplate">
+              <div class="n1">Станция Мерид</div>
+              <div class="n2">рудная · Совет · причал 3 из 8 занят</div>
+              <div class="badges">
+                <span class="badge">эпидемия · 14 дн</span>
+                <span class="badge raid">набег пиратов</span>
+              </div>
+            </div>
+
+            <div class="speech">
+              <b>Диспетчер Кайса</b>
+              Руду берите, пока цех Ксана стоит. Вернётесь — будет по двадцать два.
+            </div>
+
+            <div class="feed">
+              <div>Разгрузили 40 промтоваров · <em class="down">−3 кр</em></div>
+              <div class="f2">«Сарн-2» отстыковался, ушёл к вратам</div>
+              <div class="f3">Цех принял 120 руды</div>
+            </div>
+
+            <div class="gauges shipblock">
+              <div class="gauge">
+                <span class="g-lab">корпус</span>
+                <span class="g-bar"><i style="width:82%"></i></span>
+                <span class="g-val">49 / 60</span>
+              </div>
+              <div class="gauge">
+                <span class="g-lab">топливо</span>
+                <span class="g-bar"><i class="warn" style="width:34%"></i></span>
+                <span class="g-val">4,8 / 14</span>
+              </div>
+              <div class="gauge">
+                <span class="g-lab">трюм</span>
+                <span class="g-bar"><i style="width:0%"></i></span>
+                <span class="g-val">0 / 50</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- панель -->
+          <div class="panel">
+            <div class="panel-head">
+              <span class="ph1">Рынок</span>
+              <span class="ph2">склад обновлён только что</span>
+            </div>
+
+            <div class="lot">
+              <b>партия</b>
+              <span class="chip">1</span>
+              <span class="chip on">10</span>
+              <span class="chip">макс</span>
+              <span class="dim" style="font-size:0.8cqw">Shift ×10 · Ctrl макс</span>
+            </div>
+
+            <div class="mkt">
+              <div class="mkt-head">
+                <span>товар</span>
+                <span style="text-align:right">взять</span>
+                <span style="text-align:right">сдать</span>
+                <span style="text-align:right">склад</span>
+                <span>помнишь</span>
+              </div>
+
+              <div class="mkt-row">
+                <span class="g-name">руда<span class="g-role">сырьё</span></span>
+                <span class="p p-buy">17</span>
+                <span class="p p-sell">16</span>
+                <span class="depth"><span class="d-bar"><i style="width:100%"></i></span><span class="d-num">2600</span></span>
+                <span class="mem">Ксан <b>24</b> <span class="age">6 дн</span> <span class="win">+7</span></span>
+              </div>
+
+              <div class="mkt-row sel">
+                <span class="g-name">промтовары<span class="g-role">переработка</span></span>
+                <span class="p p-buy">73</span>
+                <span class="p p-sell">68</span>
+                <span class="depth"><span class="d-bar"><i style="width:32%"></i></span><span class="d-num">280</span></span>
+                <span class="mem">Хеман <b>96</b> <span class="age">3 дн</span> <span class="win">+23</span></span>
+              </div>
+
+              <div class="mkt-row">
+                <span class="g-name">чипы<span class="g-role">вершина цепи</span></span>
+                <span class="p p-off">—</span>
+                <span class="p p-sell">150</span>
+                <span class="depth"><span class="d-num">нет</span></span>
+                <span class="mem">Аврелия <b>232</b> <span class="stale">14 дн</span></span>
+              </div>
+
+              <div class="mkt-row">
+                <span class="g-name">еда<span class="g-role">портится</span></span>
+                <span class="p p-buy">42</span>
+                <span class="p p-sell">38</span>
+                <span class="depth"><span class="d-bar"><i style="width:32%"></i></span><span class="d-num">280</span></span>
+                <span class="mem">Кайрос <b>26</b> <span class="age">9 дн</span></span>
+              </div>
+
+              <div class="mkt-row">
+                <span class="g-name">медикаменты<span class="g-role">событийный</span></span>
+                <span class="p p-buy">169</span>
+                <span class="p p-sell">156</span>
+                <span class="depth"><span class="d-bar"><i style="width:32%"></i></span><span class="d-num">280</span></span>
+                <span class="mem"><span class="none">не был нигде</span></span>
+              </div>
+
+              <div class="mkt-row">
+                <span class="g-name">оружие<span class="g-role">к фронту</span></span>
+                <span class="p p-off">—</span>
+                <span class="p p-sell">104</span>
+                <span class="depth"><span class="d-num">нет</span></span>
+                <span class="mem">Ксан <b>158</b> <span class="age">8 дн</span></span>
+              </div>
+
+              <div class="mkt-row">
+                <span class="g-name">пряности<span class="g-role">роскошь</span></span>
+                <span class="p p-off">—</span>
+                <span class="p p-sell">242</span>
+                <span class="depth"><span class="d-num">нет</span></span>
+                <span class="mem"><span class="none">не был нигде</span></span>
+              </div>
+
+              <div class="mkt-row">
+                <span class="g-name">топливо<span class="g-role">трюм или бак</span></span>
+                <span class="p p-buy">19</span>
+                <span class="p p-sell">18</span>
+                <span class="depth"><span class="d-bar"><i style="width:100%"></i></span><span class="d-num">2600</span></span>
+                <span class="mem">Дрейн <b>20</b> <span class="stale">21 дн</span></span>
+              </div>
+            </div>
+
+            <div class="deal">
+              <div class="deal-top">
+                <span class="dir">взять</span>
+                <span class="who">промтовары</span>
+                <span class="qty">10</span>
+              </div>
+              <div class="stepper">
+                <span class="step-btn">−</span>
+                <span class="slider"><i></i><b></b></span>
+                <span class="step-btn">+</span>
+              </div>
+              <div class="deal-nums">
+                <span>средняя <b>73,4</b></span>
+                <span>последняя <b>74,1</b></span>
+                <span>итого <b style="color:var(--ink)">734</b></span>
+              </div>
+              <div class="deal-after">
+                <span>кредиты 3 000 → <span class="to">2 266</span></span>
+                <span>трюм 0 → <span class="to">10</span></span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <span class="btn primary wide">Взять 10 за 734</span>
+              <span class="btn">Отчалить</span>
+              <span class="btn caret">▾</span>
+            </div>
+          </div>
+
+          <!-- рельс -->
+          <div class="rail">
+            <span class="rail-btn on"><span class="ico"></span>рынок</span>
+            <span class="rail-btn"><span class="ico split"></span>верфь</span>
+            <span class="rail-btn"><span class="ico round"></span>ангар</span>
+            <span class="rail-btn"><span class="ico"></span>работа</span>
+            <span class="rail-btn"><span class="ico round"></span>бар</span>
+            <span class="rail-sep"></span>
+            <span class="rail-btn"><span class="ico"></span>карта</span>
+            <span class="rail-btn"><span class="ico"></span>цены</span>
+            <span class="rail-btn"><span class="rail-badge">3</span><span class="ico"></span>журнал</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        Макет в пропорции 16 : 9. Силуэт человека и блоки груза стоят на местах будущего арта —
+        сейчас это ровно те прямоугольники, которые фаза 1 и предполагает, но уже по финальной сетке.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="scroller">
+        <svg class="fig" viewBox="0 0 1200 400" role="img" aria-label="Раскладка экрана станции в пикселях при разрешении 1920 на 1080: верхняя полоса 44, сцена 1152, панель 704, рельс 64">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <rect x="60" y="40" width="1080" height="330" fill="none" stroke="currentColor" stroke-opacity="0.45"/>
+
+          <!-- верхняя полоса -->
+          <rect x="60" y="40" width="1080" height="24" fill="#5EA9E8" fill-opacity="0.16" stroke="#5EA9E8" stroke-opacity="0.6"/>
+          <text x="70" y="57" font-size="11" fill="#DFE7F3">верхняя полоса · h 44</text>
+
+          <!-- сцена -->
+          <rect x="60" y="64" width="648" height="306" fill="#E8A34A" fill-opacity="0.07" stroke="#E8A34A" stroke-opacity="0.4"/>
+          <text x="384" y="88" font-size="12" fill="#E8A34A" text-anchor="middle">сцена · 1152 (60 %)</text>
+
+          <rect x="76" y="100" width="150" height="46" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+          <text x="151" y="121" font-size="10.5" fill="currentColor" text-anchor="middle">плашка станции</text>
+          <text x="151" y="136" font-size="9.5" fill="currentColor" fill-opacity="0.7" text-anchor="middle">имя · тип · состояния</text>
+
+          <rect x="150" y="150" width="86" height="130" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+          <text x="193" y="210" font-size="10.5" fill="currentColor" text-anchor="middle">человек</text>
+          <text x="193" y="225" font-size="9.5" fill="currentColor" fill-opacity="0.7" text-anchor="middle">≈ 56 % высоты</text>
+
+          <rect x="256" y="250" width="180" height="34" fill="none" stroke="#E8A34A" stroke-opacity="0.5"/>
+          <text x="346" y="271" font-size="10.5" fill="#E8A34A" text-anchor="middle">реплика</text>
+
+          <rect x="76" y="292" width="200" height="30" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+          <text x="176" y="311" font-size="10.5" fill="currentColor" text-anchor="middle">лента причала · 3 строки</text>
+
+          <rect x="76" y="328" width="200" height="30" fill="#5EA9E8" fill-opacity="0.16" stroke="#5EA9E8" stroke-opacity="0.6"/>
+          <text x="176" y="347" font-size="10.5" fill="#DFE7F3" text-anchor="middle">приборы корабля</text>
+
+          <text x="560" y="200" font-size="10.5" fill="currentColor" fill-opacity="0.75" text-anchor="middle">бар — правый край картины,</text>
+          <text x="560" y="215" font-size="10.5" fill="currentColor" fill-opacity="0.75" text-anchor="middle">камера доедет до него</text>
+
+          <!-- панель -->
+          <rect x="708" y="64" width="396" height="306" fill="#E8A34A" fill-opacity="0.07" stroke="#E8A34A" stroke-opacity="0.4"/>
+          <text x="906" y="88" font-size="12" fill="#E8A34A" text-anchor="middle">панель · 704 фикс.</text>
+          <line x1="722" y1="98" x2="1090" y2="98" stroke="currentColor" stroke-opacity="0.3"/>
+          <text x="722" y="116" font-size="10.5" fill="currentColor">заголовок раздела · h 56</text>
+          <line x1="722" y1="124" x2="1090" y2="124" stroke="currentColor" stroke-opacity="0.3"/>
+          <text x="722" y="142" font-size="10.5" fill="currentColor">размер партии · h 40</text>
+          <line x1="722" y1="150" x2="1090" y2="150" stroke="currentColor" stroke-opacity="0.3"/>
+          <text x="722" y="168" font-size="10.5" fill="currentColor">строки товаров · h 44 каждая</text>
+          <rect x="722" y="176" width="368" height="88" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="3 3"/>
+          <text x="906" y="224" font-size="10" fill="currentColor" fill-opacity="0.7" text-anchor="middle">ListView, виртуализация</text>
+          <rect x="722" y="274" width="368" height="56" fill="#5EA9E8" fill-opacity="0.14" stroke="#5EA9E8" stroke-opacity="0.55"/>
+          <text x="906" y="298" font-size="10.5" fill="#DFE7F3" text-anchor="middle">блок сделки · h 132</text>
+          <text x="906" y="313" font-size="9.5" fill="#DFE7F3" fill-opacity="0.75" text-anchor="middle">количество, средняя цена, последствие</text>
+          <rect x="722" y="338" width="368" height="24" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+          <text x="906" y="354" font-size="10.5" fill="currentColor" text-anchor="middle">действия · h 64</text>
+
+          <!-- рельс -->
+          <rect x="1104" y="64" width="36" height="306" fill="#5EA9E8" fill-opacity="0.16" stroke="#5EA9E8" stroke-opacity="0.6"/>
+          <text x="1122" y="220" font-size="10.5" fill="#DFE7F3" text-anchor="middle" transform="rotate(-90 1122 220)">рельс · 64</text>
+
+          <!-- размерные линии -->
+          <line x1="60" y1="386" x2="708" y2="386" stroke="currentColor" stroke-opacity="0.5" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+          <text x="384" y="381" font-size="10" fill="currentColor" text-anchor="middle">1152</text>
+          <line x1="708" y1="386" x2="1104" y2="386" stroke="currentColor" stroke-opacity="0.5" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+          <text x="906" y="381" font-size="10" fill="currentColor" text-anchor="middle">704</text>
+          <text x="1122" y="386" font-size="10" fill="currentColor" text-anchor="middle">64</text>
+        </svg>
+      </div>
+      <figcaption>
+        Числа даны для 1920 × 1080. Сцена тянется процентом, <b>панель и рельс — фиксированные пиксели</b>:
+        на 2560 и на ультраширокой панель не растягивается в простыню, а картина получает
+        больше места. Ровно то, что нужно, потому что панель — текст, а сцена — арт.
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:44px">
+    <h3>Пять решений, из которых состоит эта раскладка</h3>
+
+    <div class="card">
+      <h4>Полноэкранный переход, а не окно</h4>
+      <p class="note">Стыковка — единственное событие в игре, у которого есть кульминация.
+      Камера доводит корабль до причала, экран на 400 мс уходит в затемнение, открывается станция.
+      Отстыковка — обратно. Это две строки кода в фазе 1 и вся разница между «пришла форма»
+      и «я прилетел».</p>
+    </div>
+
+    <div class="card">
+      <h4>Лента причала — это тик станции, а не выдумка</h4>
+      <p class="note">Раздел 4 обещает живой рынок, но по вашему же замеру чужой грузовик
+      застаёшь в одном визите из двадцати семи, а дрейф за полминуты — 1,3 %. Обещание
+      не выполняется не потому, что механики нет, а потому, что её нечем увидеть.
+      Лента берёт данные из уже работающего тика: производство, потребление, переработка,
+      чужие стыковки. «Цех принял 120 руды», «разгрузили 40 промтоваров · −3 кр».
+      Это честно — станция правда это делает, — и это же <b>единственный способ показать,
+      что время идёт</b>, не ставя на экран секундомер.</p>
+    </div>
+
+    <div class="card">
+      <h4>Реплика человека — там же, где потом встанут переговоры</h4>
+      <p class="note">Раздел 8 требует живого языка и характера у каждого голоса. Одна строка
+      под фигурой — самое дешёвое место, где это слышно. И это тот же блок, в который
+      раздел 7 просит поставить панель связи: сверху история разговора, снизу варианты
+      ответа. Заводим один механизм, а не три похожих.</p>
+    </div>
+
+    <div class="card">
+      <h4>Приборы корабля не переезжают в панель</h4>
+      <p class="note">Соблазн положить «кредиты · трюм · топливо» в подвал панели и есть
+      причина нынешнего дублирования. Правило простое: приборы всегда в левом низу,
+      на обоих экранах. А подвал панели показывает не состояние, а <b>последствие сделки</b>:
+      «кредиты 3 000 → 2 266, трюм 0 → 10». Одно и то же число не показывается дважды.</p>
+    </div>
+
+    <div class="card">
+      <h4>«Отчалить» — одна кнопка с выбором цели</h4>
+      <p class="note">Сейчас «Отчалить к вратам» жёстко зашивает врата. Правильнее split-кнопка:
+      основное действие «Отчалить», каретка раскрывает «к вратам · к поясу · к планете ·
+      просто отойти». Тот же язык, что и у правого клика по объекту в полёте — «что сделать
+      с тем, на что я показал».</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ РЫНОК ============================ -->
+<section id="rynok">
+  <div class="wrap sec-head">
+    <p class="eyebrow">04 · Строка рынка</p>
+    <h2>Заменить подсказку на память — и показать, как цена ползёт при покупке</h2>
+  </div>
+
+  <div class="wrap-wide">
+    <figure style="margin-top:0">
+      <div class="scroller">
+        <svg class="fig" viewBox="0 0 1200 316" role="img" aria-label="Сравнение: в текущей строке рынка колонка подсказки повторяет то, что видно на карте; в предлагаемой она заменена на цену из памяти игрока с давностью">
+          <text x="10" y="20" font-size="12" fill="currentColor" letter-spacing="1.4">СЕЙЧАС</text>
+          <rect x="10" y="32" width="1180" height="52" fill="#0D1420" stroke="#22314C"/>
+          <text x="26" y="63" font-size="14" fill="#DFE7F3">руда</text>
+          <text x="330" y="63" font-size="14" fill="#DFE7F3" text-anchor="end" font-family="monospace">17</text>
+          <text x="450" y="63" font-size="14" fill="#DFE7F3" text-anchor="end" font-family="monospace">16</text>
+          <text x="600" y="63" font-size="14" fill="#DFE7F3" text-anchor="end" font-family="monospace">2 600</text>
+          <text x="660" y="63" font-size="14" fill="#4FC08D">↓ брать</text>
+          <rect x="900" y="44" width="120" height="28" fill="#16203A" stroke="#2E6FA8"/>
+          <text x="960" y="63" font-size="13" fill="#DFE7F3" text-anchor="middle">Взять</text>
+          <rect x="1032" y="44" width="120" height="28" fill="none" stroke="#22314C"/>
+          <text x="1092" y="63" font-size="13" fill="#5D6E8C" text-anchor="middle">Сдать</text>
+
+          <path d="M700 90 L700 110" stroke="#E4574C" stroke-opacity="0.8"/>
+          <text x="708" y="114" font-size="11.5" fill="#E4574C">выводится из типа станции — то есть из карты, которую игрок и так видит</text>
+          <path d="M1090 90 L1090 136" stroke="#E4574C" stroke-opacity="0.8"/>
+          <text x="1082" y="140" font-size="11.5" fill="#E4574C" text-anchor="end">нарисована, но не нажимается</text>
+
+          <text x="10" y="176" font-size="12" fill="currentColor" letter-spacing="1.4">ПРЕДЛАГАЮ</text>
+          <rect x="10" y="188" width="1180" height="52" fill="#0D1420" stroke="#22314C"/>
+          <rect x="10" y="188" width="3" height="52" fill="#5EA9E8"/>
+          <text x="26" y="212" font-size="14" fill="#DFE7F3">руда</text>
+          <text x="26" y="230" font-size="11" fill="#5D6E8C">сырьё</text>
+          <text x="330" y="219" font-size="14" fill="#5EA9E8" text-anchor="end" font-family="monospace">17</text>
+          <text x="450" y="219" font-size="14" fill="#E8A34A" text-anchor="end" font-family="monospace">16</text>
+          <rect x="500" y="212" width="60" height="7" fill="#5D6E8C" fill-opacity="0.35"/>
+          <rect x="500" y="212" width="60" height="7" fill="#5D6E8C"/>
+          <text x="600" y="219" font-size="12" fill="#5D6E8C" text-anchor="end" font-family="monospace">2 600</text>
+          <text x="660" y="219" font-size="13" fill="#93A5C2" font-family="monospace">Ксан <tspan fill="#DFE7F3">24</tspan> <tspan fill="#5D6E8C">6 дн</tspan> <tspan fill="#4FC08D">+7</tspan></text>
+          <rect x="1080" y="200" width="72" height="28" fill="none" stroke="#22314C" stroke-dasharray="3 3"/>
+          <text x="1116" y="219" font-size="12" fill="#5D6E8C" text-anchor="middle">по наведению</text>
+
+          <path d="M700 246 L700 266" stroke="#4FC08D" stroke-opacity="0.8"/>
+          <text x="708" y="270" font-size="11.5" fill="#4FC08D">то, что игрок узнал сам — и когда именно</text>
+          <path d="M530 246 L530 292" stroke="currentColor" stroke-opacity="0.5"/>
+          <text x="538" y="296" font-size="11.5" fill="currentColor">глубина склада полоской: сколько трюмов рынок проглотит, не дрогнув</text>
+        </svg>
+      </div>
+      <figcaption>
+        Одна колонка меняет смысл экрана. «↓ брать» — это подсказка от мира. «Ксан 24 · 6 дн» —
+        это память самого игрока, добытая полётом, и с ней приходит вопрос «а сколько там сейчас».
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:38px">
+    <div class="callout">
+      <b>Это не добавляет игроку информации</b> — память цен уже открыта в панели «Торговля»
+      в двух кликах. Убирается бухгалтерия, а не незнание. Убрать при этом надо именно
+      «брать/сдавать»: <b>вот она информацию добавляет</b>, и ровно ту, которую ваш разбор
+      называет болезнью — цену, подсказанную картой.
+    </div>
+
+    <div class="two">
+      <div class="stack-16">
+        <h3>Ползущая цена — покажите её</h3>
+        <p class="note">
+          Раздел 9: сделка идёт поштучно, партия уходит по убывающей, и это тот самый
+          механизм, которым два игрока обваливают рынок друг другу. Сейчас игрок узнаёт
+          об этом по факту — деньги списались не те, что он умножил в уме.
+        </p>
+        <p class="note">
+          В блоке сделки это две строки: <b>средняя 73,4</b> и <b>последняя 74,1</b>.
+          Пока тянешь ползунок, они расходятся — и глубина рынка перестаёт быть абстракцией.
+          На руде при складе 2 600 они не разойдутся вовсе; на пряностях разойдутся сразу.
+          Это и есть <code>MarketDepthExponent</code>, увиденный руками.
+        </p>
+      </div>
+      <div class="stack-16">
+        <h3>Что ещё живёт в строке</h3>
+        <p class="note">
+          <b>Роль товара</b> подписью под именем — «сырьё», «портится 1,5 %/дн»,
+          «событийный». Четырнадцать товаров новому игроку не запомнить, а подпись
+          снимает половину вопросов первых пятнадцати минут — то есть работает прямо
+          на критерий выхода из фазы.
+        </p>
+        <p class="note">
+          <b>Запрещённый товар</b> — красная метка на строке и предупреждение в блоке
+          сделки: «в Тревире запрещено, досмотр 25 %». Контрабанда становится решением
+          на экране, а не сюрпризом при стыковке.
+        </p>
+        <p class="note">
+          <b>Что именно показывает «помнишь».</b> Лучшую цену <i>противоположной</i> стороны
+          из того, что игрок видел лично: для товара, который здесь берут, — где его дороже
+          всего сдать; для того, который здесь только сдают, — где его дешевле взять.
+          Плюс давность записи. Это та же таблица, что уже лежит в панели «Торговля»,
+          просто повёрнутая к моменту решения.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Одна развилка, которую решать вам</h4>
+      <p class="note">Считать ли разницу за игрока (то самое зелёное <b>+7</b>).
+      Она выводится из двух чисел, которые он уже видит, — то есть новой информации нет,
+      это арифметика. Но именно арифметика в уме и есть то, чем занят человек в торговой игре,
+      и убрав её, вы убираете часть занятия. Я бы <b>оставил, но настройкой</b>: галка
+      «считать выгоду» в опциях, по умолчанию включена. Стоит десять строк, а спорить
+      об этом можно бесконечно.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ НАВИГАЦИЯ ============================ -->
+<section id="navigaciya">
+  <div class="wrap sec-head">
+    <p class="eyebrow">05 · Кнопки разделов</p>
+    <h2>Где стоят «бар», «ангар» и всё, что появится потом</h2>
+    <p class="note" style="max-width:70ch">
+      Разделов сейчас три, а по документу их будет не меньше шести: рынок, верфь,
+      ангар, работа, бар, связь. Это и есть выбор — под сколько строить.
+    </p>
+  </div>
+
+  <div class="wrap-wide">
+    <figure style="margin-top:0">
+      <div class="scroller">
+        <svg class="fig" viewBox="0 0 1200 300" role="img" aria-label="Три варианта размещения кнопок разделов: горизонтальные вкладки вверху панели, вертикальный рельс у края экрана, активные зоны на самой картине">
+          <!-- A -->
+          <text x="10" y="18" font-size="12" fill="currentColor" letter-spacing="1.4">A · ВКЛАДКИ ВВЕРХУ</text>
+          <rect x="10" y="30" width="370" height="200" fill="none" stroke="currentColor" stroke-opacity="0.45"/>
+          <rect x="10" y="30" width="220" height="200" fill="#E8A34A" fill-opacity="0.06"/>
+          <rect x="230" y="30" width="150" height="200" fill="#0D1420" stroke="#22314C"/>
+          <rect x="236" y="38" width="32" height="18" fill="#16203A" stroke="#2E6FA8"/>
+          <rect x="270" y="38" width="32" height="18" fill="none" stroke="#22314C"/>
+          <rect x="304" y="38" width="32" height="18" fill="none" stroke="#22314C"/>
+          <rect x="338" y="38" width="32" height="18" fill="none" stroke="#22314C" stroke-dasharray="2 2"/>
+          <text x="305" y="80" font-size="10.5" fill="#E4574C" text-anchor="middle">шестой не влезает</text>
+          <text x="20" y="256" font-size="11.5" fill="currentColor">Как сейчас. Просто, но упирается</text>
+          <text x="20" y="272" font-size="11.5" fill="currentColor">в 4–5 разделов: дальше вкладки</text>
+          <text x="20" y="288" font-size="11.5" fill="currentColor">жмутся или уезжают в «ещё».</text>
+
+          <!-- B -->
+          <text x="410" y="18" font-size="12" fill="#5EA9E8" letter-spacing="1.4">B · РЕЛЬС У КРАЯ ЭКРАНА</text>
+          <rect x="410" y="30" width="370" height="200" fill="none" stroke="#5EA9E8" stroke-opacity="0.6"/>
+          <rect x="410" y="30" width="220" height="200" fill="#E8A34A" fill-opacity="0.06"/>
+          <rect x="630" y="30" width="122" height="200" fill="#0D1420" stroke="#22314C"/>
+          <rect x="752" y="30" width="28" height="200" fill="#5EA9E8" fill-opacity="0.16" stroke="#5EA9E8" stroke-opacity="0.6"/>
+          <rect x="757" y="38" width="18" height="20" fill="#5EA9E8" fill-opacity="0.4"/>
+          <rect x="757" y="62" width="18" height="20" fill="none" stroke="#5EA9E8" stroke-opacity="0.5"/>
+          <rect x="757" y="86" width="18" height="20" fill="none" stroke="#5EA9E8" stroke-opacity="0.5"/>
+          <rect x="757" y="110" width="18" height="20" fill="none" stroke="#5EA9E8" stroke-opacity="0.5"/>
+          <rect x="757" y="134" width="18" height="20" fill="none" stroke="#5EA9E8" stroke-opacity="0.5"/>
+          <line x1="757" y1="162" x2="775" y2="162" stroke="#22314C"/>
+          <rect x="757" y="170" width="18" height="20" fill="none" stroke="#5EA9E8" stroke-opacity="0.5"/>
+          <rect x="757" y="194" width="18" height="20" fill="none" stroke="#5EA9E8" stroke-opacity="0.5"/>
+          <text x="420" y="256" font-size="11.5" fill="currentColor">Растёт до десяти пунктов, работает</text>
+          <text x="420" y="272" font-size="11.5" fill="currentColor">и в полёте, мышь ловит край не целясь.</text>
+          <text x="420" y="288" font-size="11.5" fill="#5EA9E8">Цена: 64 px ширины навсегда.</text>
+
+          <!-- C -->
+          <text x="810" y="18" font-size="12" fill="currentColor" letter-spacing="1.4">C · ЗОНЫ НА КАРТИНЕ</text>
+          <rect x="810" y="30" width="370" height="200" fill="none" stroke="currentColor" stroke-opacity="0.45"/>
+          <rect x="810" y="30" width="220" height="200" fill="#E8A34A" fill-opacity="0.06"/>
+          <rect x="1030" y="30" width="150" height="200" fill="#0D1420" stroke="#22314C"/>
+          <rect x="836" y="150" width="52" height="40" fill="none" stroke="#E8A34A" stroke-opacity="0.8" stroke-dasharray="3 2"/>
+          <text x="862" y="145" font-size="10" fill="#E8A34A" text-anchor="middle">бар</text>
+          <rect x="920" y="120" width="60" height="46" fill="none" stroke="#E8A34A" stroke-opacity="0.8" stroke-dasharray="3 2"/>
+          <text x="950" y="115" font-size="10" fill="#E8A34A" text-anchor="middle">ангар</text>
+          <text x="820" y="256" font-size="11.5" fill="currentColor">Красиво и в духе Рейнджеров, но</text>
+          <text x="820" y="272" font-size="11.5" fill="currentColor">зона живёт в конкретной картине:</text>
+          <text x="820" y="288" font-size="11.5" fill="currentColor">новый фон — заново размечать.</text>
+        </svg>
+      </div>
+      <figcaption>
+        Разница между вариантами не в красоте, а в том, что происходит при добавлении седьмого раздела
+        и при заказе второй картины.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap" style="margin-top:34px">
+    <div class="callout cold">
+      <b>Беру B, а C добавляю сверху как украшение.</b> Рельс — договор: он есть всегда,
+      на нём цифры 1–6 с клавиатуры, он же работает в полёте, и он не зависит от того,
+      какую картину вы купите. Зоны на картине подсвечиваются при наведении и зовут
+      те же самые команды — но <b>ни одна дверь не открывается только через картинку</b>.
+      Иначе смена арта в фазе 4 становится сменой навигации, а художнику приходится
+      выдавать маску зон вместе с каждым фоном.
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:26px">
+    <div class="tablebox scroller">
+      <table>
+        <thead>
+          <tr><th>Раздел</th><th>Что внутри</th><th>Клавиша</th><th>Когда появляется</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Рынок</td><td>товары, сделка, память цен в строке</td><td class="mono">1</td><td>есть</td></tr>
+          <tr><td>Верфь</td><td>каталог модулей, тиры, цена и дни установки</td><td class="mono">2</td><td>есть</td></tr>
+          <tr><td>Ангар</td><td><b>мой</b> корабль: износ, переборка, заправка, перекачка топлива, боезапас, груз</td><td class="mono">3</td><td>вынести из верфи сейчас</td></tr>
+          <tr><td>Работа</td><td>подряды Совета, попутчики, доставка</td><td class="mono">4</td><td>есть</td></tr>
+          <tr><td>Бар</td><td>слухи о состояниях систем, попутчики, найм, длинные квесты</td><td class="mono">5</td><td>фаза 2–3</td></tr>
+          <tr><td>Связь</td><td>переговоры, откуп, обмен информацией с напарником</td><td class="mono">6</td><td>вместе с боем и коопом</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px; max-width:72ch">
+      <b>Верфь и ангар стоит развести уже сейчас.</b> Сейчас в одной вкладке лежит магазин
+      и собственное имущество, а это два разных занятия: «что купить» и «что у меня
+      износилось». Разведёшь — и переборка перестанет теряться среди тиров.
+      Заодно ангар работает на станции без верфи, где покупать нечего, но заправиться
+      и перекачать топливо надо.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ КНОПКИ ============================ -->
+<section id="knopki">
+  <div class="wrap sec-head">
+    <p class="eyebrow">06 · Спека кнопок</p>
+    <h2>Четыре типа и ни одного больше</h2>
+    <p class="note" style="max-width:70ch">
+      Ниже — настоящие кнопки, наведите. Числа даны для базового разрешения 1920 × 1080;
+      в UI Toolkit это <code>PanelSettings</code> со ScaleWithScreenSize и опорным 1920 × 1080,
+      match 0.5.
+    </p>
+  </div>
+
+  <div class="wrap stack-24">
+    <div class="card">
+      <div class="btn-demo">
+        <button class="ui-btn primary" type="button">Взять 10 за 734</button>
+        <button class="ui-btn" type="button">Отчалить</button>
+        <button class="ui-btn ghost" type="button">Отменить</button>
+        <button class="ui-btn danger" type="button">Сбросить груз</button>
+        <button class="ui-btn" type="button" disabled>Сдать</button>
+      </div>
+      <p class="note" style="margin-top:6px">
+        Основная · обычная · призрачная · опасная · выключенная. Выключенная теряет рамку,
+        а не только яркость: иначе в таблице из восьми строк остаётся шестнадцать
+        прямоугольников, из которых половина ничего не делает.
+      </p>
+    </div>
+
+    <div class="tablebox scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Свойство</th><th>Основная</th><th>Обычная</th><th>Призрачная</th><th>В рельсе</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Высота</td><td class="mono">48</td><td class="mono">40</td><td class="mono">32</td><td class="mono">64 × 64</td></tr>
+          <tr><td>Поля по горизонтали</td><td class="mono">20</td><td class="mono">16</td><td class="mono">10</td><td class="mono">—</td></tr>
+          <tr><td>Радиус</td><td class="mono">2</td><td class="mono">2</td><td class="mono">2</td><td class="mono">0</td></tr>
+          <tr><td>Рамка</td><td>1 px steel 55 %</td><td>1 px line</td><td>нет, появляется при наведении</td><td>нет</td></tr>
+          <tr><td>Фон</td><td>steel 16 %</td><td>белый 3,5 %</td><td>нет</td><td>steel 12 % у активной</td></tr>
+          <tr><td>Метка активности</td><td>полоса 3 px слева</td><td>—</td><td>—</td><td>полоса 3 px справа</td></tr>
+          <tr><td>Наведение</td><td>фон 26 %</td><td>фон 8 %, рамка steel</td><td>фон 5 %</td><td>текст ярче</td></tr>
+          <tr><td>Нажатие</td><td colspan="4">сдвиг на 1 px вниз, 90 мс, без отскока</td></tr>
+          <tr><td>Фокус</td><td colspan="4">рамка 2 px steel снаружи, видна при управлении с клавиатуры</td></tr>
+          <tr><td>Минимальная цель</td><td colspan="4">44 × 44 — даже если рисуется меньше</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two">
+      <div class="stack-16">
+        <h3>Цвет несёт смысл, а не настроение</h3>
+        <p class="note">
+          Ловушка в торговой игре — покрасить покупку зелёным, а продажу красным.
+          Тогда прибыль и убыток красить уже нечем. Поэтому:
+          <b style="color:var(--steel)">холодный синий — покупка</b> и всё интерактивное,
+          <b style="color:var(--star)">тёплый янтарный — продажа</b>,
+          <b style="color:var(--good)">зелёный — прибавка</b>,
+          <b style="color:var(--bad)">красный — потеря и опасность</b>.
+        </p>
+        <p class="note">
+          Раздел 6 уже требует того же от механических итогов события: потери красным,
+          приобретения зелёным, симуляция метит нейтрально (<code>Fx.Bad</code>, <code>Fx.Good</code>),
+          красит представление. Здесь ровно та же пара, и это не совпадение —
+          пусть будет один набор на игру.
+        </p>
+        <p class="note">
+          И ни один смысл не держится на одном лишь цвете: знак, стрелка или слово рядом.
+          Восемь процентов мужчин не различают красный и зелёный, а вы делаете игру
+          про числа.
+        </p>
+      </div>
+      <div class="stack-16">
+        <h3>Числа набираются иначе, чем слова</h3>
+        <p class="note">
+          Все цены, объёмы, дни и дистанции — моноширинным, с <code>tabular-nums</code>
+          и <b>по правому краю</b>. В колонке из восьми цен глаз сравнивает длину числа
+          раньше, чем читает его; при пропорциональных цифрах он сравнивает ширину
+          глифов и ошибается.
+        </p>
+        <p class="note">
+          Разряды разделять узким пробелом: <span class="mono">2 600</span>, а не 2600
+          и не 2,600. Дробные — только там, где дробь что-то значит: день <span class="mono">31,4</span>,
+          топливо <span class="mono">4,8</span>. Цена всегда целая.
+        </p>
+        <h3 style="margin-top:8px">Шрифт</h3>
+        <p class="note">
+          Один гротеск с честной кириллицей на весь интерфейс и один моноширинный на числа.
+          Из бесплатного с полной кириллицей и табличными цифрами лучше всего ложатся
+          <b>IBM Plex Sans + IBM Plex Mono</b>; если хочется чуть больше характера
+          в заголовках — <b>Exo 2</b> только на них, и не ниже 16 px. Один акцидентный
+          шрифт на игру, остальное — вес и трекинг.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ВИД СИСТЕМЫ ============================ -->
+<section id="sistema">
+  <div class="wrap sec-head">
+    <p class="eyebrow">07 · Вид системы</p>
+    <h2>Картинку не трогаем — достраиваем приборы</h2>
+    <p class="note" style="max-width:70ch">
+      Второй скрин выглядит хорошо: масштаб читается, объекты подписаны, орбиты не мешают.
+      Менять там нечего, кроме одного — HUD должен отвечать на вопросы, которые
+      игрок задаёт каждые десять секунд.
+    </p>
+  </div>
+
+  <div class="wrap-wide">
+    <figure style="margin-top:0">
+      <div class="screen">
+        <div class="topbar">
+          <span class="sys">Мерид</span><span class="dim">рудная</span>
+          <span class="sep">·</span>
+          <span class="tick"></span><span>день <span class="val">31,7</span></span>
+          <span class="reg contact">◆ контакт</span>
+          <span class="sep">·</span>
+          <span>кв. <span class="val">1</span></span>
+          <div class="qbar"><i></i></div>
+          <span class="sep">·</span>
+          <span>налог <span class="val" style="color:var(--warn)">1 200</span> через <span class="val">59 дн</span></span>
+          <span class="push"></span>
+          <span>кредиты <span class="val">2 266</span></span>
+          <span class="sep">·</span>
+          <span>Хеми: Ксан, в пути</span>
+        </div>
+
+        <div class="row-main">
+          <div class="space">
+            <div class="orbit" style="width:16cqw;aspect-ratio:1"></div>
+            <div class="orbit" style="width:27cqw;aspect-ratio:1"></div>
+            <div class="orbit" style="width:38cqw;aspect-ratio:1"></div>
+            <div class="orbit" style="width:50cqw;aspect-ratio:1"></div>
+            <div class="sun"></div>
+
+            <div class="obj" style="left:56.5%;top:33%">
+              <span class="mark m-station"></span>
+              <span class="lab">Станция Мерид</span>
+              <span class="sub">рудная · цены свежие</span>
+            </div>
+
+            <div class="obj" style="left:72%;top:60%">
+              <span class="ring"></span>
+              <span class="mark m-gate"></span>
+              <span class="lab">Врата Мерида</span>
+              <span class="sub">4 связи</span>
+            </div>
+
+            <div class="obj" style="left:37%;top:63%">
+              <span class="mark m-planet"></span>
+              <span class="lab">Мерид II</span>
+              <span class="sub">обитаемая</span>
+            </div>
+
+            <div class="obj" style="left:60%;top:44%">
+              <span class="mark m-ship"></span>
+            </div>
+
+            <div class="hud">
+              <div class="hud-tc">
+                <span>◆</span><span>сближение · «Сарн» идёт на вас</span>
+              </div>
+
+              <div class="hud-bl shipblock">
+                <div class="gauge">
+                  <span class="g-lab">корпус</span>
+                  <span class="g-bar"><i style="width:82%"></i></span>
+                  <span class="g-val">49 / 60</span>
+                </div>
+                <div class="gauge">
+                  <span class="g-lab">топливо</span>
+                  <span class="g-bar"><i class="warn" style="width:34%"></i></span>
+                  <span class="g-val">4,8 / 14</span>
+                </div>
+                <div class="gauge">
+                  <span class="g-lab">трюм</span>
+                  <span class="g-bar"><i style="width:20%"></i></span>
+                  <span class="g-val">10 / 50</span>
+                </div>
+                <div class="gauge">
+                  <span class="g-lab">ход</span>
+                  <span class="g-bar"><i style="width:64%"></i></span>
+                  <span class="g-val">0,42 св.с/ч</span>
+                </div>
+              </div>
+
+              <div class="hud-bc">
+                <span class="tgt-name">Врата Мерида</span>
+                <span class="tgt-sep"></span>
+                <span class="tgt-num">18,4 св.с</span>
+                <span class="tgt-sep"></span>
+                <span class="tgt-num">≈ 6 ч · 11 с</span>
+                <span class="tgt-sep"></span>
+                <span class="btn primary">Прыгнуть</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rail">
+            <span class="rail-btn"><span class="ico"></span>карта</span>
+            <span class="rail-btn"><span class="ico"></span>цены</span>
+            <span class="rail-btn"><span class="rail-badge">3</span><span class="ico"></span>журнал</span>
+            <span class="rail-btn"><span class="ico round"></span>флот</span>
+            <span class="rail-sep"></span>
+            <span class="rail-btn"><span class="ico"></span>пауза</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        Тот же кадр, что на вашем скрине, плюс приборы. Показан момент сближения: регистр
+        в верхней полосе переключился с <span class="mono">▶▶ крейсер</span> на
+        <span class="mono" style="color:var(--warn)">◆ контакт</span>, и плашка называет причину.
+        Регистр стоит рядом с днём, потому что это свойство времени, а не корабля.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:44px">
+    <div class="card-grid">
+      <div class="card">
+        <h4>Цель: дистанция и ETA</h4>
+        <p class="note">Внизу по центру, только когда цель выбрана. «18,4 св.с · ≈ 6 ч · 11 с» —
+        игровые часы и реальные секунды рядом. Второе число выглядит странно для симулятора,
+        но именно оно отвечает на вопрос «успею ли я сходить за чаем», а плечо у вас
+        занимает 78 % реального времени забега.</p>
+      </div>
+      <div class="card">
+        <h4>Регистр времени видимым</h4>
+        <p class="note">▶ пилотирование · ▶▶ крейсер · ▶▶▶ переход · ◆ контакт · ‖ пауза.
+        На контакте плашка вверху по центру желтеет и называет причину: «сближение · „Сарн“
+        идёт на вас». Панели нет — раздел 7 прямо запрещает модальное окно в этот момент, —
+        но и молчать нельзя: звук слышен один раз, а плашка висит.</p>
+      </div>
+      <div class="card">
+        <h4>Подсказки управления гаснут</h4>
+        <p class="note">Нижняя строка с WASD показывается первые два часа игры, потом
+        сворачивается в «?» в углу. Считать надо по времени в игре, а не по числу запусков:
+        второй забег через месяц начинается с того же вопроса.</p>
+      </div>
+      <div class="card">
+        <h4>Свежесть цен прямо на объекте</h4>
+        <p class="note">Под подписью станции — «цены свежие / 12 дн / не был». Это ровно тот
+        дефицит, вокруг которого построен раздел 2, и он должен быть виден оттуда,
+        откуда принимается решение лететь.</p>
+      </div>
+      <div class="card">
+        <h4>Кольца дальности в бою</h4>
+        <p class="note">При выбранной цели — две дуги: полоса вашего лучшего орудия и
+        полоса его. Всё устройство трёх семейств оружия держится на дальности,
+        а увидеть её сейчас нечем. Рисуется только в бою и только вокруг цели,
+        иначе экран превращается в чертёж.</p>
+      </div>
+      <div class="card">
+        <h4>Меню правого клика — список, не круг</h4>
+        <p class="note">Радиальное меню красиво и плохо масштабируется: у вас в него
+        встанут переговоры, расспросы о ценах, передача координат раскопки. Компактный
+        список у курсора, первая строка — действие по умолчанию для двойного клика,
+        цифры 1–4 с клавиатуры.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ АРТ ============================ -->
+<section id="art">
+  <div class="wrap sec-head">
+    <p class="eyebrow">08 · Арт-бюджет</p>
+    <h2>Одна картина — две локации: док и бар в одном полотне</h2>
+    <p class="note" style="max-width:70ch">
+      Вы описали станцию как док, где разгружают корабли, и бар сбоку, где гуляют.
+      Это буквально одна широкая картина, а не два экрана. Тогда переход
+      «рынок → бар» — не загрузка другого фона, а проезд камеры.
+    </p>
+  </div>
+
+  <div class="wrap-wide">
+    <figure style="margin-top:0">
+      <div class="scroller">
+        <svg class="fig" viewBox="0 0 1200 330" role="img" aria-label="Схема: одно широкое полотно 3840 на 1440 содержит док слева и бар справа; камера показывает только часть полотна и переезжает между ними">
+          <defs>
+            <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <text x="10" y="18" font-size="12" fill="currentColor" letter-spacing="1.4">ПОЛОТНО 3840 × 1440 · ОДИН ЗАКАЗ ХУДОЖНИКУ</text>
+          <rect x="10" y="30" width="1180" height="150" fill="#0D1420" stroke="#22314C"/>
+          <rect x="10" y="30" width="700" height="150" fill="#5EA9E8" fill-opacity="0.05"/>
+          <rect x="710" y="30" width="480" height="150" fill="#E8A34A" fill-opacity="0.06"/>
+          <text x="296" y="112" font-size="14" fill="#93A5C2" text-anchor="middle">док: краны, ящики, грузчики, корабль у причала</text>
+          <text x="950" y="112" font-size="14" fill="#E8A34A" text-anchor="middle">бар: тепло, силуэты, стойка</text>
+
+          <rect x="60" y="42" width="420" height="126" fill="none" stroke="#5EA9E8" stroke-width="2"/>
+          <text x="270" y="62" font-size="12" fill="#5EA9E8" text-anchor="middle">кадр камеры · рынок, верфь, ангар, работа</text>
+
+          <rect x="700" y="42" width="420" height="126" fill="none" stroke="#E8A34A" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="910" y="62" font-size="12" fill="#E8A34A" text-anchor="middle">кадр камеры · бар</text>
+
+          <path d="M486 105 L694 105" stroke="currentColor" stroke-opacity="0.8" marker-end="url(#ar3)"/>
+          <text x="590" y="98" font-size="11" fill="currentColor" text-anchor="middle">проезд 500 мс</text>
+
+          <text x="10" y="218" font-size="12" fill="currentColor" letter-spacing="1.4">ТРИ СЛОЯ ОДНОГО ПОЛОТНА</text>
+          <rect x="10" y="230" width="360" height="46" fill="#0D1420" stroke="#22314C"/>
+          <text x="26" y="250" font-size="12" fill="#DFE7F3">дальний</text>
+          <text x="26" y="267" font-size="11" fill="#5D6E8C">космос, корпус станции, свет — не двигается</text>
+          <rect x="390" y="230" width="360" height="46" fill="#0D1420" stroke="#22314C"/>
+          <text x="406" y="250" font-size="12" fill="#DFE7F3">средний</text>
+          <text x="406" y="267" font-size="11" fill="#5D6E8C">суета: краны, искры, посетители — 2–3 петли</text>
+          <rect x="770" y="230" width="360" height="46" fill="#0D1420" stroke="#22314C"/>
+          <text x="786" y="250" font-size="12" fill="#DFE7F3">ближний</text>
+          <text x="786" y="267" font-size="11" fill="#5D6E8C">стойка, ящики, человек — параллакс 12 px</text>
+
+          <text x="10" y="308" font-size="11.5" fill="currentColor">Параллакс по движению мыши даёт живую картинку из статичной живописи бесплатно: дальний 0, средний 4 px, ближний 12 px.</text>
+        </svg>
+      </div>
+      <figcaption>
+        Один заказ вместо двух, и «бар сбоку» из вашего описания получает буквальное воплощение:
+        он правда сбоку, в той же картине, и туда правда доезжают.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:38px">
+    <div class="two">
+      <div class="stack-16">
+        <h3>Двенадцать систем — четыре картины</h3>
+        <p class="note">
+          Рисовать полотно на каждую роль станции нельзя: ролей двенадцать, а к ним
+          добавятся Вольница, Застава, Цитадель и Эгида. Архетипов же всего четыре:
+          <b>промышленный док</b> (Мерид, Ксан, Дрейн, Овен), <b>торговый порт</b>
+          (Тревир, Полынь, Аврелия), <b>застава</b> (Кассий, Эгида), <b>вольница</b>
+          (фронтир, пиратские).
+        </p>
+        <p class="note">
+          Разница внутри архетипа берётся кодом, а не кистью: цветокоррекция под фракцию,
+          плотность толпы под богатство станции, две-три подменяемые вещи на переднем плане
+          (ящики с местным товаром, герб). Двенадцать станций читаются разными,
+          заказано четыре полотна.
+        </p>
+      </div>
+      <div class="stack-16">
+        <h3>Человек: не модель, а слой</h3>
+        <p class="note">
+          Трёхмерная моделька в этой раскладке ничего не добавляет, а стоит света,
+          риггинга и того, что она будет выбиваться из нарисованного фона.
+          Рейнджеры делали именно нарисованных персонажей — и они живы до сих пор.
+        </p>
+        <p class="note">
+          Достаточно: одна фигура на архетип, дыхание петлёй, моргание, редкий жест
+          и смена позы при смене реплики. Хватит трёх кадров с растворением.
+          Если возьмёте <b>Live2D</b>, оживёт та же одна картинка — но это уже фаза 4
+          и отдельные деньги.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Что делать до фазы 4.</b> Ровно то, что на макете выше: силуэт вместо человека,
+      прямоугольники вместо ящиков, градиент вместо картины. Но по <b>финальной сетке</b> —
+      тогда арт заказывается по готовой спецификации («полотно 3840 × 1440, три слоя,
+      фигура в левой трети, высота 56 % кадра, свет справа со стороны панели»),
+      а не подгоняется потом. Ваше же правило из раздела 12: не покупать арт под механику,
+      которая ещё поменяется.
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ТОКЕНЫ ============================ -->
+<section id="tokeny">
+  <div class="wrap sec-head">
+    <p class="eyebrow">09 · Палитра и сетка</p>
+    <h2>Числа, которые кладутся в Theme.uss</h2>
+    <p class="note" style="max-width:70ch">
+      Раздел 8 просит классическую фантастику в балансе: глубокий космос, тёплые звёзды,
+      холодные корпуса. Вот эта фраза, переведённая в шестнадцатеричное.
+    </p>
+  </div>
+
+  <div class="wrap stack-24">
+    <div class="swatches">
+      <div class="sw"><div class="sw-chip" style="background:#070A12"></div><div class="sw-meta"><span class="sw-name">космос · фон</span><span class="sw-hex">#070A12</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#0D1420"></div><div class="sw-meta"><span class="sw-name">корпус · панель</span><span class="sw-hex">#0D1420</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#18233A"></div><div class="sw-meta"><span class="sw-name">приподнятое</span><span class="sw-hex">#18233A</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#22314C"></div><div class="sw-meta"><span class="sw-name">линия</span><span class="sw-hex">#22314C</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#DFE7F3"></div><div class="sw-meta"><span class="sw-name">текст</span><span class="sw-hex">#DFE7F3</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#93A5C2"></div><div class="sw-meta"><span class="sw-name">текст второй</span><span class="sw-hex">#93A5C2</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#5EA9E8"></div><div class="sw-meta"><span class="sw-name">сталь · покупка</span><span class="sw-hex">#5EA9E8</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#E8A34A"></div><div class="sw-meta"><span class="sw-name">звезда · продажа</span><span class="sw-hex">#E8A34A</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#4FC08D"></div><div class="sw-meta"><span class="sw-name">прибавка</span><span class="sw-hex">#4FC08D</span></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#E4574C"></div><div class="sw-meta"><span class="sw-name">потеря · опасность</span><span class="sw-hex">#E4574C</span></div></div>
+    </div>
+
+    <p class="note" style="max-width:72ch">
+      Серый здесь не серый: все нейтральные уведены в синеву, поэтому рядом с янтарным
+      они читаются как металл, а не как грязь. Фракции получают <b>один</b> подменяемый
+      токен — <code>--accent</code>, — и Вольница с Эгидой отличаются оттенком полос и герба,
+      а не второй темой.
+    </p>
+
+    <div class="two">
+      <div class="tablebox scroller">
+        <table>
+          <thead><tr><th>Кегль</th><th class="num">px</th><th>Где</th></tr></thead>
+          <tbody>
+            <tr><td>Заголовок панели</td><td class="num">24</td><td>«Рынок», «Верфь»</td></tr>
+            <tr><td>Имя станции</td><td class="num">36</td><td>плашка на сцене</td></tr>
+            <tr><td>Основной</td><td class="num">18</td><td>строки, кнопки</td></tr>
+            <tr><td>Числа в таблице</td><td class="num">18</td><td>моно, табличные</td></tr>
+            <tr><td>Второстепенный</td><td class="num">15</td><td>роль товара, память</td></tr>
+            <tr><td>Метка</td><td class="num">12</td><td>шапки колонок, капитель</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablebox scroller">
+        <table>
+          <thead><tr><th>Сетка</th><th class="num">px</th><th>Правило</th></tr></thead>
+          <tbody>
+            <tr><td>Базовый шаг</td><td class="num">4</td><td>всё кратно</td></tr>
+            <tr><td>Поле панели</td><td class="num">24</td><td>слева и справа</td></tr>
+            <tr><td>Строка рынка</td><td class="num">44</td><td>= минимальная цель мыши</td></tr>
+            <tr><td>Между блоками</td><td class="num">16</td><td>внутри панели</td></tr>
+            <tr><td>Верхняя полоса</td><td class="num">44</td><td>на обоих экранах</td></tr>
+            <tr><td>Рельс</td><td class="num">64</td><td>у самого края</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Три замечания по UI Toolkit</h4>
+      <p class="note">
+        <b>Общий файл назвать <code>Theme.uss</code>, а не <code>StationPanel.uss</code>.</b>
+        Сейчас, судя по разделу 13, вид всех панелей берётся из файла с именем одной из них.
+        Через месяц никто не вспомнит, почему правка в станции меняет карту. Токены —
+        переменными <code>--color-*</code>, <code>--space-*</code> в <code>:root</code>.
+      </p>
+      <p class="note">
+        <b>Рынок — <code>ListView</code>, а не набор строк в <code>ScrollView</code>.</b>
+        Четырнадцать товаров умножатся на будущие фильтры, а виртуализация даёт заодно
+        бесплатное выделение строки и клавиатурную навигацию.
+      </p>
+      <p class="note">
+        <b>Панель по-прежнему не трогает ввод.</b> Ваш баг с залипшим WASD случился ровно из-за
+        того, что вид решал, доезжает ли ввод до симуляции. Новые панели ничего
+        не гейтят — <code>UiBlocker</code> только сообщает, что накрыто мышью.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ПОРЯДОК ============================ -->
+<section id="poryadok">
+  <div class="wrap sec-head">
+    <p class="eyebrow">10 · Порядок</p>
+    <h2>Что делается сейчас без единой картинки</h2>
+  </div>
+
+  <div class="wrap">
+    <div class="tablebox scroller">
+      <table>
+        <thead>
+          <tr><th style="width:44px" class="num">#</th><th>Работа</th><th>Зачем именно она</th><th>Арт</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Верхняя полоса с налогом, кварталом и напарником</td><td>главное давление игры сейчас невидимо</td><td>нет</td></tr>
+          <tr><td class="num">2</td><td>Приборы корабля тремя полосками в левом низу</td><td>убирает дублирование и строку текста</td><td>нет</td></tr>
+          <tr><td class="num">3</td><td>Рельс разделов + разведение верфи и ангара</td><td>под шесть разделов, а не под три</td><td>иконки, 8 штук</td></tr>
+          <tr><td class="num">4</td><td>Строка рынка: память вместо подсказки, глубина полоской</td><td>бьёт в главный открытый вопрос проекта</td><td>нет</td></tr>
+          <tr><td class="num">5</td><td>Блок сделки со средней и последней ценой</td><td>делает видимой поштучную сделку</td><td>нет</td></tr>
+          <tr><td class="num">6</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
+          <tr><td class="num">7</td><td>Журнал кнопкой со счётчиком</td><td>обещано в разделе 6</td><td>нет</td></tr>
+          <tr><td class="num">8</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
+          <tr><td class="num">9</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:16px; max-width:72ch">
+      Пункты 1–7 — это раскладка и текст, они не трогают <code>Sim/</code> и по вашему
+      четвёртому инварианту <b>не требуют прогона</b> <code>--sim</code>. Единственное место,
+      где интерфейс касается правил, — пункт 4: убрав подсказку «брать/сдавать», вы
+      меняете то, что игрок знает в момент решения. Это стоит проверить руками
+      на пятнадцатиминутном плейтесте, а не прогоном: прибор эту разницу не видит.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ ВОПРОСЫ ============================ -->
+<section id="voprosy">
+  <div class="wrap sec-head">
+    <p class="eyebrow">11 · Вопросы</p>
+    <h2>Шесть развилок, где решать вам, а не мне</h2>
+  </div>
+
+  <div class="wrap qa">
+    <div class="q">
+      <span class="qn">Развилка 1 · раскладка</span>
+      <span class="qq">Станция — полный экран или всё-таки окно поверх сцены?</span>
+      <span class="qw">Я исхожу из полного экрана. Но если вам важно, чтобы игрок видел
+      свой корабль у причала и систему за спиной, панель можно оставить наложением
+      на треть экрана — тогда картина и человек отпадают, и весь раздел 8 теряет смысл.
+      Промежуточного тут нет.</span>
+    </div>
+    <div class="q">
+      <span class="qn">Развилка 2 · арт</span>
+      <span class="qq">Человек — нарисованный слой или трёхмерная моделька?</span>
+      <span class="qw">Я советую нарисованный: он дешевле, не выбивается из живописного
+      фона и оживляется петлёй. Моделька имеет смысл, только если вы планируете
+      разговоры с мимикой или смену снаряжения на фигуре. Если у вас уже присмотрен
+      ассет — покажите, раскладка подстроится.</span>
+    </div>
+    <div class="q">
+      <span class="qn">Развилка 3 · экономика знания</span>
+      <span class="qq">Убираем подсказку «↓ брать / ↑ сдавать»?</span>
+      <span class="qw">По вашему же разбору она подсказывает ровно ту цену, которая
+      и делает планировщик «слишком часто правым». Но это единственная вещь,
+      которая держит новичка первые пять минут. Компромисс, если жалко:
+      показывать её только первый игровой квартал, как обучение, и гасить дальше.</span>
+    </div>
+    <div class="q">
+      <span class="qn">Развилка 4 · разделы</span>
+      <span class="qq">Разводим верфь и ангар сейчас или ждём фазы 2?</span>
+      <span class="qw">Сейчас это тридцать строк и одна вкладка. В фазе 2, когда
+      в верфи появятся боезапас, напыление и переборка, разведение станет
+      переписыванием панели. Я бы разводил сразу.</span>
+    </div>
+    <div class="q">
+      <span class="qn">Развилка 5 · кооп</span>
+      <span class="qq">Напарник в верхней полосе — где он или что он делает?</span>
+      <span class="qw">«Хеми: Ксан, у причала» — это место. Можно вместо этого показывать
+      занятие («торгует», «в бою», «прыгает»), а место оставить карте. Второе
+      сильнее для разговора голосом, но первое дешевле и не врёт при рассинхроне.
+      Вопрос вкуса — но решать до сети, а не после.</span>
+    </div>
+    <div class="q">
+      <span class="qn">Развилка 6 · масштаб</span>
+      <span class="qq">Какое разрешение считаем базовым и нужна ли настройка масштаба UI?</span>
+      <span class="qw">Я считал от 1920 × 1080. Если целитесь в 2560 и ультраширокие,
+      панель остаётся 704 px, а сцена растёт — но подписи на сцене надо будет
+      масштабировать отдельно, и это решение принимается один раз, в
+      <code>PanelSettings</code>.</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    Предложение по интерфейсу space-trader · опирается на CLAUDE.md от 15 августа 2026 ·
+    макеты — рабочий HTML в пропорции 16 : 9, числа даны для 1920 × 1080
+  </div>
+</footer>
