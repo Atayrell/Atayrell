@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  StationPanel.uxml — станция целиком: сцена слева, панель справа, рельс у края.
+
+  Раскладка при 1920x1080: сцена тянется, панель 704 фиксированно, рельс 64.
+  Панель фиксированная нарочно — она текст, а сцена арт: на 2560 растягивать
+  надо картину, а не таблицу.
+
+  Строки рынка, записи журнала и кнопки рельса создаёт код: здесь только
+  каркас и по одному образцу каждой строки, чтобы раскладка была видна
+  в UI Builder без запуска игры.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss" />
+    <Style src="project://database/Assets/UI/StationPanel.uss" />
+
+    <ui:VisualElement name="station-root" style="flex-grow: 1;">
+
+        <!-- ================= верхняя полоса: про забег ================= -->
+        <ui:VisualElement name="topbar" class="topbar">
+            <ui:Label name="system-name" text="Мерид" class="topbar__value topbar__item" />
+            <ui:Label name="system-kind" text="рудная" class="topbar__item" />
+            <ui:VisualElement name="clock-dot" class="clock-dot" />
+            <ui:Label name="day" text="день 31,4" class="topbar__item" />
+            <ui:Label name="register" text="▶ у причала" class="reg topbar__item" />
+            <ui:Label name="quarter" text="кв. 1" class="topbar__item" />
+            <ui:VisualElement name="quarter-bar" class="qbar topbar__item">
+                <ui:VisualElement name="quarter-fill" class="qbar__fill" style="width: 34%;" />
+            </ui:VisualElement>
+            <ui:Label name="levy" text="налог 1 200 через 59 дн" class="topbar__item" />
+            <ui:VisualElement style="flex-grow: 1;" />
+            <ui:Label name="credits" text="кредиты 3 000" class="topbar__item" />
+            <ui:Label name="partner" text="Хеми: Ксан, у причала" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="main" class="main-row">
+
+            <!-- ================= сцена: арт, человек, лента ================= -->
+            <ui:VisualElement name="stage" class="stage">
+
+                <!-- Полотно 3840x1440, три слоя. Камера панорамирует между
+                     доком и баром сдвигом left у backdrop-*. -->
+                <ui:VisualElement name="backdrop-far" class="backdrop backdrop--far" />
+                <ui:VisualElement name="backdrop-mid" class="backdrop backdrop--mid" />
+                <ui:VisualElement name="backdrop-near" class="backdrop backdrop--near" />
+                <ui:VisualElement name="figure" class="figure" />
+
+                <ui:VisualElement name="nameplate" class="nameplate">
+                    <ui:Label name="station-name" text="Станция Мерид" class="nameplate__name" />
+                    <ui:Label name="station-line" text="рудная · Совет · причал 3 из 8 занят" class="nameplate__sub" />
+                    <ui:VisualElement name="state-badges" class="badges" />
+                </ui:VisualElement>
+
+                <!-- Реплика. Сюда же встанет панель связи: один механизм. -->
+                <ui:VisualElement name="speech" class="speech">
+                    <ui:Label name="speaker" text="ДИСПЕТЧЕР КАЙСА" class="speech__who" />
+                    <ui:Label name="speech-text" text="Руду берите, пока цех Ксана стоит." class="speech__text" />
+                </ui:VisualElement>
+
+                <!-- Лента причала: питается тиком станции, а не выдумкой. -->
+                <ui:VisualElement name="dock-feed" class="dock-feed" />
+
+                <!-- Приборы корабля. То же место, что и в полёте. -->
+                <ui:VisualElement name="shipblock" class="shipblock">
+                    <ui:VisualElement class="gauge">
+                        <ui:Label text="корпус" class="gauge__label" />
+                        <ui:VisualElement class="gauge__track">
+                            <ui:VisualElement name="hull-fill" class="gauge__fill" style="width: 82%;" />
+                        </ui:VisualElement>
+                        <ui:Label name="hull-value" text="49 / 60" class="gauge__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gauge">
+                        <ui:Label text="топливо" class="gauge__label" />
+                        <ui:VisualElement class="gauge__track">
+                            <ui:VisualElement name="fuel-fill" class="gauge__fill gauge__fill--warn" style="width: 34%;" />
+                        </ui:VisualElement>
+                        <ui:Label name="fuel-value" text="4,8 / 14" class="gauge__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gauge">
+                        <ui:Label text="трюм" class="gauge__label" />
+                        <ui:VisualElement class="gauge__track">
+                            <ui:VisualElement name="hold-fill" class="gauge__fill" style="width: 0;" />
+                        </ui:VisualElement>
+                        <ui:Label name="hold-value" text="0 / 50" class="gauge__value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- ================= панель ================= -->
+            <!-- crt + crt__flash: раскрытие кинескопом, крутит UiFx.OpenPanel -->
+            <ui:VisualElement name="panel" class="panel crt">
+                <ui:VisualElement name="panel-body" class="crt__body" style="flex-grow: 1;">
+
+                    <ui:VisualElement class="panel__head">
+                        <ui:Label name="section-title" text="Рынок" class="panel__title" />
+                        <ui:Label name="section-note" text="склад обновлён только что" class="panel__note" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="lot-row" class="lot-row">
+                        <ui:Label text="партия" class="lot-row__label" />
+                        <ui:Button name="lot-1" text="1" class="chip" />
+                        <ui:Button name="lot-10" text="10" class="chip chip--on" />
+                        <ui:Button name="lot-max" text="макс" class="chip" />
+                        <ui:Label text="Shift ×10 · Ctrl макс" class="lot-row__hint" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="panel__body">
+                        <ui:VisualElement class="mkt-head">
+                            <ui:Label text="товар" class="col-name" />
+                            <ui:Label text="" class="col-hint" />
+                            <ui:Label text="взять" class="col-buy" />
+                            <ui:Label text="сдать" class="col-sell" />
+                            <ui:Label text="склад" class="col-stock" />
+                            <ui:Label text="помнишь" class="col-mem" />
+                        </ui:VisualElement>
+
+                        <!-- Виртуализация: четырнадцать товаров плюс будущие
+                             фильтры. ListView даёт заодно выделение строки
+                             и ходьбу по списку с клавиатуры. -->
+                        <ui:ListView name="market-list" virtualization-method="DynamicHeight"
+                                     fixed-item-height="44" show-border="false"
+                                     selection-type="Single" style="flex-grow: 1;" />
+
+                        <!-- Образец строки: makeItem клонирует MarketRow.uxml.
+                             Здесь оставлен для UI Builder, в игре скрыт. -->
+                        <ui:VisualElement name="row-sample" class="mkt-row" style="display: none;">
+                            <ui:VisualElement class="mkt-row__sel-bar" />
+                            <ui:VisualElement class="col-name">
+                                <ui:Label name="goods-name" text="промтовары" class="goods__name" />
+                                <ui:Label name="goods-role" text="переработка" class="goods__role" />
+                            </ui:VisualElement>
+                            <ui:Label name="hint" text="↑" class="col-hint hint--sell" />
+                            <ui:Label name="price-buy" text="73" class="col-buy price--buy" />
+                            <ui:Label name="price-sell" text="68" class="col-sell price--sell" />
+                            <ui:VisualElement class="col-stock">
+                                <ui:VisualElement class="depth__track">
+                                    <ui:VisualElement name="depth-fill" class="depth__fill" style="width: 32%;" />
+                                </ui:VisualElement>
+                                <ui:Label name="stock-value" text="280" class="depth__value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="col-mem mem">
+                                <ui:Label name="mem-place" text="Хеман" class="mem__place" />
+                                <ui:Label name="mem-price" text="96" class="mem__price" />
+                                <ui:Label name="mem-age" text="3 дн" class="mem__age" />
+                                <ui:Label name="mem-delta" text="+23" class="mem__delta" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Блок сделки: последствие, а не состояние.
+                         Средняя и последняя расходятся — сделка поштучная. -->
+                    <ui:VisualElement name="deal" class="deal">
+                        <ui:VisualElement class="deal__head">
+                            <ui:Label name="deal-dir" text="взять" class="deal__dir" />
+                            <ui:Label name="deal-goods" text="промтовары" class="deal__goods" />
+                            <ui:Label name="deal-qty" text="10" class="deal__qty" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="stepper">
+                            <ui:Button name="qty-minus" text="−" class="stepper__btn" />
+                            <ui:Slider name="qty-slider" low-value="1" high-value="50" value="10" class="stepper__slider" />
+                            <ui:Button name="qty-plus" text="+" class="stepper__btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="deal__nums">
+                            <ui:Label name="deal-avg" text="средняя 73,4" class="deal__nums-item" />
+                            <ui:Label name="deal-last" text="последняя 74,1" class="deal__nums-item" />
+                            <ui:Label name="deal-total" text="итого 734" class="deal__nums-item" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="deal__after">
+                            <ui:Label name="after-credits" text="кредиты 3 000 → 2 266" class="deal__nums-item" />
+                            <ui:Label name="after-hold" text="трюм 0 → 10" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="panel__foot">
+                        <ui:Button name="confirm" text="Взять 10 за 734" class="btn btn--primary" style="flex-grow: 1;">
+                            <ui:VisualElement class="btn__bar" />
+                        </ui:Button>
+                        <ui:Button name="undock" text="Отчалить" class="btn" style="margin-left: 12px;" />
+                        <ui:Button name="undock-menu" text="▾" class="btn" style="margin-left: 4px; min-width: 44px;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="panel-flash" class="crt__flash" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="panel-bloom" class="crt__bloom" />
+
+            <!-- ================= рельс ================= -->
+            <ui:VisualElement name="rail" class="rail">
+                <!-- Разделы станции: 1–6. Ниже разделителя — то, что живёт
+                     и в полёте, чтобы язык был один на оба экрана. -->
+                <ui:Button name="rail-market" text="рынок" class="rail__btn rail__btn--on" />
+                <ui:Button name="rail-shipyard" text="верфь" class="rail__btn" />
+                <ui:Button name="rail-hangar" text="ангар" class="rail__btn" />
+                <ui:Button name="rail-jobs" text="работа" class="rail__btn" />
+                <ui:Button name="rail-bar" text="бар" class="rail__btn" />
+                <ui:VisualElement class="rail__sep" />
+                <ui:Button name="rail-map" text="карта" class="rail__btn" />
+                <ui:Button name="rail-prices" text="цены" class="rail__btn" />
+                <ui:Button name="rail-journal" text="журнал" class="rail__btn">
+                    <ui:Label name="journal-count" text="3" class="rail__badge" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

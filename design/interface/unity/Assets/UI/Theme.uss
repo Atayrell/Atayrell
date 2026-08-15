@@ -1,0 +1,748 @@
+/* Theme.uss — единственный источник цвета, шага и вида для всех панелей.
+ *
+ * Кладётся в Assets/UI/Theme.uss. Каждая панель подключает его первым:
+ *     <Style src="project://database/Assets/UI/Theme.uss" />
+ * и только потом свой файл с раскладкой.
+ *
+ * Числа даны для базового 1920x1080. Масштаб делает PanelSettings
+ * (ScaleWithScreenSize, reference 1920x1080, match 0.5), а не эти стили.
+ *
+ * Чего в USS нет и на что не надо рассчитывать: grid, gap, box-shadow,
+ * @keyframes, градиенты, ::before/::after, calc(), em/rem/vh/cqw,
+ * соседние комбинаторы (~ и +), :nth-child. Всё ниже написано без них.
+ */
+
+:root {
+    /* ---- цвет: глубокий космос, тёплые звёзды, холодные корпуса ---- */
+    --color-void: #070A12;      /* фон мира */
+    --color-hull: #0D1420;      /* поверхность панели */
+    --color-hull-2: #121B2B;    /* вложенная поверхность */
+    --color-raise: #18233A;     /* приподнятое: чип, кнопка под курсором */
+    --color-line: #22314C;      /* разделитель, рамка */
+    --color-line-soft: rgba(34, 49, 76, 0.5);
+
+    --color-ink: #DFE7F3;       /* основной текст */
+    --color-ink-2: #93A5C2;     /* второстепенный */
+    --color-ink-3: #5D6E8C;     /* приглушённый: метки, давность */
+
+    --color-steel: #5EA9E8;     /* интерактивное и ПОКУПКА */
+    --color-steel-dim: #2E6FA8; /* рамка активного */
+    --color-star: #E8A34A;      /* ПРОДАЖА и события мира */
+
+    --color-good: #4FC08D;      /* прибавка. НЕ покупка */
+    --color-bad: #E4574C;       /* потеря и угроза */
+    --color-warn: #D9A22B;      /* внимание без угрозы */
+
+    /* Фракция подменяет ровно один токен, а не заводит вторую тему. */
+    --color-accent: #5EA9E8;
+
+    /* ---- шаг сетки: всё кратно 4 ---- */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+
+    /* ---- кегль ---- */
+    --font-label: 12px;   /* шапки колонок, метки приборов */
+    --font-small: 15px;   /* роль товара, давность памяти */
+    --font-body: 18px;    /* строки, кнопки, числа в таблице */
+    --font-title: 24px;   /* заголовок раздела панели */
+    --font-place: 36px;   /* имя станции на сцене */
+
+    /* ---- постоянные размеры каркаса ---- */
+    --topbar-h: 44px;
+    --rail-w: 64px;
+    --panel-w: 704px;
+    --row-h: 44px;
+}
+
+/* ==========================================================================
+   Кнопки. Четыре типа и ни одного больше.
+   Минимальная цель мыши 44x44 даже там, где кнопка рисуется меньше.
+   ========================================================================== */
+
+.btn {
+    height: 40px;
+    min-width: 44px;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.035);
+    color: var(--color-ink-2);
+    font-size: var(--font-body);
+    -unity-text-align: middle-center;
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.09s;
+}
+
+.btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(94, 169, 232, 0.5);
+    color: var(--color-ink);
+}
+
+.btn:active {
+    background-color: rgba(94, 169, 232, 0.22);
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+/* Основная. Полоса слева рисуется отдельным дочерним элементом .btn__bar,
+   потому что ::before в USS нет. */
+.btn--primary {
+    height: 48px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-color: var(--color-steel-dim);
+    background-color: rgba(94, 169, 232, 0.16);
+    color: var(--color-ink);
+    -unity-font-style: bold;
+}
+
+.btn--primary:hover {
+    background-color: rgba(94, 169, 232, 0.26);
+}
+
+.btn__bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--color-steel);
+}
+
+/* Призрачная: рамка появляется только под курсором. */
+.btn--ghost {
+    height: 32px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.btn--ghost:hover {
+    border-color: var(--color-line);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn--danger {
+    border-color: rgba(228, 87, 76, 0.45);
+    background-color: rgba(228, 87, 76, 0.1);
+    color: #F3A29C;
+}
+
+.btn--danger:hover {
+    border-color: var(--color-bad);
+    background-color: rgba(228, 87, 76, 0.2);
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Рельс разделов. У самого края экрана: мышь ловит край не целясь.
+   ========================================================================== */
+
+.rail {
+    width: var(--rail-w);
+    background-color: #0A111C;
+    border-left-width: 1px;
+    border-left-color: var(--color-line);
+    padding-top: var(--space-1);
+    padding-bottom: var(--space-1);
+}
+
+.rail__btn {
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink-3);
+    font-size: 11px;
+    transition-property: background-color, color;
+    transition-duration: 0.09s;
+}
+
+.rail__btn:hover {
+    color: var(--color-ink);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.rail__btn--on {
+    color: var(--color-ink);
+    background-color: rgba(94, 169, 232, 0.12);
+}
+
+/* Полоса активного — справа, зеркально основной кнопке. */
+.rail__btn-bar {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--color-steel);
+}
+
+.rail__sep {
+    height: 1px;
+    margin-left: var(--space-2);
+    margin-right: var(--space-2);
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-1);
+    background-color: var(--color-line);
+}
+
+.rail__badge {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    background-color: var(--color-star);
+    color: #0B1018;
+    font-size: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+/* ==========================================================================
+   Верхняя полоса. Одинакова на станции и в полёте: мир, время, налог, напарник.
+   ========================================================================== */
+
+.topbar {
+    height: var(--topbar-h);
+    flex-direction: row;
+    align-items: center;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    background-color: rgba(9, 14, 24, 0.9);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+    font-size: var(--font-small);
+    color: var(--color-ink-2);
+}
+
+.topbar__item {
+    margin-right: var(--space-4);
+}
+
+.topbar__value {
+    color: var(--color-ink);
+}
+
+/* Полоса квартала: заполнение — дочерний элемент с width в процентах. */
+.qbar {
+    width: 120px;
+    height: 6px;
+    background-color: rgba(94, 169, 232, 0.16);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.qbar__fill {
+    height: 100%;
+    background-color: var(--color-steel);
+}
+
+/* Регистр времени. Про время, не про угрозу: красным не красим никогда. */
+.reg {
+    height: 22px;
+    padding-left: 7px;
+    padding-right: 7px;
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+    color: var(--color-ink-2);
+    font-size: 13px;
+    -unity-text-align: middle-center;
+}
+
+.reg--contact {
+    color: var(--color-warn);
+    border-color: rgba(217, 162, 43, 0.5);
+    background-color: rgba(217, 162, 43, 0.1);
+}
+
+/* ==========================================================================
+   Приборы корабля. Левый низ, одинаково на обоих экранах.
+   ========================================================================== */
+
+.shipblock {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    width: 240px;
+}
+
+.gauge {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    margin-bottom: var(--space-1);
+}
+
+.gauge__label {
+    width: 62px;
+    font-size: var(--font-label);
+    letter-spacing: 1px;
+    color: var(--color-ink-3);
+}
+
+.gauge__track {
+    flex-grow: 1;
+    height: 6px;
+    margin-left: var(--space-2);
+    margin-right: var(--space-2);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.gauge__fill {
+    height: 100%;
+    background-color: var(--color-steel);
+}
+
+.gauge__fill--warn {
+    background-color: var(--color-warn);
+}
+
+.gauge__fill--bad {
+    background-color: var(--color-bad);
+}
+
+.gauge__value {
+    width: 78px;
+    font-size: 13px;
+    color: var(--color-ink);
+    -unity-text-align: middle-right;
+}
+
+/* ==========================================================================
+   Тревога: баннеры, кромка, метки на краю экрана.
+   Панели на сближении нет и не будет — решение принимается штурвалом.
+   ========================================================================== */
+
+.alerts {
+    position: absolute;
+    top: 96px;
+    left: 0;
+    right: 0;
+    align-items: center;
+}
+
+/* Порядок задаёт код: красный всегда первым в контейнере. */
+.alert {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    margin-bottom: var(--space-2);
+    border-width: 1px;
+    border-radius: 2px;
+    background-color: rgba(9, 14, 24, 0.72);
+    font-size: var(--font-small);
+}
+
+.alert--hostile {
+    color: #FF9C93;
+    border-color: rgba(228, 87, 76, 0.65);
+    background-color: rgba(228, 87, 76, 0.16);
+}
+
+.alert--comms {
+    color: #9CCBF0;
+    border-color: rgba(94, 169, 232, 0.6);
+    background-color: rgba(94, 169, 232, 0.14);
+}
+
+.alert--world {
+    color: var(--color-warn);
+    border-color: rgba(217, 162, 43, 0.5);
+    background-color: rgba(217, 162, 43, 0.12);
+}
+
+.alert__key {
+    margin-left: var(--space-2);
+    padding-left: 5px;
+    padding-right: 5px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+    font-size: 12px;
+}
+
+/* Кромка. box-shadow в USS нет, поэтому это ОДНА растянутая текстура
+ * с прозрачной серединой и красным свечением по краям, 9-slice.
+ * Нарисовать 256x256, границы среза по 96 px, положить в
+ * Assets/UI/Textures/vignette.png и раскомментировать background-image.
+ *
+ * Уровень опасности — opacity всей кромки (--near или --fight).
+ * Направление — четыре полосы .vignette__edge поверх неё: код гасит и
+ * зажигает их по пеленгу. Поворачивать саму кромку нельзя: 9-slice
+ * на неквадратном элементе после rotate поедет. */
+.vignette {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    /* background-image: url("project://database/Assets/UI/Textures/vignette.png"); */
+    -unity-slice-left: 96;
+    -unity-slice-right: 96;
+    -unity-slice-top: 96;
+    -unity-slice-bottom: 96;
+    -unity-background-image-tint-color: var(--color-bad);
+    transition-property: opacity;
+    transition-duration: 0.7s;
+}
+
+/* Два уровня, а не один. Пульс делает UiFx: @keyframes в USS нет. */
+.vignette--near {
+    opacity: 0.55;
+}
+
+.vignette--fight {
+    opacity: 0.9;
+    transition-duration: 0.35s;
+}
+
+/* Полоса направления. Одна текстура 64x64 со свечением у ЛЕВОГО края,
+ * для остальных сторон тот же файл с scale -1 или отдельные спрайты. */
+.vignette__edge {
+    position: absolute;
+    opacity: 0;
+    -unity-background-image-tint-color: var(--color-bad);
+    transition-property: opacity;
+    transition-duration: 0.25s;
+}
+
+.vignette__edge--left { left: 0; top: 0; bottom: 0; width: 220px; }
+.vignette__edge--right { right: 0; top: 0; bottom: 0; width: 220px; scale: -1 1; }
+.vignette__edge--top { left: 0; right: 0; top: 0; height: 160px; rotate: 90deg; }
+.vignette__edge--bottom { left: 0; right: 0; bottom: 0; height: 160px; rotate: -90deg; }
+
+/* Метка на краю экрана. Треугольник — тоже текстура (border-трюка в USS нет):
+ * Assets/UI/Textures/edge-arrow.png, 16x16, красится тинтом. */
+.edge-mark {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+}
+
+.edge-mark__tri {
+    width: 14px;
+    height: 14px;
+    /* background-image: url("project://database/Assets/UI/Textures/edge-arrow.png"); */
+}
+
+.edge-mark__label {
+    margin-left: var(--space-1);
+    font-size: 13px;
+}
+
+.edge-mark--hostile .edge-mark__tri {
+    -unity-background-image-tint-color: var(--color-bad);
+}
+
+.edge-mark--hostile .edge-mark__label {
+    color: #FF9C93;
+}
+
+.edge-mark--target .edge-mark__tri {
+    -unity-background-image-tint-color: var(--color-steel);
+}
+
+.edge-mark--target .edge-mark__label {
+    color: #9CCBF0;
+}
+
+/* ==========================================================================
+   Панель: заголовок, содержимое, подвал.
+   ========================================================================== */
+
+.panel {
+    width: var(--panel-w);
+    background-color: var(--color-hull);
+    border-left-width: 1px;
+    border-left-color: var(--color-line);
+}
+
+.panel__head {
+    height: 56px;
+    flex-direction: row;
+    align-items: center;
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+}
+
+.panel__title {
+    font-size: var(--font-title);
+    -unity-font-style: bold;
+    color: var(--color-ink);
+    flex-grow: 1;
+}
+
+.panel__note {
+    font-size: 13px;
+    color: var(--color-ink-3);
+}
+
+.panel__body {
+    flex-grow: 1;
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+    overflow: hidden;
+}
+
+.panel__foot {
+    flex-direction: row;
+    padding: var(--space-4) var(--space-5) var(--space-5) var(--space-5);
+}
+
+/* ==========================================================================
+   Рынок. Ширины колонок фиксированы в пикселях: grid в USS нет,
+   а плавающие ширины сломали бы выравнивание чисел по правому краю.
+   168 + 28 + 56 + 56 + 76 + 196 + пять отступов по 15 = 655 из 656 доступных.
+   ========================================================================== */
+
+.mkt-head {
+    flex-direction: row;
+    align-items: center;
+    height: 32px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+    font-size: var(--font-label);
+    letter-spacing: 1px;
+    color: var(--color-ink-3);
+}
+
+.mkt-row {
+    flex-direction: row;
+    align-items: center;
+    height: var(--row-h);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line-soft);
+    transition-property: background-color;
+    transition-duration: 0.09s;
+}
+
+.mkt-row:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.mkt-row--selected {
+    background-color: rgba(94, 169, 232, 0.09);
+}
+
+.mkt-row__sel-bar {
+    position: absolute;
+    left: -24px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--color-steel);
+}
+
+.col-name { width: 168px; margin-right: 15px; }
+.col-hint { width: 28px; margin-right: 15px; -unity-text-align: middle-center; }
+.col-buy { width: 56px; margin-right: 15px; -unity-text-align: middle-right; }
+.col-sell { width: 56px; margin-right: 15px; -unity-text-align: middle-right; }
+.col-stock { width: 76px; margin-right: 15px; flex-direction: row; align-items: center; justify-content: flex-end; }
+.col-mem { width: 196px; }
+
+.goods__name {
+    font-size: var(--font-body);
+    color: var(--color-ink);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.goods__role {
+    font-size: var(--font-small);
+    color: var(--color-ink-3);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Значок подсказки. Цвет берётся из покупки и продажи, а не зелёный с красным:
+   зелёный занят прибылью, и второго смысла у него быть не должно. */
+.hint--buy { color: var(--color-steel); font-size: var(--font-body); }
+.hint--sell { color: var(--color-star); font-size: var(--font-body); }
+.hint--none { color: #38445A; font-size: var(--font-body); }
+
+.price--buy { font-size: var(--font-body); color: var(--color-steel); }
+.price--sell { font-size: var(--font-body); color: var(--color-star); }
+.price--off { font-size: var(--font-body); color: var(--color-ink-3); }
+
+.depth__track {
+    width: 34px;
+    height: 5px;
+    margin-right: var(--space-2);
+    background-color: rgba(255, 255, 255, 0.09);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.depth__fill {
+    height: 100%;
+    background-color: var(--color-ink-3);
+}
+
+.depth__value {
+    font-size: 13px;
+    color: var(--color-ink-3);
+}
+
+/* Память цен: что игрок узнал сам и когда именно. */
+.mem { flex-direction: row; align-items: center; font-size: var(--font-small); }
+.mem__place { color: var(--color-ink-2); }
+.mem__price { color: var(--color-ink); margin-left: 5px; }
+.mem__age { color: var(--color-ink-3); margin-left: 5px; }
+.mem__age--stale { color: #4A5872; }
+.mem__delta { color: var(--color-good); margin-left: 5px; }
+.mem__none { color: #3E4A61; }
+
+/* ==========================================================================
+   Блок сделки. Показывает не состояние корабля, а последствие сделки:
+   средняя и последняя цена расходятся, потому что сделка идёт поштучно.
+   ========================================================================== */
+
+.deal {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3);
+    border-width: 1px;
+    border-color: var(--color-steel-dim);
+    border-radius: 2px;
+    background-color: rgba(94, 169, 232, 0.06);
+}
+
+.deal__head { flex-direction: row; align-items: center; margin-bottom: var(--space-2); }
+.deal__dir { color: var(--color-steel); -unity-font-style: bold; font-size: var(--font-body); }
+.deal__goods { color: var(--color-ink); -unity-font-style: bold; font-size: var(--font-body); margin-left: var(--space-2); flex-grow: 1; }
+.deal__qty { color: var(--color-ink); font-size: 22px; }
+.deal__nums { flex-direction: row; margin-top: var(--space-2); font-size: 14px; color: var(--color-ink-3); }
+.deal__nums-item { margin-right: var(--space-5); }
+.deal__after { flex-direction: row; margin-top: var(--space-1); font-size: 14px; color: var(--color-ink-3); }
+
+/* ==========================================================================
+   Журнал. Кнопка окликает сама, поэтому у неё две части: тост и лента.
+   ========================================================================== */
+
+.jbtn { flex-direction: row; align-items: center; height: 40px; padding-left: var(--space-3); padding-right: var(--space-3); border-width: 1px; border-color: var(--color-line); border-radius: 2px; }
+.jbtn--hot { border-color: rgba(232, 163, 74, 0.55); background-color: rgba(232, 163, 74, 0.1); }
+.jbtn__count { min-width: 20px; height: 18px; margin-left: var(--space-2); border-radius: 2px; background-color: var(--color-star); color: #0B1018; font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; }
+
+.toast { flex-direction: row; align-items: center; max-width: 420px; padding: 10px 14px; border-width: 1px; border-color: var(--color-line); border-left-width: 3px; background-color: rgba(13, 20, 32, 0.95); font-size: 15px; color: var(--color-ink-2); transition-property: opacity, translate; transition-duration: 0.18s; }
+.toast--good { border-left-color: var(--color-good); }
+.toast--bad { border-left-color: var(--color-bad); }
+.toast--world { border-left-color: var(--color-steel); }
+.toast--hidden { opacity: 0; translate: 0 8px; }
+
+.jzone { height: 34px; flex-direction: row; align-items: center; padding-left: var(--space-4); background-color: rgba(255, 255, 255, 0.025); border-bottom-width: 1px; border-bottom-color: var(--color-line); font-size: var(--font-label); letter-spacing: 1px; color: var(--color-ink-3); }
+
+.jrow { flex-direction: row; align-items: center; min-height: var(--row-h); padding-left: var(--space-4); padding-right: var(--space-4); border-bottom-width: 1px; border-bottom-color: var(--color-line-soft); }
+.jrow--unread { background-color: rgba(94, 169, 232, 0.05); }
+.jrow__icon { width: 18px; font-size: 14px; -unity-text-align: middle-center; }
+.jrow__text { flex-grow: 1; margin-left: var(--space-3); font-size: var(--font-body); color: var(--color-ink-2); white-space: normal; }
+.jrow__time { width: 64px; font-size: 13px; color: var(--color-ink-3); -unity-text-align: middle-right; }
+
+.cls-good { color: var(--color-good); }
+.cls-bad { color: var(--color-bad); }
+.cls-world { color: var(--color-steel); }
+.cls-timer { color: var(--color-warn); }
+.cls-other { color: var(--color-ink-3); }
+
+/* ==========================================================================
+   Кинескоп. Три фазы раскрытия; переключает их UiFx.cs, потому что
+   @keyframes в USS нет. Длительность живёт здесь, у класса фазы:
+   переход считается от того состояния, В КОТОРОЕ переходим.
+   ========================================================================== */
+
+.crt {
+    transform-origin: center;
+    transition-property: scale;
+}
+
+.crt--point {
+    scale: 0.01 0.006;
+    transition-duration: 0s;
+}
+
+.crt--line {
+    scale: 1 0.008;
+    transition-duration: 0.092s;
+}
+
+.crt--full {
+    scale: 1 1;
+    transition-duration: 0.154s;
+}
+
+/* Схлопывание на треть быстрее: закрывать всегда быстрее, чем открывать. */
+.crt--line-out {
+    scale: 1 0.008;
+    transition-duration: 0.09s;
+}
+
+.crt--point-out {
+    scale: 0.01 0.006;
+    transition-duration: 0.066s;
+}
+
+/* Белая заливка поверх содержимого. */
+.crt__flash {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #FFFFFF;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+.crt__flash--on {
+    opacity: 0.9;
+    transition-duration: 0.03s;
+}
+
+/* Блик — единственное, что нельзя сделать стилями: размытия в USS нет.
+ * Одна текстура 512x64 с горизонтальной засветкой и вертикальным пиком. */
+.crt__bloom {
+    position: absolute;
+    height: 64px;
+    opacity: 0;
+    /* background-image: url("project://database/Assets/UI/Textures/crt-bloom.png"); */
+    transition-property: opacity;
+    transition-duration: 0.12s;
+}
+
+.crt__bloom--on {
+    opacity: 1;
+    transition-duration: 0.05s;
+}
+
+/* Содержимое проявляется во второй половине раскрытия. */
+.crt__body {
+    transition-property: opacity;
+    transition-duration: 0.12s;
+}
+
+.crt__body--hidden {
+    opacity: 0;
+    transition-duration: 0.05s;
+}
