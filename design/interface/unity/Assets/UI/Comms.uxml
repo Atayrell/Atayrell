@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Comms.uxml — панель связи. Один механизм на всё: откуп у пирата, расспросы
+  встречных о ценах, передача координат раскопки напарнику, заказы на слежку.
+  Меняется ТОЛЬКО содержимое нижнего блока; портрет, история и правила
+  поведения общие. Иначе через месяц будет три панели с одинаковым смыслом
+  и разной раскладкой.
+
+  Главное здесь — не вид, а чего панель НЕ делает:
+
+    * часы не останавливает — их гейтят только пауза и длинный совместный
+      эпизод, а переговоры ни то, ни другое;
+    * ввод не перехватывает — picking-mode Ignore на затемнении, WASD
+      работает, уйти можно не закрывая разговор;
+    * Esc сворачивает, не обрывая: в верхней полосе остаётся баннер «связь».
+
+  Раздел 7 документа запрещает окно, которое замораживает игрока на
+  сближении. Это окно его не замораживает.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss" />
+    <Style src="project://database/Assets/UI/Comms.uss" />
+
+    <ui:VisualElement name="comms-root" picking-mode="Ignore" style="flex-grow: 1;">
+
+        <!-- Затемнение только рисует. Клики сквозь него доходят до мира:
+             панель не запирает экран. -->
+        <ui:VisualElement name="scrim" class="scrim" picking-mode="Ignore" />
+
+        <!-- crt + crt__flash: открывается кинескопом через UiFx.OpenPanel -->
+        <ui:VisualElement name="comms" class="comms crt">
+            <ui:VisualElement name="comms-body" class="crt__body" style="flex-grow: 1;">
+
+                <ui:VisualElement class="cm-head">
+                    <ui:Label text="Связь" class="cm-head__title" />
+                    <ui:Label name="channel" text="открытый канал" />
+                    <ui:VisualElement style="flex-grow: 1;" />
+                    <!-- Тикает каждый кадр. Краснеет, когда он вошёл в полосу
+                         своего оружия: таймер без таймера. -->
+                    <ui:Label name="distance" text="34 св.с · сближается" class="cm-head__dist cm-head__dist--hot" />
+                    <ui:Button name="close" text="✕" class="btn btn--ghost" style="margin-left: 12px;" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="cm-top">
+
+                    <!-- 1. Портрет: экранчик видеосвязи 16:9, а не фотография.
+                         Опознание держится на имени и уважении, не на картинке. -->
+                    <ui:VisualElement name="portrait" class="portrait">
+                        <ui:VisualElement class="portrait__frame">
+                            <ui:VisualElement name="face" class="portrait__face" />
+                            <ui:VisualElement class="portrait__scan" />
+                        </ui:VisualElement>
+
+                        <ui:Label name="captain-name" text="Сарн Одноглазый" class="portrait__name" />
+                        <ui:Label name="captain-rank" text="Корсар · вольница" class="portrait__rank" />
+
+                        <ui:VisualElement class="pt-stat">
+                            <ui:Label text="корпус" />
+                            <ui:VisualElement class="pt-stat__bar">
+                                <ui:VisualElement name="their-hull" class="pt-stat__fill" style="width: 88%;" />
+                            </ui:VisualElement>
+                            <ui:Label name="their-hull-value" text="88 %" />
+                        </ui:VisualElement>
+
+                        <!-- Напыление видно всегда и всем. -->
+                        <ui:VisualElement class="pt-stat">
+                            <ui:VisualElement class="coat">
+                                <ui:Label name="coat-e" text="Э 85" class="coat__item" />
+                                <ui:Label name="coat-k" text="К 120" class="coat__item coat__item--hard" />
+                                <ui:Label name="coat-r" text="Р 95" class="coat__item" />
+                            </ui:VisualElement>
+                            <ui:Label name="their-hold" text="трюм полон" style="margin-left: 8px;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- 2. История. За требованием — механический итог
+                         в скобках, как у событий и в журнале. -->
+                    <ui:VisualElement name="log" class="log">
+                        <ui:VisualElement class="msg msg--them">
+                            <ui:Label text="Сарн" class="msg__who" />
+                            <ui:Label text="Глуши двигатель, торговец. Две тысячи четыреста — и разойдёмся живыми." class="msg__text" />
+                            <ui:Label text="(2 400 кр — больше квартальной ставки налога)" class="msg__fx" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="msg msg--us">
+                            <ui:Label text="Вы" class="msg__who" />
+                            <ui:Label text="У меня половина этого. Возьми грузом." class="msg__text" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Уверенность — словом, а не процентом. Три состояния:
+                     считает победу решённой / сомневается / не хочет драки. -->
+                <ui:VisualElement name="confidence" class="conf-strip">
+                    <ui:Label text="◆" style="margin-right: 8px;" />
+                    <ui:Label name="conf-text" text="Считает победу решённой" />
+                    <ui:Label text="— поэтому и требует столько" class="conf-strip__tail" />
+                </ui:VisualElement>
+
+                <!-- 3. Варианты. Набор зависит от ситуации, строки создаёт код:
+                     грабёж / мы вызвали встречного / напарник. Последствие
+                     справа — та же грамматика, что на рынке и на верфи. -->
+                <ui:VisualElement name="options" class="opts">
+                    <ui:Label name="opts-label" text="чем ответить" class="opts__label" />
+
+                    <ui:Button name="opt-sample" class="opt">
+                        <ui:Label text="2" class="opt__key" />
+                        <ui:Label text="Заплатить деньгами" class="opt__text" />
+                        <ui:Label text="кредиты 8 400 → 6 000 · он уходит" class="opt__fx" />
+                    </ui:Button>
+
+                    <ui:Button name="opt-sample-risk" class="opt opt--risk">
+                        <ui:Label text="3" class="opt__key" />
+                        <ui:Label text="Отказать" class="opt__text" />
+                        <ui:Label text="он атакует · он уверен в победе" class="opt__fx opt__fx--bad" />
+                    </ui:Button>
+
+                    <ui:Label text="Esc сворачивает окно — разговор остаётся · штурвал и WASD работают" class="opts__foot" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="comms-flash" class="crt__flash" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="comms-bloom" class="crt__bloom" />
+    </ui:VisualElement>
+</ui:UXML>
