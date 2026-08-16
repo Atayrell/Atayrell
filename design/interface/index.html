@@ -503,6 +503,95 @@
     .ui-btn:active { transform: none; }
   }
 
+  /* ---------- верфь ---------- */
+  .yard-sum {
+    display: flex; gap: 1.2cqw; padding: 0.75cqw 1.2cqw;
+    border-bottom: 1px solid var(--line);
+  }
+  .ys { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.22cqw; }
+  .ys-lab { font-size: 0.75cqw; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .ys-val { font-family: var(--mono); font-size: 1.45cqw; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ys-val .to { color: var(--steel); }
+  .ys-val .to.bad { color: var(--bad); }
+  .ys-sub { font-size: 0.78cqw; font-family: var(--mono); color: var(--ink-3); white-space: nowrap; }
+  .ys-sub b { color: var(--warn); font-weight: 400; }
+  .rng { display: flex; height: 0.34cqw; background: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; margin-top: 0.1cqw; }
+  .rng i { display: block; height: 100%; background: var(--steel); }
+  .rng u { display: block; height: 100%; background: rgba(217,162,43,0.55); }
+
+  .slots { display: flex; gap: 0.8cqw; padding: 0.8cqw 1.2cqw 0.6cqw; }
+  .slot {
+    flex: 1; border: 1px solid var(--line); border-radius: 2px;
+    padding: 0.42cqw 0.55cqw; display: flex; flex-direction: column; gap: 0.22cqw;
+  }
+  .slot.on { border-color: var(--steel-dim); background: rgba(94,169,232,0.12); }
+  .slot-lab { font-size: 0.72cqw; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .slot-val { font-size: 1cqw; color: var(--ink); }
+  .slot-val.empty { color: var(--ink-3); }
+  .slot-wear { height: 0.26cqw; background: rgba(255,255,255,0.09); border-radius: 1px; overflow: hidden; }
+  .slot-wear i { display: block; height: 100%; background: var(--warn); }
+  .slot-wear i.hi { background: var(--bad); }
+
+  .cat { flex: 1; min-height: 0; padding: 0 1.2cqw; overflow: hidden; }
+  .cat-row { padding: 0.5cqw 0.5cqw; border-bottom: 1px solid rgba(34,49,76,0.5); position: relative; }
+  .cat-row.on { background: rgba(94,169,232,0.09); }
+  .cat-row.on::before { content: ""; position: absolute; left: -1.2cqw; top: 0; bottom: 0; width: 0.22cqw; background: var(--steel); }
+  .cat-row.locked { opacity: 0.45; }
+  .cat-top { display: flex; align-items: center; gap: 0.55cqw; }
+  .tier {
+    font-family: var(--mono); font-size: 0.8cqw; color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 2px; padding: 0.05cqw 0.4cqw;
+  }
+  .tier.now { color: var(--good); border-color: rgba(79,192,141,0.5); }
+  .tier.find { color: var(--star); border-color: rgba(232,163,74,0.5); }
+  .cat-name { font-size: 1cqw; color: var(--ink); }
+  .cat-tag { font-size: 0.74cqw; color: var(--ink-3); border: 1px solid var(--line); border-radius: 2px; padding: 0.05cqw 0.35cqw; }
+  .cat-tag.find { color: var(--star); border-color: rgba(232,163,74,0.45); }
+  .cat-price { margin-left: auto; font-family: var(--mono); font-size: 1cqw; color: var(--ink); }
+  .cat-price.no { color: var(--bad); }
+  .cat-price.own { color: var(--good); }
+  .cat-stats { font-family: var(--mono); font-size: 0.82cqw; color: var(--ink-2); margin-top: 0.22cqw; }
+  .cat-stats .up { color: var(--good); }
+  .cat-stats .dn { color: var(--bad); }
+  .cat-stats .pay { color: var(--ink-3); }
+
+  .upg {
+    margin: 0 1.2cqw; padding: 0.65cqw 0.9cqw;
+    border: 1px solid var(--steel-dim); border-radius: 2px; background: rgba(94,169,232,0.06);
+    display: flex; flex-direction: column; gap: 0.34cqw;
+  }
+  .upg-head { display: flex; align-items: center; gap: 0.5cqw; font-size: 1cqw; }
+  .upg-head .who { color: var(--ink); font-weight: 600; }
+  .upg-head .days { margin-left: auto; font-family: var(--mono); font-size: 0.88cqw; color: var(--ink-2); }
+  .upg-line { display: flex; align-items: baseline; gap: 0.5cqw; font-family: var(--mono); font-size: 0.86cqw; }
+  .upg-line .k { color: var(--ink-3); width: 7cqw; }
+  .upg-line .v { color: var(--ink); }
+  .upg-line .why { color: var(--warn); }
+  .upg-line .no { color: var(--ink-3); }
+  .upg-hint {
+    display: flex; align-items: center; gap: 0.5cqw; margin-top: 0.15cqw;
+    padding: 0.4cqw 0.55cqw; border-left: 2px solid var(--star);
+    background: rgba(232,163,74,0.07); font-size: 0.85cqw; color: var(--ink-2);
+  }
+  .upg-hint .add {
+    margin-left: auto; font-size: 0.82cqw; padding: 0.18cqw 0.5cqw;
+    border: 1px solid rgba(232,163,74,0.5); border-radius: 2px; color: var(--star); white-space: nowrap;
+  }
+
+  .works-card { border: 1px solid var(--line); border-radius: 3px; background: var(--hull-2); padding: 18px 20px; }
+  .works-card .wt { display: flex; align-items: baseline; gap: 10px; font-size: 18px; color: var(--ink); }
+  .works-card .wt .left { margin-left: auto; font-family: var(--mono); font-size: 15px; color: var(--star); }
+  .works-card .wb { height: 7px; background: rgba(255,255,255,0.09); border-radius: 1px; overflow: hidden; margin: 12px 0 10px; }
+  .works-card .wb i { display: block; height: 100%; background: var(--star); }
+  .works-card .wn { font-size: 14.5px; color: var(--ink-3); line-height: 1.5; }
+
+  .works { margin: 0 1.2cqw; padding: 0.9cqw; border: 1px solid var(--line); border-radius: 2px; background: var(--hull-2); }
+  .works-top { display: flex; align-items: baseline; gap: 0.5cqw; font-size: 1cqw; color: var(--ink); }
+  .works-top .left { margin-left: auto; font-family: var(--mono); color: var(--star); }
+  .works-bar { height: 0.4cqw; background: rgba(255,255,255,0.09); border-radius: 1px; overflow: hidden; margin: 0.5cqw 0 0.4cqw; }
+  .works-bar i { display: block; height: 100%; background: var(--star); }
+  .works-note { font-size: 0.85cqw; color: var(--ink-3); }
+
   /* ---------- журнал ---------- */
   .jbtn {
     display: inline-flex; align-items: center; gap: 9px;
@@ -2166,10 +2255,374 @@
   </div>
 </section>
 
+<!-- ============================ ВЕРФЬ ============================ -->
+<section id="verf">
+  <div class="wrap sec-head">
+    <p class="eyebrow">11 · Верфь</p>
+    <h2>Не магазин, а калькулятор окупаемости</h2>
+    <p class="note" style="max-width:72ch">
+      Список модулей с ценами написать легко, и он был бы бесполезен. Решение
+      на верфи принимается не по характеристике, а по трём вещам, которых
+      в характеристике нет: <b>что это откроет на карте</b>, <b>сколько будет
+      стоить содержать</b> и <b>упрётся ли прибавка в другое узкое место</b>.
+      Панель отвечает на все три, и почти всё нужное уже считается в коде.
+    </p>
+  </div>
+
+  <div class="wrap-wide">
+    <figure style="margin-top:0">
+      <div class="screen">
+        <div class="topbar">
+          <span class="sys">Овен</span><span class="dim">верфи</span>
+          <span class="sep">·</span>
+          <span class="tick"></span><span>день <span class="val">104,2</span></span>
+          <span class="reg">▶ у причала</span>
+          <span class="sep">·</span>
+          <span>кв. <span class="val">2</span></span>
+          <div class="qbar"><i style="width:62%"></i></div>
+          <span class="sep">·</span>
+          <span>налог <span class="val" style="color:var(--warn)">1 620</span> через <span class="val">34 дн</span></span>
+          <span class="push"></span>
+          <span>кредиты <span class="val">8 400</span></span>
+          <span class="sep">·</span>
+          <span>Хеми: Тревир, торгует</span>
+        </div>
+
+        <div class="row-main">
+          <div class="stage">
+            <div class="dock-far"></div>
+            <div class="beam" style="left:8%;top:10%;width:1.8%;height:58%"></div>
+            <div class="beam" style="left:30%;top:14%;width:1.2%;height:52%"></div>
+            <div class="beam" style="left:58%;top:8%;width:2.2%;height:62%"></div>
+            <div class="crate" style="left:40%;bottom:20%;width:11%;height:16%"></div>
+            <div class="crate" style="left:53%;bottom:20%;width:6%;height:9%"></div>
+            <div class="crate" style="left:66%;bottom:21%;width:8%;height:11%"></div>
+
+            <div class="fig-wrap">
+              <div class="fig-head"></div>
+              <div class="fig-body"></div>
+            </div>
+
+            <div class="nameplate">
+              <div class="n1">Верфь Овена</div>
+              <div class="n2">верфи · Совет · четыре стапеля, два свободны</div>
+            </div>
+
+            <div class="speech">
+              <b>Мастер Ольге</b>
+              «Вихрь» поставим за полтора дня. Только бак у вас прежний —
+              далеко всё равно не уйдёте.
+            </div>
+
+            <div class="feed">
+              <div>Со стапеля сняли «Пилигрим» · <em>М3</em></div>
+              <div class="f2">Привезли узлы, 60 единиц</div>
+              <div class="f3">Переборка бака закончена</div>
+            </div>
+
+            <div class="gauges shipblock">
+              <div class="gauge">
+                <span class="g-lab">корпус</span>
+                <span class="g-bar"><i style="width:73%"></i></span>
+                <span class="g-val">44 / 60</span>
+              </div>
+              <div class="gauge">
+                <span class="g-lab">топливо</span>
+                <span class="g-bar"><i style="width:71%"></i></span>
+                <span class="g-val">10 / 14</span>
+              </div>
+              <div class="gauge">
+                <span class="g-lab">трюм</span>
+                <span class="g-bar"><i style="width:60%"></i></span>
+                <span class="g-val">30 / 50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="ph1">Верфь</span>
+              <span class="ph2">установка 1,5 дня · часы идут</span>
+            </div>
+
+            <!-- Итог корабля. Меняется прямо под курсором, пока водишь
+                 по каталогу: серым — что есть, синим — что станет. -->
+            <div class="yard-sum">
+              <div class="ys">
+                <span class="ys-lab">дальность прыжка</span>
+                <span class="ys-val">17,5 <span class="to">→ 18,4</span></span>
+                <span class="rng"><i style="width:70%"></i><u style="width:30%"></u></span>
+                <span class="ys-sub"><b>упор в бак</b> · двигатель 22</span>
+              </div>
+              <div class="ys">
+                <span class="ys-lab">плечо до врат</span>
+                <span class="ys-val">40 с <span class="to">→ 34 с</span></span>
+                <span class="ys-sub">станция → врата</span>
+              </div>
+              <div class="ys">
+                <span class="ys-lab">содержание</span>
+                <span class="ys-val">480 <span class="to bad">→ 690</span></span>
+                <span class="ys-sub">переборка узлов, кр</span>
+              </div>
+            </div>
+
+            <!-- Слоты: что стоит и как изношено. Выбор слота фильтрует каталог. -->
+            <div class="slots">
+              <div class="slot on">
+                <span class="slot-lab">двигатель</span>
+                <span class="slot-val">М1 «Тягач»</span>
+                <span class="slot-wear"><i style="width:34%"></i></span>
+              </div>
+              <div class="slot">
+                <span class="slot-lab">трюм</span>
+                <span class="slot-val">Т1 · 50</span>
+                <span class="slot-wear"><i style="width:12%"></i></span>
+              </div>
+              <div class="slot">
+                <span class="slot-lab">бак</span>
+                <span class="slot-val">Б1 · 14</span>
+                <span class="slot-wear"><i style="width:8%"></i></span>
+              </div>
+              <div class="slot">
+                <span class="slot-lab">броня</span>
+                <span class="slot-val empty">нет</span>
+                <span class="slot-wear"></span>
+              </div>
+            </div>
+
+            <div class="cat">
+              <div class="cat-row">
+                <div class="cat-top">
+                  <span class="tier now">М1</span>
+                  <span class="cat-name">«Тягач»</span>
+                  <span class="cat-tag">износ 34 %</span>
+                  <span class="cat-price own">стоит</span>
+                </div>
+                <div class="cat-stats">дальность 20 · плечо 40 с · расход 0,80 <span class="pay">· переборка 340 кр</span></div>
+              </div>
+
+              <div class="cat-row on">
+                <div class="cat-top">
+                  <span class="tier">М2</span>
+                  <span class="cat-name">«Вихрь»</span>
+                  <span class="cat-price">4 200</span>
+                </div>
+                <div class="cat-stats">дальность <span class="up">22</span> · плечо <span class="up">34 с</span> · расход <span class="up">0,76</span> <span class="pay">· окупится за 12 дней</span></div>
+              </div>
+
+              <div class="cat-row">
+                <div class="cat-top">
+                  <span class="tier find">—</span>
+                  <span class="cat-name">«Скиталец»</span>
+                  <span class="cat-tag find">находка · в трюме</span>
+                  <span class="cat-price own">0</span>
+                </div>
+                <div class="cat-stats">дальность <span class="dn">14</span> · плечо <span class="up">17 с</span> · расход <span class="dn">2,10</span> <span class="pay">· вне лестницы тиров</span></div>
+              </div>
+
+              <div class="cat-row locked">
+                <div class="cat-top">
+                  <span class="tier">М3</span>
+                  <span class="cat-name">«Пилигрим»</span>
+                  <span class="cat-price no">11 800</span>
+                </div>
+                <div class="cat-stats">дальность 25 · плечо 28 с · расход 0,62 <span class="pay">· окупится за 31 день</span></div>
+              </div>
+
+            </div>
+
+            <!-- Последствие, а не характеристика. Та же грамматика,
+                 что и у блока сделки на рынке. -->
+            <div class="upg">
+              <div class="upg-head">
+                <span class="who">М2 «Вихрь» вместо М1</span>
+                <span class="days">1,5 дня</span>
+              </div>
+              <div class="upg-line"><span class="k">дальность</span><span class="v">17,5 → 18,4</span><span class="why">бак ограничивает</span></div>
+              <div class="upg-line"><span class="k">откроет</span><span class="no">ничего — до Кайроса нужно 21,6</span></div>
+              <div class="upg-line"><span class="k">содержание</span><span class="v">480 → 690 кр</span><span class="why">переборка дорожает вместе с узлом</span></div>
+              <div class="upg-line"><span class="k">кредиты</span><span class="v">8 400 → 4 200</span></div>
+              <div class="upg-hint">
+                С баком Б2 дальность станет 22,0 и откроется Хеман → Кайрос
+                <span class="add">+ бак Б2 · 2 100</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <span class="btn primary wide">Поставить за 4 200</span>
+              <span class="btn">Отчалить</span>
+              <span class="btn caret">▾</span>
+            </div>
+          </div>
+
+          <div class="rail">
+            <span class="rail-btn"><span class="ico"></span>рынок</span>
+            <span class="rail-btn on"><span class="ico split"></span>верфь</span>
+            <span class="rail-btn"><span class="ico round"></span>ангар</span>
+            <span class="rail-btn"><span class="ico"></span>работа</span>
+            <span class="rail-btn"><span class="ico round"></span>бар</span>
+            <span class="rail-sep"></span>
+            <span class="rail-btn"><span class="ico"></span>карта</span>
+            <span class="rail-btn"><span class="ico"></span>цены</span>
+            <span class="rail-btn"><span class="rail-badge">2</span><span class="ico"></span>журнал</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        Показан момент выбора М2. Верхние три числа — не характеристики модуля,
+        а состояние корабля: они меняются под курсором, пока водишь по каталогу.
+        Жёлтым в полоске дальности — та часть, которую двигатель даёт, а бак не обеспечивает.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:44px">
+    <h3>Четыре решения, из которых состоит эта панель</h3>
+
+    <div class="card">
+      <h4>Фактическая дальность вместо паспортной — и видно, что её ограничивает</h4>
+      <p class="note">
+        Дальность равна <code>min(двигатель, топливо в баке / расход)</code>, и ваш же
+        документ называет ловушку прямо: стартовый бак ограничивает торговца
+        17,5 световыми годами из двадцати, поэтому <b>первый бак с верфи — такая же
+        покупка, как первый двигатель</b>. Сейчас это сноска в файле; на панели это
+        полоска, где жёлтым закрашено то, что двигатель обещает, а бак не обеспечивает.
+      </p>
+      <p class="note">
+        Отсюда честный ответ в блоке последствия: М2 в одиночку даёт не 22, а 18,4,
+        и Кайрос не открывается. И тут же — во что встанет закрыть разрыв.
+        Без этой строки игрок покупает двигатель, не получает обещанного маршрута
+        и делает вывод, что верфь врёт.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>«Что откроет на карте» — единственная причина покупать двигатель</h4>
+      <p class="note">
+        Прогон это уже подтвердил: М2 берут 100 % партий на втором квартале,
+        и берут не за скорость, а потому что он открывает ровно один путь —
+        Хеман → Кайрос, мимо Аврелии, где пряности запрещены. Значит эта строка
+        и есть главный товар верфи.
+      </p>
+      <p class="note">
+        Считать нечего: достижимость уже считается для карты галактики — линии
+        там не заданы, а выведены из нынешнего двигателя. Панель спрашивает тот же
+        код с гипотетической дальностью и печатает разницу.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Содержание показывается вместе с ценой, а не после покупки</h4>
+      <p class="note">
+        Износ — <b>единственный сток, который растёт вместе с кораблём</b>: переборка
+        стоит долю от стоимости узла. По вашему замеру бот на верхних тирах сам
+        от них отказывается, потому что не тянет обслуживание. Живой игрок про это
+        узнаёт только тем, что деньги куда-то делись.
+      </p>
+      <p class="note">
+        Поэтому строка «содержание 480 → 690» стоит рядом с ценой и красится
+        как потеря. Это не пугалка: без неё лестница тиров выглядит выгодной
+        всегда, а она выгодна не всегда — и в этом вся её соль.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Окупаемость считается по памяти цен игрока, а не по истине</h4>
+      <p class="note">
+        «Окупится за 12 дней» — то же число, по которому решает бот
+        (<code>TryUpgrade</code>, прибавка к доходу в день на трёх лучших рейсах,
+        порог <code>PaybackShare</code> 0,65). Правило «всё, что умеет игрок,
+        выражается командами бота» здесь работает в обратную сторону: интерфейс
+        показывает ту же оценку, а не заводит вторую.
+      </p>
+      <p class="note">
+        <b>Но считать её надо по памяти цен, а не по настоящим.</b> Иначе верфь
+        становится оракулом рынка: она бесплатно расскажет, где сейчас дорого,
+        и обойдёт всю информационную асимметрию с фланга. По памяти — число
+        честно ошибается ровно так же, как ошибается сам игрок.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:38px">
+    <h3>Работы идут, и время идёт вместе с ними</h3>
+
+    <div class="two">
+      <div class="stack-16">
+        <p class="note">
+          Ни верфь, ни подряды паузы не дают — установка стоит игровых дней сама
+          по себе. Но у вас же записано, во что это выливается: <b>23 игровых дня
+          верфи превращаются в 73 минуты неподвижного экрана</b>, потому что работы
+          идут на самом медленном регистре. Двухдневная переборка — 6,3 реальные
+          минуты созерцания.
+        </p>
+        <p class="note">
+          Это ровно тот дефект, который уже чинили в манёвре швартовки: смотреть
+          не на что, а регистр самый медленный. Лечение то же — <b>работы идут
+          на крейсерском</b>. Полтора дня установки становятся 47 секундами вместо
+          четырёх минут сорока восьми секунд.
+        </p>
+        <p class="note">
+          Чинится явным <code>Waiting</code> в <code>GameState</code> — и
+          <b>не через <code>Busy</code></b>, у которого уже есть своя роль
+          и который на этом однажды сломался.
+        </p>
+      </div>
+      <div class="stack-16">
+        <div class="works-card">
+          <div class="wt">
+            <span>Ставят М2 «Вихрь»</span>
+            <span class="left">осталось 1,2 дня</span>
+          </div>
+          <div class="wb"><i style="width:22%"></i></div>
+          <div class="wn">Можно смотреть карту, цены и журнал. Отчалить — когда закончат.</div>
+        </div>
+        <p class="note">
+          Панель на время работ не запирается: карта, цены и журнал открыты,
+          рынок тоже — торговать, пока корабль на стапеле, никто не мешает.
+          Заперта ровно одна кнопка, «Отчалить», и понятно почему.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:38px">
+    <div class="callout cold">
+      <b>Находка живёт в том же списке, и это требование, а не украшение.</b>
+      Раздел 3 обещает разведчику находки, которые <b>не являются ступенью
+      лестницы</b>: «огромная скорость при обычной дальности и высоком расходе —
+      характеристика, которой в каталоге нет». Значит строка каталога не имеет
+      права предполагать «тир N из пяти»: у неё вместо тира метка «находка»,
+      цена ноль, а сравнение идёт с тем, что стоит сейчас. Заложить это надо
+      сразу — переделывать строку потом дороже, чем написать её так с первого раза.
+      Туда же встанут трофейные орудия с обломков.
+    </div>
+
+    <div class="card">
+      <h4>Что осталось решить вам</h4>
+      <p class="note">
+        <b>Куда девается снятый модуль?</b> В документе этого нет. Если он просто
+        пропадает, лестница тиров бьёт по кошельку дважды: платишь за новый
+        и теряешь старый. Я бы засчитывал долю цены при замене — тогда «взять
+        М2 сейчас, М3 потом» перестаёт быть наказанием за раннюю покупку.
+        Но это правило экономики, а не интерфейса: его надо вводить в
+        <code>Sim/</code> и мерить прогоном, а панель просто покажет зачёт строкой.
+      </p>
+      <p class="note">
+        <b>Все ли верфи одинаковы?</b> Их четыре — Ксан, Аврелия, Тревир, Овен.
+        Если у каждой свой потолок тира, верфь становится точкой на карте,
+        ради которой планируют рейс, и «апгрейд надо привезти на фронтир»
+        получает вторую половину смысла. Но это тоже новое правило мира,
+        а не оформление, и вводить его — отдельное решение.
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ АРТ ============================ -->
 <section id="art">
   <div class="wrap sec-head">
-    <p class="eyebrow">11 · Арт-бюджет</p>
+    <p class="eyebrow">12 · Арт-бюджет</p>
     <h2>Одна картина — две локации: док и бар в одном полотне</h2>
     <p class="note" style="max-width:70ch">
       Вы описали станцию как док, где разгружают корабли, и бар сбоку, где гуляют.
@@ -2272,7 +2725,7 @@
 <!-- ============================ ТОКЕНЫ ============================ -->
 <section id="tokeny">
   <div class="wrap sec-head">
-    <p class="eyebrow">12 · Палитра и сетка</p>
+    <p class="eyebrow">13 · Палитра и сетка</p>
     <h2>Числа, которые кладутся в Theme.uss</h2>
     <p class="note" style="max-width:70ch">
       Раздел 8 просит классическую фантастику в балансе: глубокий космос, тёплые звёзды,
@@ -2355,7 +2808,7 @@
 <!-- ============================ ПОРЯДОК ============================ -->
 <section id="poryadok">
   <div class="wrap sec-head">
-    <p class="eyebrow">13 · Порядок</p>
+    <p class="eyebrow">14 · Порядок</p>
     <h2>Что делается сейчас без единой картинки</h2>
   </div>
 
@@ -2371,17 +2824,18 @@
           <tr><td class="num">3</td><td>Рельс разделов + разведение верфи и ангара</td><td>под шесть разделов, а не под три</td><td>иконки, 8 штук</td></tr>
           <tr><td class="num">4</td><td>Строка рынка: значок подсказки, память, глубина полоской</td><td>всё решение читается в одной строке</td><td>нет</td></tr>
           <tr><td class="num">5</td><td>Блок сделки со средней и последней ценой</td><td>делает видимой поштучную сделку</td><td>нет</td></tr>
-          <tr><td class="num">6</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
-          <tr><td class="num">7</td><td>Журнал: кнопка со счётчиком, тост, две зоны, пять классов</td><td>обещано в разделе 6; заодно даёт слухам срок годности</td><td>нет</td></tr>
-          <tr><td class="num">8</td><td>Тревога: кромка, метки на краю экрана, три цвета баннера</td><td>сообщить об угрозе, не отнимая штурвал</td><td>нет</td></tr>
-          <tr><td class="num">9</td><td>Кинескоп на больших панелях + настройка «быстрый интерфейс»</td><td>прибытие получает кульминацию</td><td>одна текстура блика</td></tr>
-          <tr><td class="num">10</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
-          <tr><td class="num">11</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
+          <tr><td class="num">6</td><td>Верфь: итог корабля, слоты, каталог, последствие</td><td>апгрейд перестаёт быть покупкой вслепую</td><td>нет</td></tr>
+          <tr><td class="num">7</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
+          <tr><td class="num">8</td><td>Журнал: кнопка со счётчиком, тост, две зоны, пять классов</td><td>обещано в разделе 6; заодно даёт слухам срок годности</td><td>нет</td></tr>
+          <tr><td class="num">9</td><td>Тревога: кромка, метки на краю экрана, три цвета баннера</td><td>сообщить об угрозе, не отнимая штурвал</td><td>нет</td></tr>
+          <tr><td class="num">10</td><td>Кинескоп на больших панелях + настройка «быстрый интерфейс»</td><td>прибытие получает кульминацию</td><td>одна текстура блика</td></tr>
+          <tr><td class="num">11</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
+          <tr><td class="num">12</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note" style="margin-top:16px; max-width:72ch">
-      Все одиннадцать пунктов — раскладка, текст и движение: они не трогают <code>Sim/</code>
+      Все двенадцать пунктов — раскладка, текст и движение: они не трогают <code>Sim/</code>
       и по вашему четвёртому инварианту <b>не требуют прогона</b> <code>--sim</code>. После решения
       оставить подсказку это верно буквально: игрок знает в момент решения ровно то же,
       что и раньше, меняется только то, сколько места на экране занимает каждое из знаний.
@@ -2394,7 +2848,7 @@
 <!-- ============================ ВОПРОСЫ ============================ -->
 <section id="voprosy">
   <div class="wrap sec-head">
-    <p class="eyebrow">14 · Решения</p>
+    <p class="eyebrow">15 · Решения</p>
     <h2>Четыре развилки закрыты, две ещё открыты</h2>
     <p class="note" style="max-width:70ch">Записано после разговора 15 августа. Три решения
     совпали с предложением, одно — нет, и это нормально: подсказка «брать/сдавать» остаётся,

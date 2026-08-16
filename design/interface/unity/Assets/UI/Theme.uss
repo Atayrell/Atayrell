@@ -638,6 +638,254 @@
 .deal__after { flex-direction: row; margin-top: var(--space-1); font-size: 14px; color: var(--color-ink-3); }
 
 /* ==========================================================================
+   Верфь. Панель отвечает не «какая характеристика», а «что со мной будет».
+   ========================================================================== */
+
+/* Итог корабля: три числа, которые меняются под курсором, пока водишь
+   по каталогу. Колонки по 202, отступ 24; min-width 0 обязателен, иначе
+   flex-элемент не сожмётся ниже своего текста и распрёт панель. */
+.yard-sum {
+    flex-direction: row;
+    height: 88px;
+    padding: var(--space-3) var(--space-5);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line);
+}
+
+.ys {
+    width: 202px;
+    min-width: 0;
+    margin-right: var(--space-5);
+    overflow: hidden;
+}
+
+.ys--last { margin-right: 0; }
+
+.ys__label {
+    font-size: var(--font-label);
+    letter-spacing: 1px;
+    color: var(--color-ink-3);
+}
+
+.ys__value {
+    font-size: 26px;
+    color: var(--color-ink);
+    margin-top: 2px;
+}
+
+.ys__to { color: var(--color-steel); }
+.ys__to--bad { color: var(--color-bad); }
+
+.ys__sub {
+    font-size: 13px;
+    color: var(--color-ink-3);
+    margin-top: 2px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ys__why { color: var(--color-warn); }
+
+/* Дальность двумя цветами: стальным то, что обеспечено баком,
+   янтарным — то, что двигатель обещает, а бак не даёт. */
+.rng {
+    flex-direction: row;
+    height: 6px;
+    margin-top: var(--space-1);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.rng__have { height: 100%; background-color: var(--color-steel); }
+.rng__short { height: 100%; background-color: rgba(217, 162, 43, 0.55); }
+
+/* Слоты: что стоит и как изношено. Выбор слота фильтрует каталог. */
+.slots {
+    flex-direction: row;
+    padding: var(--space-3) var(--space-5) var(--space-2) var(--space-5);
+}
+
+.slot {
+    width: 152px;
+    margin-right: var(--space-4);
+    padding: var(--space-2) var(--space-2);
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+}
+
+.slot--last { margin-right: 0; }
+
+.slot--on {
+    border-color: var(--color-steel-dim);
+    background-color: rgba(94, 169, 232, 0.12);
+}
+
+.slot__label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--color-ink-3);
+}
+
+.slot__value { font-size: var(--font-body); color: var(--color-ink); margin-top: 2px; }
+.slot__value--empty { color: var(--color-ink-3); }
+
+.slot__wear {
+    height: 4px;
+    margin-top: var(--space-1);
+    background-color: rgba(255, 255, 255, 0.09);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.slot__wear-fill { height: 100%; background-color: var(--color-warn); }
+.slot__wear-fill--high { background-color: var(--color-bad); }
+
+/* Строка каталога: две линии. Полоса выбора — дочерний элемент,
+   ::before в USS нет. */
+.cat-row {
+    height: 60px;
+    justify-content: center;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line-soft);
+}
+
+.cat-row--on { background-color: rgba(94, 169, 232, 0.09); }
+.cat-row--locked { opacity: 0.45; }
+
+.cat-row__sel-bar {
+    position: absolute;
+    left: -24px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--color-steel);
+}
+
+.cat__top { flex-direction: row; align-items: center; }
+
+.tier {
+    min-width: 34px;
+    height: 20px;
+    margin-right: var(--space-2);
+    padding-left: 5px;
+    padding-right: 5px;
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+    color: var(--color-ink-2);
+    font-size: 13px;
+    -unity-text-align: middle-center;
+}
+
+.tier--now { color: var(--color-good); border-color: rgba(79, 192, 141, 0.5); }
+/* У находки тира нет: в поле прочерк, а не выдуманная ступень. */
+.tier--find { color: var(--color-star); border-color: rgba(232, 163, 74, 0.5); }
+
+.cat__name { font-size: var(--font-body); color: var(--color-ink); }
+
+.cat__tag {
+    margin-left: var(--space-2);
+    padding-left: 5px;
+    padding-right: 5px;
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+    font-size: 12px;
+    color: var(--color-ink-3);
+}
+
+.cat__tag--find { color: var(--color-star); border-color: rgba(232, 163, 74, 0.45); }
+
+.cat__price { font-size: var(--font-body); color: var(--color-ink); }
+.cat__price--no { color: var(--color-bad); }
+.cat__price--own { color: var(--color-good); }
+
+.cat__stats { flex-direction: row; font-size: 14px; color: var(--color-ink-2); margin-top: 3px; }
+.cat__up { color: var(--color-good); }
+.cat__down { color: var(--color-bad); }
+.cat__pay { color: var(--color-ink-3); }
+
+/* Последствие покупки. Та же грамматика, что и у блока сделки на рынке. */
+.upg {
+    margin-left: var(--space-5);
+    margin-right: var(--space-5);
+    margin-bottom: var(--space-4);
+    padding: var(--space-3);
+    border-width: 1px;
+    border-color: var(--color-steel-dim);
+    border-radius: 2px;
+    background-color: rgba(94, 169, 232, 0.06);
+}
+
+.upg__head { flex-direction: row; align-items: center; margin-bottom: var(--space-2); }
+.upg__who { font-size: var(--font-body); color: var(--color-ink); -unity-font-style: bold; flex-grow: 1; }
+.upg__days { font-size: 14px; color: var(--color-ink-2); }
+
+.upg__line { flex-direction: row; height: 22px; align-items: center; font-size: 14px; }
+.upg__key { width: 112px; color: var(--color-ink-3); }
+.upg__value { color: var(--color-ink); margin-right: var(--space-2); }
+.upg__why { color: var(--color-warn); }
+.upg__none { color: var(--color-ink-3); }
+
+.upg__hint {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--space-2);
+    padding: var(--space-2);
+    border-left-width: 2px;
+    border-left-color: var(--color-star);
+    background-color: rgba(232, 163, 74, 0.07);
+    font-size: 14px;
+    color: var(--color-ink-2);
+}
+
+.upg__add {
+    margin-left: auto;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    height: 26px;
+    border-width: 1px;
+    border-color: rgba(232, 163, 74, 0.5);
+    border-radius: 2px;
+    color: var(--color-star);
+    font-size: 13px;
+    -unity-text-align: middle-center;
+}
+
+/* Работы идут. Регистр на это время — крейсерский: полтора дня становятся
+   47 секундами вместо 4 минут 48 секунд. */
+.works {
+    margin-left: var(--space-5);
+    margin-right: var(--space-5);
+    padding: var(--space-4);
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+    background-color: var(--color-hull-2);
+}
+
+.works__head { flex-direction: row; align-items: center; }
+.works__what { font-size: var(--font-body); color: var(--color-ink); flex-grow: 1; }
+.works__left { font-size: var(--font-small); color: var(--color-star); }
+
+.works__bar {
+    height: 7px;
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-2);
+    background-color: rgba(255, 255, 255, 0.09);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.works__fill { height: 100%; background-color: var(--color-star); }
+.works__note { font-size: 14px; color: var(--color-ink-3); white-space: normal; }
+
+/* ==========================================================================
    Журнал. Кнопка окликает сама, поэтому у неё две части: тост и лента.
    ========================================================================== */
 

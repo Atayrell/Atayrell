@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Shipyard.uxml — содержимое панели «Верфь». Вставляется в panel__body
+  станции вместо рынка, когда в рельсе выбран этот раздел.
+
+  Панель отвечает не «какая характеристика у модуля», а «что со мной будет»:
+  что откроет на карте, во что встанет содержать, и не упрётся ли прибавка
+  в другое узкое место.
+
+  Строки каталога создаёт код: их число зависит от слота, и среди них могут
+  быть находки вне лестницы тиров. Здесь оставлены три образца — тир, находка
+  и недоступный — чтобы раскладка была видна в UI Builder.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss" />
+    <Style src="project://database/Assets/UI/Shipyard.uss" />
+
+    <ui:VisualElement name="shipyard-root" style="flex-grow: 1;">
+
+        <ui:VisualElement class="panel__head">
+            <ui:Label text="Верфь" class="panel__title" />
+            <ui:Label name="yard-note" text="установка 1,5 дня · часы идут" class="panel__note" />
+        </ui:VisualElement>
+
+        <!-- ================= итог корабля =================
+             Не характеристики модуля, а состояние корабля. Значения
+             меняются под курсором: при наведении на строку каталога код
+             пишет в *-preview то, что станет. -->
+        <ui:VisualElement name="yard-sum" class="yard-sum">
+
+            <ui:VisualElement class="ys">
+                <ui:Label text="дальность прыжка" class="ys__label" />
+                <ui:VisualElement class="ys__value" style="flex-direction: row;">
+                    <ui:Label name="range-now" text="17,5" />
+                    <ui:Label name="range-preview" text=" → 18,4" class="ys__to" />
+                </ui:VisualElement>
+                <!-- min(двигатель, бак / расход): стальным то, что обеспечено
+                     баком, янтарным то, что двигатель обещает, а бак не даёт. -->
+                <ui:VisualElement class="rng">
+                    <ui:VisualElement name="range-have" class="rng__have" style="width: 70%;" />
+                    <ui:VisualElement name="range-short" class="rng__short" style="width: 30%;" />
+                </ui:VisualElement>
+                <ui:Label name="range-why" text="упор в бак · двигатель 22" class="ys__sub" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="ys">
+                <ui:Label text="плечо до врат" class="ys__label" />
+                <ui:VisualElement class="ys__value" style="flex-direction: row;">
+                    <ui:Label name="leg-now" text="40 с" />
+                    <ui:Label name="leg-preview" text=" → 34 с" class="ys__to" />
+                </ui:VisualElement>
+                <ui:Label text="станция → врата" class="ys__sub" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="ys ys--last">
+                <ui:Label text="содержание" class="ys__label" />
+                <ui:VisualElement class="ys__value" style="flex-direction: row;">
+                    <ui:Label name="upkeep-now" text="480" />
+                    <ui:Label name="upkeep-preview" text=" → 690" class="ys__to--bad" />
+                </ui:VisualElement>
+                <ui:Label text="переборка узлов, кр" class="ys__sub" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================= слоты =================
+             Что стоит и как изношено. Выбор слота фильтрует каталог.
+             Позже сюда добавятся орудия и напыление — тогда два ряда. -->
+        <ui:VisualElement name="slots" class="slots">
+            <ui:Button name="slot-engine" class="slot slot--on">
+                <ui:Label text="двигатель" class="slot__label" />
+                <ui:Label name="slot-engine-value" text="М1 «Тягач»" class="slot__value" />
+                <ui:VisualElement class="slot__wear">
+                    <ui:VisualElement name="slot-engine-wear" class="slot__wear-fill" style="width: 34%;" />
+                </ui:VisualElement>
+            </ui:Button>
+
+            <ui:Button name="slot-hold" class="slot">
+                <ui:Label text="трюм" class="slot__label" />
+                <ui:Label name="slot-hold-value" text="Т1 · 50" class="slot__value" />
+                <ui:VisualElement class="slot__wear">
+                    <ui:VisualElement name="slot-hold-wear" class="slot__wear-fill" style="width: 12%;" />
+                </ui:VisualElement>
+            </ui:Button>
+
+            <ui:Button name="slot-tank" class="slot">
+                <ui:Label text="бак" class="slot__label" />
+                <ui:Label name="slot-tank-value" text="Б1 · 14" class="slot__value" />
+                <ui:VisualElement class="slot__wear">
+                    <ui:VisualElement name="slot-tank-wear" class="slot__wear-fill" style="width: 8%;" />
+                </ui:VisualElement>
+            </ui:Button>
+
+            <ui:Button name="slot-armor" class="slot slot--last">
+                <ui:Label text="броня" class="slot__label" />
+                <ui:Label name="slot-armor-value" text="нет" class="slot__value slot__value--empty" />
+                <ui:VisualElement class="slot__wear" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- ================= каталог ================= -->
+        <ui:VisualElement class="panel__body">
+            <ui:ListView name="catalog" fixed-item-height="60" show-border="false"
+                         selection-type="Single" style="flex-grow: 1;" />
+
+            <!-- Образец: ступень лестницы. -->
+            <ui:VisualElement name="cat-sample-tier" class="cat-row cat-row--on" style="display: none;">
+                <ui:VisualElement class="cat-row__sel-bar" />
+                <ui:VisualElement class="cat__top">
+                    <ui:Label name="tier" text="М2" class="tier" />
+                    <ui:Label name="module-name" text="«Вихрь»" class="cat__name" />
+                    <ui:VisualElement style="flex-grow: 1;" />
+                    <ui:Label name="price" text="4 200" class="cat__price" />
+                </ui:VisualElement>
+                <ui:VisualElement class="cat__stats">
+                    <ui:Label text="дальность " />
+                    <ui:Label name="stat-range" text="22" class="cat__up" />
+                    <ui:Label text=" · плечо " />
+                    <ui:Label name="stat-leg" text="34 с" class="cat__up" />
+                    <ui:Label text=" · расход " />
+                    <ui:Label name="stat-burn" text="0,76" class="cat__up" />
+                    <ui:Label name="payback" text=" · окупится за 12 дней" class="cat__pay" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Образец: находка. Тира НЕТ — прочерк, а не выдуманная ступень.
+                 Сюда же встанут трофейные орудия с обломков. -->
+            <ui:VisualElement name="cat-sample-find" class="cat-row" style="display: none;">
+                <ui:VisualElement class="cat__top">
+                    <ui:Label text="—" class="tier tier--find" />
+                    <ui:Label text="«Скиталец»" class="cat__name" />
+                    <ui:Label text="находка · в трюме" class="cat__tag cat__tag--find" />
+                    <ui:VisualElement style="flex-grow: 1;" />
+                    <ui:Label text="0" class="cat__price cat__price--own" />
+                </ui:VisualElement>
+                <ui:VisualElement class="cat__stats">
+                    <ui:Label text="дальность " />
+                    <ui:Label text="14" class="cat__down" />
+                    <ui:Label text=" · плечо " />
+                    <ui:Label text="17 с" class="cat__up" />
+                    <ui:Label text=" · расход " />
+                    <ui:Label text="2,10" class="cat__down" />
+                    <ui:Label text=" · вне лестницы тиров" class="cat__pay" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================= последствие =================
+             Та же грамматика, что и у блока сделки на рынке:
+             список → выбор → последствие → одна большая кнопка. -->
+        <ui:VisualElement name="upgrade" class="upg">
+            <ui:VisualElement class="upg__head">
+                <ui:Label name="upg-what" text="М2 «Вихрь» вместо М1" class="upg__who" />
+                <ui:Label name="upg-days" text="1,5 дня" class="upg__days" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="upg__line">
+                <ui:Label text="дальность" class="upg__key" />
+                <ui:Label name="upg-range" text="17,5 → 18,4" class="upg__value" />
+                <ui:Label name="upg-range-why" text="бак ограничивает" class="upg__why" />
+            </ui:VisualElement>
+
+            <!-- Достижимость уже считается для карты галактики: спрашиваем
+                 тот же код с гипотетической дальностью и печатаем разницу. -->
+            <ui:VisualElement class="upg__line">
+                <ui:Label text="откроет" class="upg__key" />
+                <ui:Label name="upg-opens" text="ничего — до Кайроса нужно 21,6" class="upg__none" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="upg__line">
+                <ui:Label text="содержание" class="upg__key" />
+                <ui:Label name="upg-upkeep" text="480 → 690 кр" class="upg__value" />
+                <ui:Label text="переборка дорожает вместе с узлом" class="upg__why" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="upg__line">
+                <ui:Label text="кредиты" class="upg__key" />
+                <ui:Label name="upg-credits" text="8 400 → 4 200" class="upg__value" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="upg-hint" class="upg__hint">
+                <ui:Label name="upg-hint-text" text="С баком Б2 дальность станет 22,0 и откроется Хеман → Кайрос" />
+                <ui:Button name="upg-hint-add" text="+ бак Б2 · 2 100" class="upg__add" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================= работы идут =================
+             Показывается вместо блока последствия, пока корабль на стапеле.
+             Регистр на это время — крейсерский, через явный Waiting
+             в GameState и НЕ через Busy. -->
+        <ui:VisualElement name="works" class="works" style="display: none;">
+            <ui:VisualElement class="works__head">
+                <ui:Label name="works-what" text="Ставят М2 «Вихрь»" class="works__what" />
+                <ui:Label name="works-left" text="осталось 1,2 дня" class="works__left" />
+            </ui:VisualElement>
+            <ui:VisualElement class="works__bar">
+                <ui:VisualElement name="works-fill" class="works__fill" style="width: 22%;" />
+            </ui:VisualElement>
+            <ui:Label text="Можно смотреть карту, цены и журнал. Отчалить — когда закончат." class="works__note" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="panel__foot">
+            <ui:Button name="install" text="Поставить за 4 200" class="btn btn--primary" style="flex-grow: 1;">
+                <ui:VisualElement class="btn__bar" />
+            </ui:Button>
+            <ui:Button name="undock" text="Отчалить" class="btn" style="margin-left: 12px;" />
+            <ui:Button name="undock-menu" text="▾" class="btn" style="margin-left: 4px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
