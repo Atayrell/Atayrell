@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Board.uxml — вкладка «Работа», доска объявлений.
+
+  Структура взята с доски новостей Freelancer: список слева, заказчик справа,
+  подробности во всю ширину снизу, бегущая строка внизу.
+
+  Строки списка создаёт код: число заявок зависит от станции, а Совет
+  заказывает то, чего не хватает сильнее всего, — выбор из трёх лучших.
+  Здесь каркас и по одному образцу доступной и недоступной строки.
+
+  Подряды у ботов из отдельного скрытого пула: они не разбирают эту доску.
+  Но станция всё равно объявляет о движении, и в ленте причала видно,
+  что заявку кто-то забрал.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss" />
+    <Style src="project://database/Assets/UI/Board.uss" />
+
+    <ui:VisualElement name="board-root" style="flex-grow: 1;">
+
+        <ui:VisualElement class="panel__head">
+            <ui:Label text="Работа" class="panel__title" />
+            <ui:Label name="board-note" text="доска Мерида · 6 заявок" class="panel__note" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="board">
+
+            <ui:VisualElement class="board__top" style="height: 200px;">
+
+                <ui:ListView name="jobs" fixed-item-height="44" show-border="false"
+                             selection-type="Single" class="blist" />
+
+                <!-- Образец доступной строки. Плата стоит здесь, а не только
+                     в подробностях: иначе шесть заявок не сравнить. -->
+                <ui:VisualElement name="job-sample" class="brow brow--on" style="display: none;">
+                    <ui:VisualElement class="brow__sel-bar" />
+                    <ui:Label name="job-icon" text="!" class="bico bico--urgent" />
+                    <ui:Label name="job-title" text="Медикаменты в Кассий" class="brow__title" />
+                    <ui:Label name="job-pay" text="1 240" class="brow__pay" />
+                </ui:VisualElement>
+
+                <!-- Образец недоступной: не прячем, а объясняем причину.
+                     Чужая работа на доске — это сведения о мире. -->
+                <ui:VisualElement name="job-sample-off" class="brow brow--off" style="display: none;">
+                    <ui:Label text="◉" class="bico bico--spy" />
+                    <ui:Label text="Присмотреть за «Тарном»" class="brow__title" />
+                    <ui:Label text="только разведчику" class="brow__pay brow__pay--no" />
+                </ui:VisualElement>
+
+                <!-- Заказчик: тот же экранчик, что в панели связи. -->
+                <ui:VisualElement name="client" class="client">
+                    <ui:VisualElement class="portrait__frame">
+                        <ui:VisualElement name="client-face" class="portrait__face" />
+                        <ui:VisualElement class="portrait__scan" />
+                    </ui:VisualElement>
+                    <ui:Label name="client-name" text="Интендант Веша" class="client__name" />
+                    <ui:Label name="client-role" text="Совет · снабжение фронта" class="client__role" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="detail" class="bdetail">
+                <ui:VisualElement class="bd__head">
+                    <ui:Label name="detail-icon" text="!" class="bico bico--urgent" />
+                    <ui:Label name="detail-title" text="Медикаменты в Кассий" class="bd__title" />
+                    <ui:Label name="detail-tag" text="срочная" class="bd__tag" />
+                </ui:VisualElement>
+
+                <!-- Текст в духе FTL: две-три фразы с характером голоса.
+                     Канцелярит допустим там, где он характер интенданта. -->
+                <ui:Label name="detail-text" class="bd__text"
+                          text="Кассию нужны медикаменты, и нужны вчера. Груз наш, борт ваш: доставите за восемь дней — получите по ведомости. Опоздаете — заберём без разговоров." />
+
+                <ui:VisualElement name="fx" class="bfx">
+                    <!-- Плата всегда в долях от ставки налога: забег меряется
+                         двенадцатью платежами, и заявка меряется той же линейкой. -->
+                    <ui:VisualElement class="bfx__row">
+                        <ui:Label text="плата" class="bfx__key" />
+                        <ui:Label name="fx-pay" text="1 240 кр" class="bfx__value" />
+                        <ui:Label name="fx-pay-note" text="· 76 % ставки квартала" class="bfx__note" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bfx__row">
+                        <ui:Label text="груз" class="bfx__key" />
+                        <ui:Label name="fx-cargo" text="40 медикаментов" class="bfx__value" />
+                        <ui:Label text="· со складов Совета, продаже не подлежит" class="bfx__note" />
+                    </ui:VisualElement>
+                    <!-- Правило отсчёта пишется ВСЕГДА. У обычной заявки:
+                         «отсчёт с отхода или через сутки — что раньше». -->
+                    <ui:VisualElement class="bfx__row">
+                        <ui:Label text="срок" class="bfx__key" />
+                        <ui:Label name="fx-due" text="8 дней" class="bfx__value" />
+                        <ui:Label name="fx-due-note" text="· срочная: отсчёт с приёмки, суток на сборы нет" class="bfx__note" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bfx__row">
+                        <ui:Label text="дорога" class="bfx__key" />
+                        <ui:Label name="fx-way" text="3,2 дня · 2,5 топлива" class="bfx__value" />
+                        <ui:Label name="fx-slack" text="· запас 4,8 дня" class="bfx__note" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- По памяти цен игрока, а не по истинным. -->
+                <ui:Label name="compare" class="bcompare"
+                          text="Свободной торговлей тот же рейс даёт по вашей памяти около 980 — и трюм останется вашим." />
+            </ui:VisualElement>
+
+            <!-- Сводка Совета: как идёт война и какой будет ставка.
+                 Раздел 4 обещает, что эскалация объясняется сюжетом,
+                 а не цифрой в конфиге — это её голос.
+                 Ползёт по расписанию из кода: анимаций в USS нет. -->
+            <ui:VisualElement name="ticker" class="ticker">
+                <ui:Label name="ticker-text" class="ticker__text"
+                          text="СВОДКА СОВЕТА · ФРОНТ У ВЕГИ ОТОШЁЛ НА ДВА ПЕРЕХОДА · СТАВКА НА КВ. 2 — 1 620 КРЕДИТОВ · НАБЕГ ПИРАТОВ В МЕРИДЕ, 27 ДН" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="panel__foot">
+            <ui:Button name="take" text="Взять заявку" class="btn btn--primary" style="flex-grow: 1;">
+                <ui:VisualElement class="btn__bar" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

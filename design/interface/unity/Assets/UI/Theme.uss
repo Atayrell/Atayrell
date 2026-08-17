@@ -1276,6 +1276,131 @@
 .ready__hi { color: var(--color-warn); -unity-font-style: bold; }
 
 /* ==========================================================================
+   Работа: доска объявлений. Структура — список, заказчик, подробности,
+   бегущая строка. Заказчик берёт .portrait__frame из панели связи:
+   один компонент и один набор портретов на две панели.
+   ========================================================================== */
+
+.board { flex-grow: 1; padding: var(--space-3) var(--space-5) 0 var(--space-5); }
+.board__top { flex-direction: row; margin-bottom: var(--space-3); }
+
+.blist {
+    flex-grow: 1;
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.brow {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line-soft);
+}
+
+.brow:hover { background-color: rgba(255, 255, 255, 0.04); }
+.brow--on { background-color: rgba(94, 169, 232, 0.12); }
+/* Полоса выбора — дочерний элемент: ::before в USS нет. */
+.brow__sel-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background-color: var(--color-steel); }
+/* Недоступные видны, а не спрятаны: чужая работа на доске — сведения о мире. */
+.brow--off { opacity: 0.42; }
+
+.bico {
+    width: 24px; height: 24px;
+    margin-right: var(--space-2);
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 1px;
+    font-size: 13px;
+    color: var(--color-ink-3);
+    -unity-text-align: middle-center;
+}
+.bico--urgent { color: var(--color-warn); border-color: rgba(217, 162, 43, 0.5); }
+.bico--passenger { color: var(--color-steel); border-color: var(--color-steel-dim); }
+.bico--spy { color: #B45FA0; border-color: rgba(180, 95, 160, 0.5); }
+
+.brow__title {
+    flex-grow: 1;
+    font-size: var(--font-small);
+    color: var(--color-ink);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Плата стоит в строке: иначе шесть заявок не сравнить, не открыв каждую. */
+.brow__pay { font-size: var(--font-small); color: var(--color-ink-2); }
+.brow__pay--no { color: var(--color-ink-3); }
+
+.client { width: 34%; margin-left: var(--space-3); }
+.client__name { font-size: var(--font-small); color: var(--color-ink); margin-top: var(--space-2); }
+.client__role { font-size: 13px; color: var(--color-ink-3); }
+
+.bdetail {
+    flex-grow: 1;
+    padding: var(--space-3);
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+}
+
+.bd__head { flex-direction: row; align-items: center; margin-bottom: var(--space-2); }
+.bd__title { font-size: var(--font-body); color: var(--color-ink); -unity-font-style: bold; flex-grow: 1; }
+.bd__tag {
+    padding-left: 6px; padding-right: 6px;
+    border-width: 1px; border-color: rgba(217, 162, 43, 0.5); border-radius: 2px;
+    font-size: 13px; color: var(--color-warn);
+}
+.bd__text { font-size: var(--font-small); color: var(--color-ink-2); white-space: normal; }
+
+/* Механический итог. Правило отсчёта срока пишется ВСЕГДА: бот суток
+   на сборы не расходует, прогон этого не видит, и правило живёт ровно
+   настолько, насколько написано на экране. */
+.bfx { margin-top: var(--space-2); }
+.bfx__row { flex-direction: row; align-items: center; height: 22px; font-size: 14px; }
+.bfx__key { width: 68px; color: var(--color-ink-3); }
+.bfx__value { width: 168px; color: var(--color-ink); }
+.bfx__note { flex-grow: 1; color: var(--color-ink-3); white-space: normal; }
+
+/* Сравнение со свободной торговлей — по памяти цен игрока, а не по истинным:
+   по истинным доска стала бы оракулом рынка. */
+.bcompare {
+    margin-top: var(--space-2);
+    padding: var(--space-2);
+    border-left-width: 2px;
+    border-left-color: var(--color-steel-dim);
+    background-color: rgba(94, 169, 232, 0.07);
+    font-size: 14px;
+    color: var(--color-ink-2);
+    white-space: normal;
+}
+
+/* Бегущая сводка Совета: не котировки — рынок в соседней вкладке.
+   Ползёт по расписанию из UiFx: анимаций в USS нет. */
+.ticker {
+    height: 34px;
+    justify-content: center;
+    overflow: hidden;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-top-color: var(--color-line);
+    border-bottom-color: var(--color-line);
+    background-color: rgba(232, 163, 74, 0.05);
+}
+
+.ticker__text {
+    position: absolute;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--color-star);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
    Журнал. Кнопка окликает сама, поэтому у неё две части: тост и лента.
    ========================================================================== */
 
