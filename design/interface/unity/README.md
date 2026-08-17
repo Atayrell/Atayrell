@@ -10,12 +10,13 @@ Assets/UI/Hud.uxml                     приборы поверх вида си
 Assets/UI/Shipyard.uxml                верфь: итог корабля, слоты, каталог
 Assets/UI/Comms.uxml                   связь: портрет, реплики, варианты
 Assets/UI/Map.uxml                     карта галактики: узлы, связи, карточка
+Assets/UI/Hangar.uxml                  ангар: службы, причалы, отход
 Assets/Scripts/Game/UiFx.cs            кинескоп и пульс тревоги
 ```
 
 Ещё нужны, но пишутся под существующий код и потому здесь не лежат:
-`StationPanel.uss`, `Hud.uss`, `Shipyard.uss`, `Comms.uss` и `Map.uss` —
-файлы с раскладкой конкретных панелей.
+`StationPanel.uss`, `Hud.uss`, `Shipyard.uss`, `Comms.uss`, `Map.uss`
+и `Hangar.uss` — файлы с раскладкой конкретных панелей.
 Всё, что в них понадобится, уже названо классами в `.uxml`, а размеры
 есть в `../SPEC.md`.
 

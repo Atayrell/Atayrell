@@ -807,6 +807,82 @@
   .frame .cnr-br { right: 0.6cqw; bottom: 0.6cqw; border-left: 0; border-top: 0; }
   .frame .vig { position: absolute; inset: 0; box-shadow: inset 0 0 6cqw 1.5cqw rgba(5,8,15,0.75); }
 
+  /* ---------- ангар ---------- */
+  .myship { position: absolute; left: 30%; top: 20%; width: 11cqw; }
+  .hull-shape {
+    position: relative; width: 100%; aspect-ratio: 2/3;
+    background: linear-gradient(150deg, #22364F 0%, #101C2E 55%, #0A1220 100%);
+    clip-path: polygon(50% 0, 60% 26%, 62% 44%, 100% 58%, 100% 70%, 62% 64%, 60% 88%, 70% 100%, 30% 100%, 40% 88%, 38% 64%, 0 70%, 0 58%, 38% 44%, 40% 26%);
+  }
+  .hull-shape .scar { position: absolute; background: rgba(228,87,76,0.55); }
+  .ship-tag {
+    margin-top: 0.5cqw; display: flex; align-items: baseline; justify-content: center;
+    gap: 0.5cqw; font-size: 0.95cqw; color: var(--ink); white-space: nowrap;
+  }
+  .ship-tag .k { font-size: 0.8cqw; color: var(--ink-3); }
+
+  .berths { position: absolute; left: 20cqw; bottom: 2cqw; display: flex; gap: 0.6cqw; }
+  .berth {
+    width: 4cqw; height: 4cqw; border: 1px solid var(--line); border-radius: 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15cqw;
+    background: rgba(255,255,255,0.02);
+  }
+  .berth .n { font-family: var(--mono); font-size: 0.68cqw; color: var(--ink-3); }
+  .berth .g { width: 1.1cqw; height: 1.1cqw; }
+  .berth.free .g { border: 1px dashed rgba(148,168,200,0.28); border-radius: 1px; }
+  .berth.busy { border-color: rgba(148,168,200,0.35); }
+  .berth.busy .g { background: var(--ink-3); clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%); }
+  .berth.mine { border-color: var(--steel); background: rgba(94,169,232,0.14); }
+  .berth.mine .g { background: var(--steel); clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%); }
+  .berth.mine .n { color: var(--ink); }
+  .berths-lab {
+    position: absolute; left: 20cqw; bottom: 6.4cqw;
+    font-size: 0.8cqw; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+  }
+  .berths-lab b { color: var(--ink); font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .berth-who {
+    position: absolute; left: 33cqw; bottom: 6.4cqw;
+    font-size: 0.8cqw; color: var(--ink-2);
+  }
+
+  /* Предполётная проверка: строка службы = состояние + действие. */
+  .svc { display: flex; align-items: center; gap: 0.7cqw; padding: 0.55cqw 0; border-bottom: 1px solid rgba(34,49,76,0.5); }
+  .svc-lab { width: 5.4cqw; font-size: 0.8cqw; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .svc-bar { flex: 1; height: 0.42cqw; background: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; }
+  .svc-bar i { display: block; height: 100%; background: var(--steel); }
+  .svc-bar i.warn { background: var(--warn); }
+  .svc-bar i.bad { background: var(--bad); }
+  .svc-val { width: 5.2cqw; text-align: right; font-family: var(--mono); font-size: 0.85cqw; color: var(--ink); }
+  .svc-act {
+    font-size: 0.85cqw; padding: 0.25cqw 0.6cqw; border: 1px solid var(--line); border-radius: 2px;
+    color: var(--ink-2); white-space: nowrap;
+  }
+  .svc-act.hot { border-color: var(--steel-dim); background: rgba(94,169,232,0.14); color: var(--ink); }
+  .svc-act.off { opacity: 0.4; }
+  .svc-note { font-size: 0.78cqw; color: var(--ink-3); padding: 0.3cqw 0 0.1cqw 6.1cqw; }
+  .svc-note b { color: var(--warn); font-weight: 400; }
+
+  .ready {
+    margin: 0.7cqw 1.2cqw 0; padding: 0.55cqw 0.8cqw;
+    border-left: 2px solid var(--warn); background: rgba(217,162,43,0.08);
+    font-size: 0.88cqw; color: var(--ink-2);
+  }
+  .ready b { color: var(--warn); font-weight: 600; }
+  .ready.ok { border-left-color: var(--good); background: rgba(79,192,141,0.08); }
+  .ready.ok b { color: var(--good); }
+
+  .holdmini { padding: 0.4cqw 0 0.2cqw; }
+  .hold-row { display: flex; align-items: baseline; font-family: var(--mono); font-size: 0.85cqw; padding: 0.18cqw 0; }
+  .hold-row .hr-g { flex: 1; color: var(--ink-2); }
+  .hold-row .hr-q { width: 3cqw; text-align: right; color: var(--ink); }
+  .hold-row .hr-t { width: 6cqw; text-align: right; color: var(--ink-3); }
+
+  .wear { display: flex; align-items: center; gap: 0.6cqw; padding: 0.3cqw 0; font-size: 0.85cqw; }
+  .wear .k { width: 5.4cqw; color: var(--ink-3); font-size: 0.8cqw; }
+  .wear .b { flex: 1; height: 0.3cqw; background: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; }
+  .wear .b i { display: block; height: 100%; background: var(--warn); }
+  .wear .v { width: 3cqw; text-align: right; font-family: var(--mono); color: var(--ink-2); }
+
   /* ---------- журнал ---------- */
   .jbtn {
     display: inline-flex; align-items: center; gap: 9px;
@@ -1387,8 +1463,6 @@
 
             <div class="btn-row">
               <span class="btn primary wide">Взять 10 за 734</span>
-              <span class="btn">Отчалить</span>
-              <span class="btn caret">▾</span>
             </div>
           </div>
 
@@ -2665,8 +2739,6 @@
 
             <div class="btn-row">
               <span class="btn primary wide">Поставить за 4 200</span>
-              <span class="btn">Отчалить</span>
-              <span class="btn caret">▾</span>
             </div>
           </div>
 
@@ -3495,10 +3567,311 @@
   </div>
 </section>
 
+<!-- ============================ АНГАР ============================ -->
+<section id="angar">
+  <div class="wrap sec-head">
+    <p class="eyebrow">14 · Ангар</p>
+    <h2>Единственная дверь наружу — и потому предполётная проверка</h2>
+    <p class="note" style="max-width:72ch">
+      Решение, что отчаливают только отсюда, меняет смысл вкладки. Ангар
+      перестаёт быть складом и становится <b>шлюзом</b>: чтобы уйти,
+      игрок обязан пройти мимо корпуса, бака и боезапаса. Значит панель
+      должна отвечать не «что у меня есть», а <b>«готов ли я лететь и куда»</b>.
+    </p>
+  </div>
+
+  <div class="wrap-wide">
+    <figure style="margin-top:0">
+      <div class="screen">
+        <div class="topbar">
+          <span class="sys">Мерид</span><span class="dim">рудная</span>
+          <span class="sep">·</span>
+          <span class="tick"></span><span>день <span class="val">31,6</span></span>
+          <span class="reg">▶ у причала</span>
+          <span class="sep">·</span>
+          <span>кв. <span class="val">1</span></span>
+          <div class="qbar"><i></i></div>
+          <span class="sep">·</span>
+          <span>налог <span class="val" style="color:var(--warn)">1 200</span> через <span class="val">59 дн</span></span>
+          <span class="push"></span>
+          <span>кредиты <span class="val">2 266</span></span>
+          <span class="sep">·</span>
+          <span>Хеми: Ксан, у причала</span>
+        </div>
+
+        <div class="row-main">
+          <div class="stage">
+            <div class="dock-far"></div>
+            <div class="beam" style="left:10%;top:8%;width:1.6%;height:46%"></div>
+            <div class="beam" style="left:48%;top:6%;width:2.2%;height:40%"></div>
+            <div class="beam" style="left:72%;top:10%;width:1.4%;height:44%"></div>
+
+            <div class="nameplate">
+              <div class="n1">Ангар Мерида</div>
+              <div class="n2">причальная палуба · обслуживание и отход</div>
+            </div>
+
+            <!-- Свой корабль виден целиком: до отхода надо на него посмотреть. -->
+            <div class="myship">
+              <div class="hull-shape">
+                <span class="scar" style="left:42%;top:34%;width:16%;height:0.55cqw"></span>
+                <span class="scar" style="left:44%;top:72%;width:12%;height:0.45cqw"></span>
+              </div>
+              <div class="ship-tag">«Крот»<span class="k">торговец · корпус 37 / 60</span></div>
+            </div>
+
+            <div class="speech" style="left:52%;bottom:44%;width:30%">
+              <b>Причальный мастер</b>
+              Латать будем полдня. Топливо есть, боеприпасов на складе нет —
+              это вам в Ксан.
+            </div>
+
+            <!-- Восемь мест, три заняты. То же число, что на плашке станции. -->
+            <div class="berths-lab">причалы · <b>3 из 8 заняты</b></div>
+            <div class="berth-who">«Хеми» · торговец · «Сарн-2» · грузовик</div>
+            <div class="berths">
+              <div class="berth busy"><span class="g"></span><span class="n">1</span></div>
+              <div class="berth free"><span class="g"></span><span class="n">2</span></div>
+              <div class="berth busy"><span class="g"></span><span class="n">3</span></div>
+              <div class="berth mine"><span class="g"></span><span class="n">4</span></div>
+              <div class="berth free"><span class="g"></span><span class="n">5</span></div>
+              <div class="berth free"><span class="g"></span><span class="n">6</span></div>
+              <div class="berth free"><span class="g"></span><span class="n">7</span></div>
+              <div class="berth free"><span class="g"></span><span class="n">8</span></div>
+            </div>
+
+            <div class="gauges shipblock">
+              <div class="gauge">
+                <span class="g-lab">корпус</span>
+                <span class="g-bar"><i class="warn" style="width:62%"></i></span>
+                <span class="g-val">37 / 60</span>
+              </div>
+              <div class="gauge">
+                <span class="g-lab">топливо</span>
+                <span class="g-bar"><i class="warn" style="width:29%"></i></span>
+                <span class="g-val">4,1 / 14</span>
+              </div>
+              <div class="gauge">
+                <span class="g-lab">трюм</span>
+                <span class="g-bar"><i style="width:60%"></i></span>
+                <span class="g-val">30 / 50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="ph1">Ангар</span>
+              <span class="ph2">причал 4 · верфи здесь нет</span>
+            </div>
+
+            <div class="panel-body" style="padding:0 1.2cqw; flex:1; min-height:0; overflow:hidden">
+              <div class="lot" style="padding:0.6cqw 0 0.3cqw">
+                <b>перед отходом</b>
+              </div>
+
+              <div class="svc">
+                <span class="svc-lab">корпус</span>
+                <span class="svc-bar"><i class="warn" style="width:62%"></i></span>
+                <span class="svc-val">37 / 60</span>
+                <span class="svc-act hot">Починить · 690 · 2 дн</span>
+              </div>
+
+              <div class="svc">
+                <span class="svc-lab">топливо</span>
+                <span class="svc-bar"><i class="bad" style="width:29%"></i></span>
+                <span class="svc-val">4,1 / 14</span>
+                <span class="svc-act hot">Залить 9,9 · 188</span>
+              </div>
+              <div class="svc-note">в трюме 6 топлива — <b>перелить бесплатно</b>, останется трюм 24</div>
+
+              <div class="svc">
+                <span class="svc-lab">боезапас</span>
+                <span class="svc-bar"><i class="bad" style="width:30%"></i></span>
+                <span class="svc-val">12 / 40</span>
+                <span class="svc-act off">здесь не торгуют</span>
+              </div>
+              <div class="svc-note">ближайший склад — <b>Ксан</b>, 12,6 св.лет</div>
+
+              <div class="lot" style="padding:0.7cqw 0 0.2cqw">
+                <b>износ узлов</b>
+                <span class="dim" style="font-size:0.8cqw">переборка только на верфи</span>
+              </div>
+              <div class="wear"><span class="k">двигатель</span><span class="b"><i style="width:34%"></i></span><span class="v">34 %</span></div>
+              <div class="wear"><span class="k">бак</span><span class="b"><i style="width:8%"></i></span><span class="v">8 %</span></div>
+              <div class="wear"><span class="k">трюм</span><span class="b"><i style="width:12%"></i></span><span class="v">12 %</span></div>
+
+              <div class="lot" style="padding:0.7cqw 0 0.2cqw"><b>в трюме</b></div>
+              <div class="holdmini">
+                <div class="hold-row"><span class="hr-g">промтовары</span><span class="hr-q">24</span><span class="hr-t">взяты 73</span></div>
+                <div class="hold-row"><span class="hr-g">топливо</span><span class="hr-q">6</span><span class="hr-t">под перелив</span></div>
+              </div>
+            </div>
+
+            <!-- Итог готовности: ради него ангар и стал единственной дверью. -->
+            <div class="ready">
+              <b>Топлива на 4,1</b> — хватит до Кассия и Ксана, до Кайроса нужно 5,4.
+              Корпус 62 %: одна стычка до капсулы.
+            </div>
+
+            <div class="btn-row">
+              <span class="btn primary wide">Отчалить</span>
+              <span class="btn caret">▾</span>
+            </div>
+          </div>
+
+          <div class="rail">
+            <span class="rail-btn"><span class="ico"></span>рынок</span>
+            <span class="rail-btn"><span class="ico split"></span>верфь</span>
+            <span class="rail-btn on"><span class="rail-badge" style="background:var(--warn)">!</span><span class="ico round"></span>ангар</span>
+            <span class="rail-btn"><span class="ico"></span>работа</span>
+            <span class="rail-btn"><span class="ico round"></span>бар</span>
+            <span class="rail-sep"></span>
+            <span class="rail-btn"><span class="ico"></span>карта</span>
+            <span class="rail-btn"><span class="ico"></span>цены</span>
+            <span class="rail-btn"><span class="rail-badge">3</span><span class="ico"></span>журнал</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        Корабль виден целиком, со следами боя на корпусе. Восемь причалов внизу —
+        то же число, что на плашке станции: три заняты, ваш четвёртый.
+        В рельсе у «ангара» янтарная метка: топливо на исходе, и это видно,
+        не открывая вкладку.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:44px">
+    <h3>Пять решений</h3>
+
+    <div class="card">
+      <h4>Итог готовности вместо списка запасов</h4>
+      <p class="note">
+        «Топлива на 4,1» — это ничто. «Хватит до Кассия и Ксана, до Кайроса
+        нужно 5,4» — это решение. Панель считает по <b>уже посчитанной</b>
+        достижимости с карты и говорит, куда вы дотянете <b>сейчас</b>,
+        а не сколько литров в баке.
+      </p>
+      <p class="note">
+        Ради этой строки ангар и стоит делать единственной дверью наружу.
+        Иначе игрок узнаёт, что топлива не хватило, посреди системы —
+        а по разделу 9 это не проигрыш, а пятьсот дней бездействия,
+        и лечится аварийной заправкой в долг. Дешевле предупредить.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Топливо и боезапас — один жест, и выглядеть должны одинаково</h4>
+      <p class="note">
+        Раздел 7 говорит прямо: боеприпасы устроены как топливо, их можно везти
+        в трюме и перезаряжать тем же движением, каким <code>pump</code>
+        перекачивает топливо в бак. Значит это две одинаковые строки, а не два
+        разных механизма с разным видом.
+      </p>
+      <p class="note">
+        Отсюда и подпись под топливом: «в трюме 6 — <b>перелить бесплатно</b>,
+        останется трюм 24». Тот самый обмен «трюм под товар или под запас хода»,
+        показанный ровно там, где решение принимается.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Восемь причалов — это живой рынок, который наконец видно</h4>
+      <p class="note">
+        Число уже есть на плашке станции, здесь оно становится картинкой:
+        занятые места с силуэтами и именами, свободные — пунктиром, ваше —
+        стальным. Отстыковался сосед — место погасло, и это та же запись,
+        что уходит в ленту причала.
+      </p>
+      <p class="note">
+        По вашему замеру чужой грузовик застаёшь в одном визите из двадцати
+        семи. Причалы показывают <b>кто стоит рядом прямо сейчас</b>, а это
+        совсем другая частота: в игре с двенадцатью жителями места почти
+        никогда не пустуют полностью.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Чего здесь нет и почему</h4>
+      <p class="note">
+        <b>Переборки узлов нет</b> — она только на верфи, и панель так и пишет,
+        а не прячет строку. Игрок должен знать, что износ 34 % существует
+        и где его снимают.
+      </p>
+      <p class="note">
+        <b>Боезапас не купить</b> — здесь им не торгуют, и вместо серой кнопки
+        стоит ответ: «ближайший склад — Ксан, 12,6 св.лет». Отказ без адреса
+        бесполезен.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Метка в рельсе, чтобы не открывать вкладку зря</h4>
+      <p class="note">
+        Пока топливо ниже четверти, корпус ниже трети или боезапас пуст —
+        у «ангара» в рельсе горит янтарная точка. Игрок узнаёт о проблеме
+        с любого экрана станции и не обязан заходить проверять.
+      </p>
+      <p class="note">
+        Это цена решения «отчаливают только отсюда»: раз дверь одна, она
+        обязана сама сообщать, что за ней непорядок.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:38px">
+    <div class="callout">
+      <b>Следствие, которое надо провести по всем вкладкам:</b> кнопка
+      «Отчалить» уходит с рынка и с верфи. Там она была удобством, здесь она
+      становится смыслом раздела, и оставлять её в трёх местах — значит
+      обессмыслить ангар в тот же день. В подвале рынка остаётся одна кнопка
+      «Взять», в подвале верфи — «Поставить», и обе занимают всю ширину.
+      В макетах разделов 03 и 11 это уже поправлено.
+    </div>
+
+    <div class="two">
+      <div class="stack-16">
+        <h3>Работы идут — то же состояние, что на верфи</h3>
+        <p class="note">
+          Ремонт корпуса стоит 1–3 дня, и часы на нём идут. Значит после
+          «Починить» панель переходит в то же состояние <code>works</code>,
+          что и верфь: что делают, сколько осталось, полоса.
+        </p>
+        <p class="note">
+          Регистр на это время — <b>крейсерский</b>, по той же причине:
+          два дня ремонта на самом медленном регистре — это шесть реальных
+          минут неподвижного экрана. На крейсерском — минута.
+        </p>
+        <p class="note">
+          Заперта одна кнопка, «Отчалить». Рынок, карта и журнал открыты:
+          торговать, пока корабль латают, никто не мешает.
+        </p>
+      </div>
+      <div class="stack-16">
+        <h3>Аварийная заправка получает своё место</h3>
+        <p class="note">
+          Если денег на топливо не хватает, кнопка меняет текст:
+          «<b>Взять у Совета в долг</b> · 376 кр в ведомость». Это уже
+          написанное правило раздела 9 — Совет отпускает нужное по двойной
+          цене и приписывает сумму к налогу, — но до сих пор у него не было
+          экрана.
+        </p>
+        <p class="note">
+          Показывать надо именно так: не «недостаточно средств», а что
+          конкретно предлагает Совет и во что это встанет. Отказ без выхода —
+          худшее, что может сделать интерфейс в игре, где застрять хуже,
+          чем проиграть.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ АРТ ============================ -->
 <section id="art">
   <div class="wrap sec-head">
-    <p class="eyebrow">14 · Арт-бюджет</p>
+    <p class="eyebrow">15 · Арт-бюджет</p>
     <h2>Одна картина — две локации: док и бар в одном полотне</h2>
     <p class="note" style="max-width:70ch">
       Вы описали станцию как док, где разгружают корабли, и бар сбоку, где гуляют.
@@ -3601,7 +3974,7 @@
 <!-- ============================ ТОКЕНЫ ============================ -->
 <section id="tokeny">
   <div class="wrap sec-head">
-    <p class="eyebrow">15 · Палитра и сетка</p>
+    <p class="eyebrow">16 · Палитра и сетка</p>
     <h2>Числа, которые кладутся в Theme.uss</h2>
     <p class="note" style="max-width:70ch">
       Раздел 8 просит классическую фантастику в балансе: глубокий космос, тёплые звёзды,
@@ -3684,7 +4057,7 @@
 <!-- ============================ ПОРЯДОК ============================ -->
 <section id="poryadok">
   <div class="wrap sec-head">
-    <p class="eyebrow">16 · Порядок</p>
+    <p class="eyebrow">17 · Порядок</p>
     <h2>Что делается сейчас без единой картинки</h2>
   </div>
 
@@ -3703,17 +4076,18 @@
           <tr><td class="num">6</td><td>Верфь: итог корабля, слоты, каталог, последствие</td><td>апгрейд перестаёт быть покупкой вслепую</td><td>нет</td></tr>
           <tr><td class="num">7</td><td>Панель связи: портрет, реплики, варианты с последствием</td><td>один механизм вместо трёх похожих окон</td><td>6 портретов</td></tr>
           <tr><td class="num">8</td><td>Карта: свет знания, семь семейств, круги дальности, карточка</td><td>видно, куда долетишь и где цены устарели</td><td>туманность</td></tr>
-          <tr><td class="num">9</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
-          <tr><td class="num">10</td><td>Журнал: кнопка со счётчиком, тост, две зоны, пять классов</td><td>обещано в разделе 6; заодно даёт слухам срок годности</td><td>нет</td></tr>
-          <tr><td class="num">11</td><td>Тревога: кромка, метки на краю экрана, три цвета баннера</td><td>сообщить об угрозе, не отнимая штурвал</td><td>нет</td></tr>
-          <tr><td class="num">12</td><td>Кинескоп на больших панелях + настройка «быстрый интерфейс»</td><td>прибытие получает кульминацию</td><td>одна текстура блика</td></tr>
-          <tr><td class="num">13</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
-          <tr><td class="num">14</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
+          <tr><td class="num">9</td><td>Ангар: службы, причалы, итог готовности, единственный отход</td><td>уйти можно только пройдя предполётную проверку</td><td>нет</td></tr>
+          <tr><td class="num">10</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
+          <tr><td class="num">11</td><td>Журнал: кнопка со счётчиком, тост, две зоны, пять классов</td><td>обещано в разделе 6; заодно даёт слухам срок годности</td><td>нет</td></tr>
+          <tr><td class="num">12</td><td>Тревога: кромка, метки на краю экрана, три цвета баннера</td><td>сообщить об угрозе, не отнимая штурвал</td><td>нет</td></tr>
+          <tr><td class="num">13</td><td>Кинескоп на больших панелях + настройка «быстрый интерфейс»</td><td>прибытие получает кульминацию</td><td>одна текстура блика</td></tr>
+          <tr><td class="num">14</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
+          <tr><td class="num">15</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note" style="margin-top:16px; max-width:72ch">
-      Все четырнадцать пунктов — раскладка, текст и движение: они не трогают <code>Sim/</code>
+      Все пятнадцать пунктов — раскладка, текст и движение: они не трогают <code>Sim/</code>
       и по вашему четвёртому инварианту <b>не требуют прогона</b> <code>--sim</code>. После решения
       оставить подсказку это верно буквально: игрок знает в момент решения ровно то же,
       что и раньше, меняется только то, сколько места на экране занимает каждое из знаний.
@@ -3726,7 +4100,7 @@
 <!-- ============================ ВОПРОСЫ ============================ -->
 <section id="voprosy">
   <div class="wrap sec-head">
-    <p class="eyebrow">17 · Решения</p>
+    <p class="eyebrow">18 · Решения</p>
     <h2>Четыре развилки закрыты, две ещё открыты</h2>
     <p class="note" style="max-width:70ch">Записано после разговора 15 августа. Три решения
     совпали с предложением, одно — нет, и это нормально: подсказка «брать/сдавать» остаётся,

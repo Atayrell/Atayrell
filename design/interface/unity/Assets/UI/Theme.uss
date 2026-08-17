@@ -1195,6 +1195,87 @@
 .map__corner { position: absolute; width: 30px; height: 30px; border-width: 1px; border-color: rgba(94, 169, 232, 0.35); }
 
 /* ==========================================================================
+   Ангар. Отчаливают только отсюда, поэтому это не склад, а шлюз:
+   чтобы уйти, игрок обязан пройти мимо корпуса, бака и боезапаса.
+   Следствие: кнопки «Отчалить» в подвалах рынка и верфи БОЛЬШЕ НЕТ.
+   ========================================================================== */
+
+/* Свой корабль на сцене. Силуэт по предыстории — уже заложен в фазе 4. */
+.myship { position: absolute; width: 176px; }
+.myship__hull { width: 100%; height: 264px; }
+.myship__scar { position: absolute; background-color: rgba(228, 87, 76, 0.55); }
+.myship__tag { flex-direction: row; align-items: center; justify-content: center; margin-top: var(--space-2); }
+.myship__name { font-size: var(--font-body); color: var(--color-ink); }
+.myship__kind { font-size: 14px; color: var(--color-ink-3); margin-left: var(--space-2); }
+
+/* Причалы: то же число, что на плашке станции. Отстыковался сосед —
+   место гаснет, и это та же запись, что уходит в ленту причала. */
+.berths { position: absolute; flex-direction: row; }
+.berth {
+    width: 64px; height: 64px;
+    margin-right: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+.berth__num { font-size: 11px; color: var(--color-ink-3); margin-top: 2px; }
+.berth__ship { width: 18px; height: 18px; }
+.berth--free .berth__ship { opacity: 0.28; }
+.berth--busy { border-color: rgba(148, 168, 200, 0.35); }
+.berth--mine { border-color: var(--color-steel); background-color: rgba(94, 169, 232, 0.14); }
+.berth--mine .berth__num { color: var(--color-ink); }
+
+/* Строка службы: состояние плюс действие. Топливо и боезапас выглядят
+   одинаково, потому что это один механизм — запас в трюме переливается
+   тем же жестом, что и pump. */
+.svc {
+    flex-direction: row;
+    align-items: center;
+    height: 52px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-line-soft);
+}
+.svc__label { width: 96px; font-size: var(--font-label); letter-spacing: 1px; color: var(--color-ink-3); }
+.svc__track { flex-grow: 1; height: 7px; margin-right: var(--space-3); background-color: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; }
+.svc__fill { height: 100%; background-color: var(--color-steel); }
+.svc__fill--warn { background-color: var(--color-warn); }
+.svc__fill--bad { background-color: var(--color-bad); }
+.svc__value { width: 92px; font-size: var(--font-small); color: var(--color-ink); -unity-text-align: middle-right; margin-right: var(--space-3); }
+.svc__note { font-size: 13px; color: var(--color-ink-3); padding-left: 96px; padding-bottom: var(--space-2); white-space: normal; }
+.svc__note-hi { color: var(--color-warn); }
+
+/* Износ. Переборка только на верфи — строка показывается всегда,
+   кнопка гаснет: игрок должен знать, что износ есть и где его снимают. */
+.wear { flex-direction: row; align-items: center; height: 28px; }
+.wear__key { width: 96px; font-size: 13px; color: var(--color-ink-3); }
+.wear__track { flex-grow: 1; height: 5px; margin-right: var(--space-3); background-color: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; }
+.wear__fill { height: 100%; background-color: var(--color-warn); }
+.wear__value { width: 52px; font-size: 13px; color: var(--color-ink-2); -unity-text-align: middle-right; }
+
+.hold-row { flex-direction: row; align-items: center; height: 26px; font-size: var(--font-small); }
+.hold-row__goods { flex-grow: 1; color: var(--color-ink-2); }
+.hold-row__qty { width: 54px; color: var(--color-ink); -unity-text-align: middle-right; }
+.hold-row__note { width: 108px; color: var(--color-ink-3); -unity-text-align: middle-right; }
+
+/* Итог готовности: ради него ангар и стал единственной дверью.
+   Считается по уже посчитанной достижимости с карты. */
+.ready {
+    margin: var(--space-3) var(--space-5) 0 var(--space-5);
+    padding: var(--space-2) var(--space-3);
+    border-left-width: 2px;
+    border-left-color: var(--color-warn);
+    background-color: rgba(217, 162, 43, 0.08);
+    font-size: var(--font-small);
+    color: var(--color-ink-2);
+    white-space: normal;
+}
+.ready--ok { border-left-color: var(--color-good); background-color: rgba(79, 192, 141, 0.08); }
+.ready__hi { color: var(--color-warn); -unity-font-style: bold; }
+
+/* ==========================================================================
    Журнал. Кнопка окликает сама, поэтому у неё две части: тост и лента.
    ========================================================================== */
 

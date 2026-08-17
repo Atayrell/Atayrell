@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hangar.uxml — ангар. Содержимое panel__body станции плюс своя сцена.
+
+  ОТЧАЛИВАЮТ ТОЛЬКО ОТСЮДА. Из-за этого ангар — не склад, а шлюз: чтобы уйти,
+  игрок обязан пройти мимо корпуса, бака и боезапаса.
+
+  Следствие, которое надо провести по всем вкладкам: кнопки «Отчалить»
+  в подвалах рынка и верфи больше нет. Там она была удобством, здесь она —
+  смысл раздела, и в трёх местах обессмыслит ангар в тот же день.
+
+  Кнопка отхода НЕ БЛОКИРУЕТСЯ никогда, только предупреждает: застрять
+  хуже, чем проиграть, и на этот случай есть аварийная заправка Совета.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss" />
+    <Style src="project://database/Assets/UI/Hangar.uss" />
+
+    <ui:VisualElement name="hangar-root" style="flex-grow: 1;">
+
+        <ui:VisualElement class="panel__head">
+            <ui:Label text="Ангар" class="panel__title" />
+            <ui:Label name="berth-note" text="причал 4 · верфи здесь нет" class="panel__note" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="panel__body">
+
+            <ui:Label text="перед отходом" class="opts__label" />
+
+            <!-- Ремонт корпуса стоит дней, и часы на нём идут: после нажатия
+                 панель уходит в состояние works, как на верфи, а регистр
+                 становится крейсерским. -->
+            <ui:VisualElement class="svc">
+                <ui:Label text="корпус" class="svc__label" />
+                <ui:VisualElement class="svc__track">
+                    <ui:VisualElement name="hull-fill" class="svc__fill svc__fill--warn" style="width: 62%;" />
+                </ui:VisualElement>
+                <ui:Label name="hull-value" text="37 / 60" class="svc__value" />
+                <ui:Button name="repair" text="Починить · 690 · 2 дн" class="btn" />
+            </ui:VisualElement>
+
+            <!-- Топливо и боезапас — ОДИН механизм, поэтому две одинаковые
+                 строки. Запас в трюме переливается тем же жестом, что pump. -->
+            <ui:VisualElement class="svc">
+                <ui:Label text="топливо" class="svc__label" />
+                <ui:VisualElement class="svc__track">
+                    <ui:VisualElement name="fuel-fill" class="svc__fill svc__fill--bad" style="width: 29%;" />
+                </ui:VisualElement>
+                <ui:Label name="fuel-value" text="4,1 / 14" class="svc__value" />
+                <!-- Если денег нет, текст меняется на аварийную заправку
+                     Совета в долг: «Взять у Совета в долг · 376 кр в ведомость». -->
+                <ui:Button name="refuel" text="Залить 9,9 · 188" class="btn" />
+            </ui:VisualElement>
+            <ui:Label name="fuel-note" text="в трюме 6 топлива — перелить бесплатно, останется трюм 24" class="svc__note" />
+
+            <ui:VisualElement class="svc">
+                <ui:Label text="боезапас" class="svc__label" />
+                <ui:VisualElement class="svc__track">
+                    <ui:VisualElement name="ammo-fill" class="svc__fill svc__fill--bad" style="width: 30%;" />
+                </ui:VisualElement>
+                <ui:Label name="ammo-value" text="12 / 40" class="svc__value" />
+                <ui:Button name="rearm" text="здесь не торгуют" class="btn" />
+            </ui:VisualElement>
+            <!-- Отказ всегда с адресом: «здесь нет» без «а где есть» бесполезно. -->
+            <ui:Label name="ammo-note" text="ближайший склад — Ксан, 12,6 св.лет" class="svc__note" />
+
+            <!-- Износ показывается всегда, даже там, где переборки нет:
+                 игрок должен знать, что он есть и где его снимают. -->
+            <ui:VisualElement style="flex-direction: row; align-items: center; margin-top: 12px;">
+                <ui:Label text="износ узлов" class="opts__label" style="flex-grow: 1;" />
+                <ui:Label name="wear-where" text="переборка только на верфи" class="panel__note" />
+            </ui:VisualElement>
+            <ui:VisualElement name="wear-list" />
+
+            <ui:VisualElement name="wear-sample" class="wear" style="display: none;">
+                <ui:Label name="wear-key" text="двигатель" class="wear__key" />
+                <ui:VisualElement class="wear__track">
+                    <ui:VisualElement name="wear-fill" class="wear__fill" style="width: 34%;" />
+                </ui:VisualElement>
+                <ui:Label name="wear-value" text="34 %" class="wear__value" />
+                <ui:Button name="overhaul" text="Перебрать" class="btn btn--ghost" />
+            </ui:VisualElement>
+
+            <ui:Label text="в трюме" class="opts__label" style="margin-top: 12px;" />
+            <ui:VisualElement name="hold-list" />
+
+            <ui:VisualElement name="hold-sample" class="hold-row" style="display: none;">
+                <ui:Label name="hold-goods" text="промтовары" class="hold-row__goods" />
+                <ui:Label name="hold-qty" text="24" class="hold-row__qty" />
+                <ui:Label name="hold-note" text="взяты 73" class="hold-row__note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Итог готовности. Считается по уже посчитанной достижимости
+             с карты: не «сколько в баке», а «докуда хватит». Ради этой
+             строки ангар и стал единственной дверью наружу. -->
+        <ui:VisualElement name="ready" class="ready">
+            <ui:Label name="ready-text" text="Топлива на 4,1 — хватит до Кассия и Ксана, до Кайроса нужно 5,4." />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="panel__foot">
+            <ui:Button name="undock" text="Отчалить" class="btn btn--primary" style="flex-grow: 1;">
+                <ui:VisualElement class="btn__bar" />
+            </ui:Button>
+            <ui:Button name="undock-menu" text="▾" class="btn" style="margin-left: 4px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
