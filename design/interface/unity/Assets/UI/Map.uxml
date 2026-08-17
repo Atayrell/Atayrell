@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Map.uxml — карта галактики. Открывается откуда угодно, прыгать позволяет
+  только от врат.
+
+  Функционально проста: правый клик держит карточку системы. Но это самая
+  плотная информационная поверхность игры, потому что линии не заданы,
+  а посчитаны от нынешнего двигателя, а цены игрок помнит только там, где был.
+
+  Отсюда способ сделать её красивой честно — не украшать, а дать знанию
+  светиться: яркость узла и есть свежесть памяти цен.
+
+  Узлы и связи создаёт код: их число и положение зависят от галактики,
+  а стиль линии — от нынешней дальности. Здесь каркас и по одному образцу.
+
+  ВАЖНО про проекцию: масштаб обязан быть ОДИНАКОВ по обеим осям. Иначе
+  круги дальности станут эллипсами и карта начнёт врать о расстояниях —
+  а расстояния тут настоящие, они живут в симуляции.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss" />
+    <Style src="project://database/Assets/UI/Map.uss" />
+
+    <ui:VisualElement name="map-root" style="flex-grow: 1;">
+
+        <ui:VisualElement name="mapzone" class="mapzone">
+
+            <ui:VisualElement name="nebula" class="map__nebula" picking-mode="Ignore" />
+
+            <!-- Связи и круги дальности рисует MapView через
+                 MeshGenerationContext: линий в USS нет, а VectorAPI
+                 умеет и отрезки, и окружности, и пунктир.
+
+                 Круга два: внутренний сплошной — бак / расход, внешний
+                 пунктирный — предел двигателя. То же min(двигатель, бак),
+                 что верфь показывает числом. Один закон, два представления. -->
+            <ui:VisualElement name="links" picking-mode="Ignore"
+                              style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
+
+            <!-- Узлы. Позиции ставит код. -->
+            <ui:VisualElement name="nodes" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
+
+            <!-- Образец узла: makeItem клонирует его для каждой системы.
+                 Классы состояния добавляет код:
+                   свежесть — node--unknown / node--stale / node--fresh / node--here
+                   семейство — fam-raw … fam-front
+                   состояние — node__state--raid / --epidemic / --blockade -->
+            <ui:VisualElement name="node-sample" class="node fam-ind node--fresh" style="display: none;">
+                <ui:VisualElement name="glow" class="node__glow" />
+                <ui:VisualElement name="state" class="node__state node__state--epidemic" />
+                <ui:VisualElement name="dot" class="node__dot" />
+                <ui:VisualElement style="flex-direction: row; align-items: center;">
+                    <ui:Label name="node-name" text="Ксан" class="node__name" />
+                    <ui:Label name="node-yard" text="⚒" class="node__yard" />
+                </ui:VisualElement>
+                <ui:Label name="node-sub" text="3 дн" class="node__sub" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="legend" class="map__legend">
+                <ui:Label text="что чем" class="opts__label" />
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__dot" style="background-color: #C88A3A;" /><ui:Label text="сырьё" /></ui:VisualElement>
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__dot" style="background-color: #7FA6C9;" /><ui:Label text="промышленность" /></ui:VisualElement>
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__dot" style="background-color: #52C4C4;" /><ui:Label text="техно и биотех" /></ui:VisualElement>
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__dot" style="background-color: #6FB05A;" /><ui:Label text="аграрные" /></ui:VisualElement>
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__dot" style="background-color: #E0B14A;" /><ui:Label text="богатые и порты" /></ui:VisualElement>
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__dot" style="background-color: #C96A5A;" /><ui:Label text="гарнизон" /></ui:VisualElement>
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__dot" style="background-color: #B45FA0;" /><ui:Label text="фронтир" /></ui:VisualElement>
+                <ui:VisualElement class="sc__sep" />
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__line" /><ui:Label text="хватит топлива" /></ui:VisualElement>
+                <ui:VisualElement class="lg"><ui:VisualElement class="lg__line lg__line--dash" /><ui:Label text="двигатель дотянет" /></ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Карточка по правому клику. Держится, пока держат кнопку.
+                 Внутри ТОЛЬКО то, что игрок знает: для системы, где не был,
+                 так и написано. «Примерных цен» быть не должно — это ровно
+                 та подсказка, которая делает планировщик слишком часто правым. -->
+            <ui:VisualElement name="syscard" class="syscard" style="display: none;">
+                <ui:VisualElement class="sc__head">
+                    <ui:Label name="sc-name" text="Ксан" class="sc__name" />
+                    <ui:Label name="sc-kind" text="промышленная" class="sc__kind" />
+                    <ui:Label name="sc-age" text="были 3 дня назад" class="sc__age" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="sc-known" >
+                    <ui:VisualElement class="sc__row">
+                        <ui:Label text="производит" class="sc__key" />
+                        <ui:Label name="sc-makes" text="промтовары, композиты, оружие" class="sc__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="sc__row">
+                        <ui:Label text="берёт" class="sc__key" />
+                        <ui:Label name="sc-takes" text="еда, чипы, узлы" class="sc__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="sc__row">
+                        <ui:Label text="на месте" class="sc__key" />
+                        <ui:Label name="sc-here" text="верфь · запретов нет" class="sc__value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="sc__sep" />
+                    <ui:VisualElement name="sc-prices" />
+                </ui:VisualElement>
+
+                <ui:Label name="sc-unknown" text="не был · тип известен по карте, цен нет"
+                          class="sc__unknown" style="display: none;" />
+
+                <ui:VisualElement class="sc__sep" />
+                <ui:Label name="sc-jump" text="12,6 св.лет · прыжок 3,2 дня · топлива хватит" class="mapbar__num" />
+            </ui:VisualElement>
+
+            <!-- Прижата вправо: по центру она накрывает нижние системы. -->
+            <ui:VisualElement name="mapbar" class="mapbar">
+                <ui:Label name="bar-name" text="Ксан" class="mapbar__name" />
+                <ui:Label name="bar-dist" text="12,6 св.лет" class="mapbar__num" />
+                <ui:Label name="bar-jump" text="прыжок 3,2 дня · 2,5 топлива" class="mapbar__num" />
+                <ui:Label name="bar-warn" text="прыгать можно только от врат" class="mapbar__warn" />
+                <ui:Button name="bar-action" text="Отметить целью" class="btn" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="map__corner" style="left: 12px; top: 12px; border-right-width: 0; border-bottom-width: 0;" />
+            <ui:VisualElement class="map__corner" style="right: 12px; top: 12px; border-left-width: 0; border-bottom-width: 0;" />
+            <ui:VisualElement class="map__corner" style="left: 12px; bottom: 12px; border-right-width: 0; border-top-width: 0;" />
+            <ui:VisualElement class="map__corner" style="right: 12px; bottom: 12px; border-left-width: 0; border-top-width: 0;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

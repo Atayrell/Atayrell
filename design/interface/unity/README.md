@@ -9,12 +9,13 @@ Assets/UI/StationPanel.uxml            станция: сцена, панель,
 Assets/UI/Hud.uxml                     приборы поверх вида системы
 Assets/UI/Shipyard.uxml                верфь: итог корабля, слоты, каталог
 Assets/UI/Comms.uxml                   связь: портрет, реплики, варианты
+Assets/UI/Map.uxml                     карта галактики: узлы, связи, карточка
 Assets/Scripts/Game/UiFx.cs            кинескоп и пульс тревоги
 ```
 
 Ещё нужны, но пишутся под существующий код и потому здесь не лежат:
-`StationPanel.uss`, `Hud.uss`, `Shipyard.uss` и `Comms.uss` — файлы
-с раскладкой конкретных панелей.
+`StationPanel.uss`, `Hud.uss`, `Shipyard.uss`, `Comms.uss` и `Map.uss` —
+файлы с раскладкой конкретных панелей.
 Всё, что в них понадобится, уже названо классами в `.uxml`, а размеры
 есть в `../SPEC.md`.
 
@@ -38,6 +39,8 @@ Assets/Scripts/Game/UiFx.cs            кинескоп и пульс трево
 | `Assets/UI/Textures/edge-arrow.png` | 16 × 16 | белый треугольник остриём влево |
 | `Assets/UI/Textures/crt-bloom.png` | 512 × 64 | горизонтальная засветка с вертикальным пиком в центре |
 | `Assets/UI/Textures/scanlines.png` | 8 × 8 | две горизонтальные линии, тайлится в портрете связи |
+| `Assets/UI/Textures/glow.png` | 64 × 64 | мягкое белое пятно, ореол узла карты |
+| `Assets/UI/Textures/nebula.png` | 2560 × 1440 | туманность: холодная к ядру, тёплая к фронтиру (фаза 4) |
 
 Все три белые: цвет даёт `-unity-background-image-tint-color`, поэтому одна
 текстура работает и на красную тревогу, и на стальную метку цели.
