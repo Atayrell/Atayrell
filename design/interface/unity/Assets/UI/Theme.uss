@@ -1401,6 +1401,122 @@
 }
 
 /* ==========================================================================
+   Бар. Единственное место станции, где сделка идёт не с прилавком, —
+   и единственный тёплый экран в игре. Тёплый свет живёт в СЦЕНЕ (полотно,
+   фаза 4), панель остаётся холодной: иначе пришлось бы заводить вторую
+   тему ради одной вкладки.
+
+   Разговор здесь — тот же .msg/.opt, что в панели связи. Ниже только
+   подмена акцента со стального на янтарный. Второго набора классов быть
+   не должно: если он появился, задача решена неправильно.
+   ========================================================================== */
+
+/* Ряд посетителей. gap в USS нет, поэтому шаг даёт margin-right у фишки,
+ * а правый отступ ряда на него уменьшен: 24 + 4x155 + 4x12 = 704. */
+.patrons {
+    flex-direction: row;
+    padding: 14px 12px 10px var(--space-5);
+}
+
+/* flex-basis: 0 обязателен: без него длинное имя расталкивает соседей. */
+.patron {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-right: var(--space-3);
+    padding: var(--space-2);
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+}
+
+.patron:hover { border-color: rgba(232, 163, 74, 0.35); }
+.patron--on {
+    border-color: rgba(232, 163, 74, 0.6);
+    background-color: rgba(232, 163, 74, 0.1);
+}
+
+/* Экранчик 16:9 при ширине 139. aspect-ratio в USS нет — высота числом,
+ * и flex-shrink: 0, иначе кадр схлопнется в полоску. */
+.patron__screen {
+    height: 78px;
+    flex-shrink: 0;
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 1px;
+    background-color: #14100C;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.patron__name {
+    margin-top: var(--space-1);
+    font-size: var(--font-small);
+    color: var(--color-ink);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Роль — это номер причала из ангара. Один источник, две проекции:
+ * ангар отвечает «кто пристыкован», бар — «с кем можно поговорить». */
+.patron__role {
+    font-size: var(--font-label);
+    color: var(--color-ink-3);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Мягкий срок вместо таймера: «допивает» — это тот же срок стоянки. */
+.patron__tag {
+    font-size: var(--font-label);
+    color: var(--color-star);
+}
+
+/* Разговор. Тот же .log из панели связи, только в рамке: у бара нет
+ * портрета сбоку, и без рамки блок растворяется в панели. */
+.talk {
+    flex-grow: 1;
+    margin-left: var(--space-5);
+    margin-right: var(--space-5);
+    padding: var(--space-3) 14px;
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: 2px;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+/* Подмена акцента — ровно две строки. Больше в баре ничего своего нет. */
+.talk .msg--them .msg__who { color: var(--color-star); }
+.talk .msg--them .msg__text { border-left-color: rgba(232, 163, 74, 0.6); }
+
+/* Давность слуха — тем же янтарным, что давность цен на карте:
+ * «слышано 6 дней назад» и «Ксан 24 · 6 дн» — одно правило. */
+.msg__fx--stale { color: var(--color-star); }
+
+/* Варианты — те же .opt, что в связи, с янтарным подсветом. */
+.topics .opt:hover {
+    border-color: rgba(232, 163, 74, 0.55);
+    background-color: rgba(232, 163, 74, 0.1);
+}
+
+.topics .opt--on {
+    border-color: rgba(232, 163, 74, 0.55);
+    background-color: rgba(232, 163, 74, 0.1);
+}
+
+/* Недоступное видно с причиной, как на доске работы, а не спрятано:
+ * «есть разговор на двоих» обязана быть на экране с первого дня. */
+.opt--off { opacity: 0.45; }
+
+.opt__fx--warm { color: var(--color-star); }
+
+/* Сцена бара — та же картина, доехавшая камера. Тёплый свет даёт полотно;
+ * здесь только подложка на время, пока текстуры нет. */
+.stage--bar { background-color: #120C08; }
+
+/* ==========================================================================
    Журнал. Кнопка окликает сама, поэтому у неё две части: тост и лента.
    ========================================================================== */
 

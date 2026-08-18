@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bar.uxml — вкладка «Бар».
+
+  Бар — единственное место станции, где сделка идёт не с прилавком. Рынок,
+  верфь, ангар и доска — четыре автомата с одной грамматикой; бар обязан
+  звучать иначе, иначе он мебель.
+
+  Разговор здесь — ТОТ ЖЕ компонент, что в панели связи: классы msg,
+  msg__fx и opt берутся оттуда как есть. Новых элементов ноль, подменён
+  один токен акцента: стальной на янтарный.
+
+  Фишки посетителей создаёт код: за столами сидят капитаны кораблей,
+  которые стоят у причалов (тот же список, что рисует ангар), плюс
+  двое-трое местных. Здесь каркас и по одному образцу выбранной и обычной.
+
+  Тёплый свет живёт в сцене, не тут: панель остаётся холодной.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss" />
+    <Style src="project://database/Assets/UI/Bar.uss" />
+
+    <ui:VisualElement name="bar-root" style="flex-grow: 1;">
+
+        <ui:VisualElement class="panel__head">
+            <ui:Label text="Бар" class="panel__title" />
+            <ui:Label name="bar-note" text="за столами четверо" class="panel__note" />
+        </ui:VisualElement>
+
+        <!-- Кто сидит. Роль — это номер причала из ангара: списки не должны
+             расходиться, сущность одна, вопроса два. -->
+        <ui:VisualElement name="patrons" class="patrons">
+
+            <ui:VisualElement name="patron-sample-on" class="patron patron--on">
+                <ui:VisualElement class="patron__screen" />
+                <ui:Label text="Тавр" class="patron__name" />
+                <ui:Label text="с фронтира" class="patron__role" />
+            </ui:VisualElement>
+
+            <!-- Метка срока — мягкий таймер вместо дистанции в шапке связи. -->
+            <ui:VisualElement name="patron-sample" class="patron">
+                <ui:VisualElement class="patron__screen" />
+                <ui:Label text="«Сарн-2»" class="patron__name" />
+                <ui:Label text="с причала 3" class="patron__role" />
+                <ui:Label text="допивает" class="patron__tag" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- Разговор. Первой строкой встаёт выбранный вариант: видно, как
+             строка списка становится репликой. Новые прижаты к низу. -->
+        <ui:VisualElement name="talk" class="talk">
+
+            <ui:VisualElement class="msg msg--us">
+                <ui:Label text="Вы" class="msg__who" />
+                <ui:Label text="Что слышно в других системах?" class="msg__text" />
+            </ui:VisualElement>
+
+            <!-- Давность обязательна. Без неё бар — бесплатный оракул,
+                 и половина игры про устаревание знания отменяется. -->
+            <ui:VisualElement class="msg msg--them">
+                <ui:Label text="Тавр" class="msg__who" />
+                <ui:Label text="С Хемана шёл — там медикаменты как золото. Только пиратов у врат стало вдвое, я еле ушёл." class="msg__text" />
+                <ui:Label text="(слышано 6 дней назад · Хеман, набег пиратов)" class="msg__fx msg__fx--stale" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="msg msg--us">
+                <ui:Label text="Ушёл — и хорошо. Что ещё возят?" class="msg__text" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- О чём спросить. Набор зависит от собеседника, строки создаёт код.
+             Клавиши 1-4, справа последствие — грамматика рынка и верфи. -->
+        <ui:VisualElement name="topics" class="opts topics">
+            <ui:Label text="о чём спросить" class="opts__label" />
+
+            <ui:Button name="topic-sample-on" class="opt opt--on">
+                <ui:Label text="1" class="opt__key" />
+                <ui:Label text="Что слышно в других системах" class="opt__text" />
+                <ui:Label text="0,2 дня · слухи с давностью" class="opt__fx opt__fx--warm" />
+            </ui:Button>
+
+            <ui:Button name="topic-sample" class="opt">
+                <ui:Label text="3" class="opt__key" />
+                <ui:Label text="Поставить выпивку" class="opt__text" />
+                <ui:Label text="20 кр · разговорится" class="opt__fx opt__fx--warm" />
+            </ui:Button>
+
+            <!-- Условие «оба пристыкованы в одной точке», показанное игроку.
+                 Видна с первого дня, даже пока квестов ноль: иначе для того,
+                 кто играет один, кооперативной половины игры не существует. -->
+            <ui:Button name="topic-coop" class="opt opt--off">
+                <ui:Label text="4" class="opt__key" />
+                <ui:Label text="«Есть разговор на двоих»" class="opt__text" />
+                <ui:Label text="нужен напарник здесь же" class="opt__fx" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- Часы идут: «0,2 дня» у варианта — настоящая трата.
+             «Отойти» ничего не обрывает, уйти можно на любой реплике. -->
+        <ui:VisualElement class="panel__foot">
+            <ui:Button name="listen" text="Слушать" class="btn btn--primary" style="flex-grow: 1;">
+                <ui:VisualElement class="btn__bar" />
+            </ui:Button>
+            <ui:Button name="leave" text="Отойти" class="btn" style="margin-left: 12px;" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

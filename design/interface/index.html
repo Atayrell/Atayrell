@@ -943,6 +943,67 @@
   }
   @keyframes crawl { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
+  /* ---------- бар ---------- */
+  /* Единственный тёплый экран в игре: везде холодные корпуса, здесь свет. */
+  .barlight-warm {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(38% 46% at 22% 34%, rgba(232,163,74,0.30), transparent 70%),
+      radial-gradient(30% 38% at 62% 26%, rgba(228,120,60,0.22), transparent 72%),
+      radial-gradient(50% 60% at 50% 96%, rgba(160,70,40,0.18), transparent 74%);
+  }
+  .counter {
+    position: absolute; left: 6%; right: 6%; bottom: 22%; height: 5%;
+    background: linear-gradient(180deg, #2A1C14, #150E0A);
+    border-top: 1px solid rgba(232,163,74,0.35);
+  }
+  .bottle { position: absolute; width: 0.5cqw; border-radius: 0.2cqw 0.2cqw 0 0; background: rgba(232,163,74,0.42); }
+  .lamp {
+    position: absolute; width: 2.4cqw; height: 0.5cqw; border-radius: 50%;
+    background: rgba(255,200,130,0.5); box-shadow: 0 0 2.4cqw rgba(232,163,74,0.55);
+  }
+  .patron-fig {
+    position: absolute; background: linear-gradient(180deg, #241811 0%, #120C08 100%);
+    border-radius: 40% 40% 8% 8%;
+  }
+
+  .patrons { display: flex; gap: 0.6cqw; padding: 0.7cqw 1.2cqw 0.5cqw; }
+  .patron {
+    flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 2px;
+    padding: 0.35cqw; display: flex; flex-direction: column; gap: 0.28cqw;
+  }
+  .patron.on { border-color: rgba(232,163,74,0.6); background: rgba(232,163,74,0.10); }
+  .patron .pm {
+    width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line); border-radius: 1px;
+    background: radial-gradient(75% 70% at 50% 36%, #2A1C14, #0D0A08 78%);
+    position: relative; overflow: hidden;
+  }
+  .patron .pm i {
+    position: absolute; left: 50%; top: 20%; width: 30%; aspect-ratio: 1; margin-left: -15%;
+    border-radius: 46% 46% 42% 42%; background: linear-gradient(105deg, #14100C 45%, #3E2C1E 100%);
+  }
+  .patron .pm u {
+    position: absolute; left: 50%; top: 58%; width: 66%; height: 42%; margin-left: -33%;
+    background: linear-gradient(105deg, #100C09 45%, #35251A 100%);
+    clip-path: polygon(30% 0, 70% 0, 100% 34%, 100% 100%, 0 100%, 0 34%);
+  }
+  .patron .pn { font-size: 0.86cqw; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .patron .pr { font-size: 0.72cqw; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .patron .pl { font-size: 0.7cqw; color: var(--warn); }
+
+  .talk {
+    flex: 1; min-height: 0; margin: 0 1.2cqw; padding: 0.7cqw 0.8cqw;
+    border: 1px solid var(--line); border-radius: 2px;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 0.55cqw; overflow: hidden;
+  }
+  .talk .msg.them .msg-text { border-left-color: rgba(232,163,74,0.6); }
+  .talk .msg.them .msg-who { color: var(--star); }
+
+  .topics { padding: 0.6cqw 1.2cqw 0; }
+  .topics .opt.on { border-color: rgba(232,163,74,0.55); background: rgba(232,163,74,0.10); }
+  .topics .opt-fx .warm { color: var(--star); }
+  .topics .opt.off { opacity: 0.45; }
+
   /* ---------- журнал ---------- */
   .jbtn {
     display: inline-flex; align-items: center; gap: 9px;
@@ -4253,10 +4314,320 @@
   </div>
 </section>
 
+<!-- ============================ БАР ============================ -->
+<section id="bar">
+  <div class="wrap sec-head">
+    <p class="eyebrow">16 · Бар</p>
+    <h2>Единственное место, где с вами говорят люди, а не прилавок</h2>
+    <p class="note" style="max-width:72ch">
+      Рынок, верфь, ангар и работа — это сделки с механизмом: цены, тиры,
+      службы, заявки. Бар отличается тем, что здесь сидят те, кому от вас
+      ничего не нужно. Отсюда и его содержание: <b>слухи</b>, у которых
+      есть источник и давность, и <b>разговор</b>, который может никуда
+      не привести.
+    </p>
+  </div>
+
+  <div class="wrap-wide">
+    <figure style="margin-top:0">
+      <div class="screen">
+        <div class="topbar">
+          <span class="sys">Мерид</span><span class="dim">рудная</span>
+          <span class="sep">·</span>
+          <span class="tick"></span><span>день <span class="val">31,8</span></span>
+          <span class="reg">▶ у причала</span>
+          <span class="sep">·</span>
+          <span>кв. <span class="val">1</span></span>
+          <div class="qbar"><i></i></div>
+          <span class="sep">·</span>
+          <span>налог <span class="val" style="color:var(--warn)">1 620</span> через <span class="val">59 дн</span></span>
+          <span class="push"></span>
+          <span>кредиты <span class="val">2 266</span></span>
+          <span class="sep">·</span>
+          <span>Хеми: Ксан, у причала</span>
+        </div>
+
+        <div class="row-main">
+          <div class="stage" style="background:linear-gradient(180deg,#150E0A 0%,#1C120C 45%,#0B0805 100%)">
+            <div class="barlight-warm"></div>
+            <span class="lamp" style="left:18%;top:12%"></span>
+            <span class="lamp" style="left:46%;top:9%"></span>
+            <span class="lamp" style="left:74%;top:13%"></span>
+
+            <div class="counter"></div>
+            <span class="bottle" style="left:12%;bottom:27%;height:2.6cqw"></span>
+            <span class="bottle" style="left:14%;bottom:27%;height:3.2cqw"></span>
+            <span class="bottle" style="left:16%;bottom:27%;height:2.2cqw"></span>
+            <span class="bottle" style="left:80%;bottom:27%;height:2.8cqw"></span>
+            <span class="bottle" style="left:82%;bottom:27%;height:2.2cqw"></span>
+
+            <!-- Посетители сидят там же, где стоят их корабли у причалов. -->
+            <span class="patron-fig" style="left:22%;bottom:27%;width:4.4cqw;height:7cqw"></span>
+            <span class="patron-fig" style="left:38%;bottom:27%;width:4cqw;height:6.2cqw;opacity:0.8"></span>
+            <span class="patron-fig" style="left:58%;bottom:27%;width:4.6cqw;height:7.4cqw;opacity:0.9"></span>
+            <span class="patron-fig" style="left:70%;bottom:27%;width:3.8cqw;height:5.8cqw;opacity:0.65"></span>
+
+            <div class="nameplate">
+              <div class="n1">«Сухой док»</div>
+              <div class="n2">бар Мерида · четверо за столами</div>
+            </div>
+
+            <div class="feed">
+              <div>Кто-то заказал третью подряд</div>
+              <div class="f2">У стойки спорят о пряностях</div>
+              <div class="f3">Хозяин протирает стаканы</div>
+            </div>
+
+            <div class="gauges shipblock">
+              <div class="gauge">
+                <span class="g-lab">корпус</span>
+                <span class="g-bar"><i style="width:82%"></i></span>
+                <span class="g-val">49 / 60</span>
+              </div>
+              <div class="gauge">
+                <span class="g-lab">топливо</span>
+                <span class="g-bar"><i style="width:71%"></i></span>
+                <span class="g-val">10 / 14</span>
+              </div>
+              <div class="gauge">
+                <span class="g-lab">трюм</span>
+                <span class="g-bar"><i style="width:20%"></i></span>
+                <span class="g-val">10 / 50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="ph1">Бар</span>
+              <span class="ph2">за столами четверо</span>
+            </div>
+
+            <!-- Кто сидит: те же корабли, что стоят у причалов, плюс местные. -->
+            <div class="patrons">
+              <div class="patron on">
+                <span class="pm"><i></i><u></u></span>
+                <span class="pn">Тавр</span>
+                <span class="pr">с фронтира</span>
+              </div>
+              <div class="patron">
+                <span class="pm"><i></i><u></u></span>
+                <span class="pn">«Сарн-2»</span>
+                <span class="pr">с причала 3</span>
+                <span class="pl">допивает</span>
+              </div>
+              <div class="patron">
+                <span class="pm"><i></i><u></u></span>
+                <span class="pn">Хозяин</span>
+                <span class="pr">местный</span>
+              </div>
+              <div class="patron">
+                <span class="pm"><i></i><u></u></span>
+                <span class="pn">Старик</span>
+                <span class="pr">третий год здесь</span>
+              </div>
+            </div>
+
+            <!-- Разговор — тот же компонент, что в панели связи.
+                 Отличие одно: собеседник сидит напротив, а не висит
+                 в трёх световых секундах, и торопить некуда. -->
+            <div class="talk">
+              <div class="msg us">
+                <span class="msg-who">Вы</span>
+                <span class="msg-text">Что слышно в других системах?</span>
+              </div>
+              <div class="msg them">
+                <span class="msg-who">Тавр</span>
+                <span class="msg-text">С Хемана шёл — там медикаменты как золото. Только пиратов у врат
+                стало вдвое, я еле ушёл.</span>
+                <span class="msg-fx">(слышано 6 дней назад · Хеман, набег пиратов)</span>
+              </div>
+              <div class="msg us">
+                <span class="msg-who">Вы</span>
+                <span class="msg-text">Ушёл — и хорошо. Что ещё возят?</span>
+              </div>
+            </div>
+
+            <div class="topics">
+              <div class="opts-lab">о чём спросить</div>
+              <div class="opt on">
+                <span class="opt-key">1</span>
+                <span class="opt-text">Что слышно в других системах</span>
+                <span class="opt-fx"><span class="warm">0,2 дня</span> · слухи с давностью</span>
+              </div>
+              <div class="opt">
+                <span class="opt-key">2</span>
+                <span class="opt-text">Кто ещё тут стоит</span>
+                <span class="opt-fx">о капитанах у причалов</span>
+              </div>
+              <div class="opt">
+                <span class="opt-key">3</span>
+                <span class="opt-text">Поставить выпивку</span>
+                <span class="opt-fx"><span class="warm">20 кр</span> · разговорится</span>
+              </div>
+              <div class="opt off">
+                <span class="opt-key">4</span>
+                <span class="opt-text">«Есть разговор на двоих»</span>
+                <span class="opt-fx">нужен напарник здесь же</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <span class="btn primary wide">Слушать</span>
+              <span class="btn">Отойти</span>
+            </div>
+          </div>
+
+          <div class="rail">
+            <span class="rail-btn"><span class="ico"></span>рынок</span>
+            <span class="rail-btn"><span class="ico split"></span>верфь</span>
+            <span class="rail-btn"><span class="ico round"></span>ангар</span>
+            <span class="rail-btn"><span class="ico"></span>работа</span>
+            <span class="rail-btn on"><span class="ico round"></span>бар</span>
+            <span class="rail-sep"></span>
+            <span class="rail-btn"><span class="ico"></span>карта</span>
+            <span class="rail-btn"><span class="ico"></span>цены</span>
+            <span class="rail-btn"><span class="rail-badge">3</span><span class="ico"></span>журнал</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        Камера доехала до барной части того же полотна: тёплый свет, стойка,
+        бутылки, четверо за столами. Разговор внизу — тот же компонент, что
+        в панели связи, только акцент янтарный вместо стального.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:44px">
+    <h3>Четыре решения</h3>
+
+    <div class="card">
+      <h4>Слух — это чужая память цен, и у неё та же давность</h4>
+      <p class="note">
+        «Слышано 6 дней назад» стоит в скобках рядом с каждым слухом — той же
+        грамматикой, что «Ксан 24 · 6 дн» в строке рынка. Тавр говорит правду,
+        но правду шестидневной давности: набег в Хемане мог уже кончиться.
+      </p>
+      <p class="note">
+        Без давности бар превращается в бесплатного оракула, и половина игры
+        про «знание устаревает» отменяется одним стаканом. С давностью он
+        остаётся тем, чем и должен быть: <b>вторым источником, которому верят
+        с поправкой</b>.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Бар не чинит информационную асимметрию и не должен пытаться</h4>
+      <p class="note">
+        Ваш замер показал: доля ошибок 20 % против нужных 35–55 %, и планировщик
+        слишком часто прав, потому что цену подсказывает карта. Место, где цены
+        <b>продают</b>, сделало бы игрока ещё правее — то есть подтолкнуло
+        метрику ровно не туда.
+      </p>
+      <p class="note">
+        Поэтому в баре говорят не о ценах вообще, а о <b>состояниях систем</b>:
+        набеги, эпидемии, блокады. У них есть срок, они появляются редко,
+        и по вашему же свипу они «не рычаг» — на баланс не влияют. Зато
+        у них до сих пор не было голоса: состояние жило в формуле цены
+        и в карточке системы, но никто про него не рассказывал.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>За столами сидят те, чьи корабли стоят у причалов</h4>
+      <p class="note">
+        «Сарн-2 · с причала 3» — это тот же корабль, который виден
+        в ангаре на третьем месте. Ангар отвечает на «кто пристыкован»,
+        бар — на «с кем можно поговорить». Данные одни, вопросы разные.
+      </p>
+      <p class="note">
+        Плюс двое местных, которые никуда не летят: хозяин и старик. Они
+        и держат бар живым на станции, где чужих сегодня нет.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Разговор — тот же компонент, что панель связи</h4>
+      <p class="note">
+        Реплики двух голосов, механический итог в скобках, варианты
+        с последствием. Ни одного нового элемента: собеседник просто сидит
+        напротив, а не висит в трёх световых секундах.
+      </p>
+      <p class="note">
+        Отличий ровно два, и оба смысловые. <b>Торопить некуда</b> — нет
+        дистанции в шапке, вместо неё мягкий срок: «допивает» у того, кто
+        скоро уйдёт. И <b>акцент янтарный вместо стального</b> — один
+        подменённый токен, как у фракций, а не вторая тема.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap stack-24" style="margin-top:38px">
+    <div class="two">
+      <div class="stack-16">
+        <h3>Единственный тёплый экран в игре</h3>
+        <p class="note">
+          Раздел 8 просит холодные корпуса, и весь остальной интерфейс их даёт.
+          Бар — исключение, и оно работает именно потому, что одно: после
+          четырёх синих экранов тёплый свет читается как «здесь можно
+          выдохнуть».
+        </p>
+        <p class="note">
+          Стоит это ничего: та же картина, просто камера доехала до правой
+          части, где вы и планировали бар. Панель остаётся холодной —
+          иначе пришлось бы заводить вторую тему ради одной вкладки.
+        </p>
+      </div>
+      <div class="stack-16">
+        <h3>Здесь же встанет длинный квест</h3>
+        <p class="note">
+          Раздел 6 требует, чтобы условие «оба пристыкованы в одной точке»
+          существовало в коде с версии 1.0, даже если самих квестов ещё нет.
+          Четвёртая строка — «есть разговор на двоих», приглушённая
+          с причиной, — и есть это условие, показанное игроку.
+        </p>
+        <p class="note">
+          Она обязана быть видна <b>с первого дня</b>, даже пока квестов ноль:
+          иначе кооперативная половина игры не существует для того, кто играет
+          один, и он никогда не узнает, что теряет.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Одно новое правило, и оно помечено.</b> «Поставить выпивку · 20 кр ·
+      разговорится» — единственное, чего в документе нет. Механика напрашивается
+      и она дешёвая, но это правило мира: сколько стоит, насколько разговорится,
+      можно ли этим выбить свежий слух вместо старого. Вводится в <code>Sim/</code>
+      и меряется, а не рисуется. Остальное в этой вкладке — слухи, состояния
+      систем, условие на двоих, капитаны у причалов — уже описано у вас.
+    </div>
+
+    <div class="card">
+      <h4>Что решать вам</h4>
+      <p class="note">
+        <b>Врут ли в баре.</b> Я исхожу из того, что нет: «слух работает,
+        только если он правда» — ваша формулировка, и ложные слухи её ломают.
+        Но у правды есть градация: <b>устаревшая</b> правда уже работает как
+        риск, и её достаточно. Если захочется вранья — вводить не как случайность,
+        а как свойство персонажа (пьяный, хвастун), иначе игрок перестанет
+        слушать вообще.
+      </p>
+      <p class="note">
+        <b>Уходят ли посетители по-настоящему.</b> «Допивает» — мягкий срок,
+        и он честен только если человек правда встанет и уйдёт через несколько
+        игровых часов. Это связано с тем, как долго корабли стоят у причала,
+        то есть с симуляцией, а не с панелью.
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ АРТ ============================ -->
 <section id="art">
   <div class="wrap sec-head">
-    <p class="eyebrow">16 · Арт-бюджет</p>
+    <p class="eyebrow">17 · Арт-бюджет</p>
     <h2>Одна картина — две локации: док и бар в одном полотне</h2>
     <p class="note" style="max-width:70ch">
       Вы описали станцию как док, где разгружают корабли, и бар сбоку, где гуляют.
@@ -4359,7 +4730,7 @@
 <!-- ============================ ТОКЕНЫ ============================ -->
 <section id="tokeny">
   <div class="wrap sec-head">
-    <p class="eyebrow">17 · Палитра и сетка</p>
+    <p class="eyebrow">18 · Палитра и сетка</p>
     <h2>Числа, которые кладутся в Theme.uss</h2>
     <p class="note" style="max-width:70ch">
       Раздел 8 просит классическую фантастику в балансе: глубокий космос, тёплые звёзды,
@@ -4442,7 +4813,7 @@
 <!-- ============================ ПОРЯДОК ============================ -->
 <section id="poryadok">
   <div class="wrap sec-head">
-    <p class="eyebrow">18 · Порядок</p>
+    <p class="eyebrow">19 · Порядок</p>
     <h2>Что делается сейчас без единой картинки</h2>
   </div>
 
@@ -4463,17 +4834,17 @@
           <tr><td class="num">8</td><td>Карта: свет знания, семь семейств, круги дальности, карточка</td><td>видно, куда долетишь и где цены устарели</td><td>туманность</td></tr>
           <tr><td class="num">9</td><td>Ангар: службы, причалы, итог готовности, единственный отход</td><td>уйти можно только пройдя предполётную проверку</td><td>нет</td></tr>
           <tr><td class="num">10</td><td>Работа: список, заказчик, подробности, бегущая сводка</td><td>заявку можно сравнить, не открывая каждую</td><td>портреты общие со связью</td></tr>
-          <tr><td class="num">11</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
-          <tr><td class="num">12</td><td>Журнал: кнопка со счётчиком, тост, две зоны, пять классов</td><td>обещано в разделе 6; заодно даёт слухам срок годности</td><td>нет</td></tr>
-          <tr><td class="num">13</td><td>Тревога: кромка, метки на краю экрана, три цвета баннера</td><td>сообщить об угрозе, не отнимая штурвал</td><td>нет</td></tr>
-          <tr><td class="num">14</td><td>Кинескоп на больших панелях + настройка «быстрый интерфейс»</td><td>прибытие получает кульминацию</td><td>одна текстура блика</td></tr>
-          <tr><td class="num">15</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
-          <tr><td class="num">16</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
+          <tr><td class="num">11</td><td>Бар: посетители, разговор, слухи с давностью</td><td>единственное место, где говорят люди, а не прилавок</td><td>компонент связи, акцент янтарный</td></tr><tr><td class="num">12</td><td>Цель, дистанция, ETA и регистр времени в полёте</td><td>два вопроса, которые задаются постоянно</td><td>нет</td></tr>
+          <tr><td class="num">13</td><td>Журнал: кнопка со счётчиком, тост, две зоны, пять классов</td><td>обещано в разделе 6; заодно даёт слухам срок годности</td><td>нет</td></tr>
+          <tr><td class="num">14</td><td>Тревога: кромка, метки на краю экрана, три цвета баннера</td><td>сообщить об угрозе, не отнимая штурвал</td><td>нет</td></tr>
+          <tr><td class="num">15</td><td>Кинескоп на больших панелях + настройка «быстрый интерфейс»</td><td>прибытие получает кульминацию</td><td>одна текстура блика</td></tr>
+          <tr><td class="num">16</td><td>Полноэкранная станция, лента причала, реплика</td><td>станция становится местом</td><td>заглушки</td></tr>
+          <tr><td class="num">17</td><td>Полотна, фигуры, параллакс, звук</td><td>фаза 4, по готовой спецификации</td><td>да</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note" style="margin-top:16px; max-width:72ch">
-      Все шестнадцать пунктов — раскладка, текст и движение: они не трогают <code>Sim/</code>
+      Все семнадцать пунктов — раскладка, текст и движение: они не трогают <code>Sim/</code>
       и по вашему четвёртому инварианту <b>не требуют прогона</b> <code>--sim</code>. После решения
       оставить подсказку это верно буквально: игрок знает в момент решения ровно то же,
       что и раньше, меняется только то, сколько места на экране занимает каждое из знаний.
@@ -4486,7 +4857,7 @@
 <!-- ============================ ВОПРОСЫ ============================ -->
 <section id="voprosy">
   <div class="wrap sec-head">
-    <p class="eyebrow">19 · Решения</p>
+    <p class="eyebrow">20 · Решения</p>
     <h2>Четыре развилки закрыты, две ещё открыты</h2>
     <p class="note" style="max-width:70ch">Записано после разговора 15 августа. Три решения
     совпали с предложением, одно — нет, и это нормально: подсказка «брать/сдавать» остаётся,

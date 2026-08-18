@@ -42,9 +42,11 @@
 
             <!-- Образец узла: makeItem клонирует его для каждой системы.
                  Классы состояния добавляет код:
-                   свежесть — node--unknown / node--stale / node--fresh / node--here
-                   семейство — fam-raw … fam-front
-                   состояние — node__state--raid / --epidemic / --blockade -->
+                   свежесть  node unknown / stale / fresh / here
+                   семейство fam-raw … fam-front
+                   состояние node__state raid / epidemic / blockade
+                 (модификаторы пишутся через двойное тире; здесь оно опущено,
+                  потому что XML не пропускает его внутрь комментария) -->
             <ui:VisualElement name="node-sample" class="node fam-ind node--fresh" style="display: none;">
                 <ui:VisualElement name="glow" class="node__glow" />
                 <ui:VisualElement name="state" class="node__state node__state--epidemic" />
